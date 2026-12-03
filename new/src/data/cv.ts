@@ -47,7 +47,7 @@ export const timelineData: TimelineItem[] = [
   {
     id: 'edu-master',
     type: 'education',
-    title: 'Master Informatique — Développement Web (visé)',
+    title: 'Master Informatique, développement web (visé)',
     organization: 'Ynov Sophia Antipolis',
     location: 'Sophia Antipolis, France',
     period: '2025 - 2027',
@@ -62,7 +62,7 @@ export const timelineData: TimelineItem[] = [
   {
     id: 'edu-bachelor',
     type: 'education',
-    title: 'Bachelor Informatique — Spécialité Développement Web',
+    title: 'Bachelor Informatique, spécialité développement web',
     organization: 'Ynov Sophia Antipolis',
     location: 'Sophia Antipolis, France',
     period: '2022 - 2025',
@@ -77,7 +77,7 @@ export const timelineData: TimelineItem[] = [
   {
     id: 'proj-nova-agent-forge',
     type: 'project',
-    title: 'Nova — Agent Forge',
+    title: 'Nova : Agent Forge',
     organization: 'Projet personnel / R&D',
     location: 'Full-stack',
     period: '2026',
@@ -102,7 +102,7 @@ export const timelineData: TimelineItem[] = [
   {
     id: 'proj-watchlist',
     type: 'project',
-    title: 'Watchlist — suivi de contenus et priorités',
+    title: 'Watchlist : suivi de contenus et priorités',
     organization: 'Projet personnel',
     location: 'Web app',
     period: '2026',
@@ -141,7 +141,7 @@ export const timelineData: TimelineItem[] = [
   {
     id: 'proj-yshare',
     type: 'project',
-    title: 'Yshare — Plateforme d’événements (validation du Bachelor)',
+    title: 'Yshare : plateforme d’événements (validation du Bachelor)',
     organization: 'Projet scolaire (Ynov)',
     location: 'Full-stack',
     period: '2025',
@@ -157,7 +157,7 @@ export const timelineData: TimelineItem[] = [
   {
     id: 'proj-planete-creche',
     type: 'project',
-    title: 'Planete Creche — gestion micro-crèches',
+    title: 'Planete Creche : gestion micro-crèches',
     organization: 'Projet référence',
     location: 'Full-stack',
     period: '2024 - 2025',
@@ -216,7 +216,7 @@ export const timelineData: TimelineItem[] = [
 ]
 
 /**
- * STAT CARDS — ajout Bachelor + highlights cohérents
+ * STAT CARDS : ajout Bachelor + highlights cohérents
  */
 export const statCards: StatCard[] = [
   {
@@ -254,7 +254,7 @@ export const statCards: StatCard[] = [
     icon: 'BA',
     value: 'Bachelor',
     label: 'Diplôme validé',
-    detail: 'Ynov — Développement Web',
+    detail: 'Ynov, développement web',
     color: '#FF2B2B'
   },
   {
@@ -347,7 +347,7 @@ export const statCards: StatCard[] = [
 ]
 
 /**
- * SKILLS — basé sur tes % du portfolio (HTML/CSS/JS/SQL/React/Angular…)
+ * SKILLS : basé sur tes % du portfolio (HTML/CSS/JS/SQL/React/Angular…)
  */
 export const skills: Skill[] = [
   // Frontend
@@ -384,7 +384,7 @@ export const skills: Skill[] = [
 ]
 
 /**
- * TECH STACK — ce que tu utilises vraiment (cohérent alternance + projets)
+ * TECH STACK : ce que tu utilises vraiment (cohérent alternance + projets)
  */
 export const techStack = [
   { name: 'React', icon: 'RE', color: '#61DAFB' },

@@ -20,7 +20,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "watchlist",
-    title: "Watchlist — cinéma, séries et découvertes",
+    title: "Watchlist : cinéma, séries et découvertes",
     description: "Application mobile pour retrouver les films, séries et animes à voir, suivre sa progression et partager ses découvertes.",
     tags: ["Application mobile", "React Native", "Expo", "TypeScript", "Cinéma"],
     cover: "/showcase/watchlist-cinema.svg",
@@ -47,7 +47,7 @@ export const projects: Project[] = [
   },
   {
     id: "elan",
-    title: "Élan — entraînement et alimentation",
+    title: "Élan : entraînement et alimentation",
     description: "Application personnelle qui adapte les séances au rythme réel et réunit exercices, repas, courses et progression.",
     tags: ["Application mobile", "React Native", "Expo", "Sport", "Nutrition"],
     cover: "/showcase/elan-exercise.jpg",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
   },
   {
     id: "nova-agent-forge",
-    title: "Nova — Agent Forge",
+    title: "Nova : Agent Forge",
     description:
       "Forge d'agents permettant de créer, configurer et orchestrer des assistants spécialisés avec prompts, outils, mémoire, scénarios et journal d'exécution.",
     tags: ["Projet", "IA", "Agents", "React", "Node.js", "API", "Automation", "MongoDB"],
@@ -127,7 +127,7 @@ export const projects: Project[] = [
   },
   {
     id: "polewin",
-    title: "PoleWin — App communautaire F1 (Prédictions & Live Chat)",
+    title: "PoleWin : app communautaire F1 (Prédictions & Live Chat)",
     description:
       "PoleWin est une plateforme web + mobile dédiée aux fans de Formule 1 : prédictions rapides, mini-fantasy, chat live pendant les sessions et progression via profils/badges.",
     tags: ["Projet", "F1", "Community", "React", "React Native", "NestJS", "Express", "TypeScript", "PostgreSQL"],
@@ -340,7 +340,7 @@ export const projects: Project[] = [
 
   {
     id: "alternance-ifsi",
-    title: "Alternance IFSI — Service Informatique",
+    title: "Alternance IFSI : service informatique",
     description:
       "Maintenance WordPress, conception d’un extranet élèves (planning, notes) et développement d’une application mobile pour l’accès aux informations et à l’emploi du temps.",
     tags: ["Alternance", "WordPress", "Web", "Mobile", "Systèmes"],
@@ -381,7 +381,7 @@ export const projects: Project[] = [
 
   {
     id: "planete-creche",
-    title: "Planète Crèche — gestion des micro-crèches",
+    title: "Planète Crèche : gestion des micro-crèches",
     description: "Plateforme métier pour coordonner plannings, présences, absences, échanges avec les familles et suivi administratif.",
     tags: ["Produit", "React", "Node.js", "MongoDB", "Expo", "Petite enfance"],
     cover: "/showcase/planete-planning.jpeg",
@@ -707,7 +707,7 @@ export const projects: Project[] = [
 
   {
     id: "stage-atout-france",
-    title: "Stage Atout France — Support Web & Contenus",
+    title: "Stage Atout France : support web et contenus",
     description:
       "Détection/correction de problèmes sur les sites, transferts de données entre environnements web/intranet et création de newsletters en HTML.",
     tags: ["Stage", "Web", "HTML", "Support", "Content"],

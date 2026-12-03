@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
       {
         "num": "01",
         "title": "Treize questions, puis le chemin",
-        "text": "Le questionnaire d'accueil déduit les démarches qui concernent vraiment cette famille — banques, retraite, CAF, assurance vie, logement, véhicule, abonnements, impôts — et les range dans le temps avec leurs délais légaux."
+        "text": "Le questionnaire d'accueil déduit les démarches qui concernent vraiment cette famille : banques, retraite, CAF, assurance vie, logement, véhicule, abonnements et impôts. Il les range ensuite dans le temps avec leurs délais légaux."
       },
       {
         "num": "02",

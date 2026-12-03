@@ -81,7 +81,7 @@ export const processSteps = [
 ]
 
 export const featuredCaseStudy = {
-  title: 'Planete Creche — gestion micro-crèches',
+  title: 'Planete Creche : gestion micro-crèches',
   client: 'Reference produit metier',
   tags: ['Angular', 'Laravel', 'PHP', 'MySQL', 'RBAC', 'i18n'],
   description:
