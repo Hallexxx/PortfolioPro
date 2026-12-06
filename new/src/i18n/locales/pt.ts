@@ -403,7 +403,7 @@ const pt: Dictionary = {
         { title: 'Partilhe', text: 'Convide os outros herdeiros e o cartório quando estiver pronto.' },
       ],
       shotCaptions: ['Hoje', 'Diligências', 'Documentos', 'Família', 'Simulador'],
-      imageLabel: 'Capturas de Sillage no iPhone e na aplicação web, com um processo de demonstração',
+      imageLabel: 'Capturas da aplicação Sillage no computador e no telemóvel, com um processo de demonstração',
       pricing: 'Gratuito para as famílias',
       pricingNote: 'A aplicação é gratuita para as famílias: são os cartórios que a oferecem com o seu próprio nome. O site e a aplicação web estão em linha; as versões iPhone, Android e Mac estão compiladas e assinadas, e publicá-las nas lojas é o passo seguinte.',
       linkLabels: ['Abrir o site'],

@@ -403,7 +403,7 @@ const es: Dictionary = {
         { title: 'Comparte', text: 'Invita a los demás herederos y a la notaría cuando estés listo.' },
       ],
       shotCaptions: ['Hoy', 'Trámites', 'Documentos', 'Familia', 'Simulador'],
-      imageLabel: 'Capturas de Sillage en iPhone y en la app web, con un expediente de demostración',
+      imageLabel: 'Capturas de la aplicación Sillage en ordenador y en teléfono, con un expediente de demostración',
       pricing: 'Gratuito para las familias',
       pricingNote: 'La aplicación es gratuita para las familias: son las notarías quienes la ofrecen con su propio nombre. El sitio y la app web están en línea; las versiones iPhone, Android y Mac están compiladas y firmadas, y publicarlas en las tiendas es el siguiente paso.',
       linkLabels: ['Abrir el sitio'],

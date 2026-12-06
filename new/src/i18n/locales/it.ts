@@ -403,7 +403,7 @@ const it: Dictionary = {
         { title: 'Condividi', text: 'Invita gli altri eredi e lo studio quando sei pronto.' },
       ],
       shotCaptions: ['Oggi', 'Pratiche', 'Documenti', 'Famiglia', 'Simulatore'],
-      imageLabel: "Schermate di Sillage su iPhone e nell'app web, con un fascicolo dimostrativo",
+      imageLabel: "Schermate dell'applicazione Sillage su computer e su telefono, con un fascicolo dimostrativo",
       pricing: 'Gratuito per le famiglie',
       pricingNote: "L'applicazione è gratuita per le famiglie: sono gli studi notarili a offrirla con il proprio nome. Il sito e l'app web sono online; le versioni iPhone, Android e Mac sono compilate e firmate, e la pubblicazione sugli store è il passo successivo.",
       linkLabels: ['Aprire il sito'],

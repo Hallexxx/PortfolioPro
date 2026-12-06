@@ -403,7 +403,7 @@ const de: Dictionary = {
         { title: 'Teilen', text: 'Lade die anderen Erben und das Notariat ein, wenn du so weit bist.' },
       ],
       shotCaptions: ['Heute', 'Aufgaben', 'Dokumente', 'Familie', 'Rechner'],
-      imageLabel: 'Aufnahmen von Sillage auf dem iPhone und in der Web-App, mit einer Beispielakte',
+      imageLabel: 'Aufnahmen der Sillage-App am Computer und auf dem Handy, mit einer Beispielakte',
       pricing: 'Kostenlos für Familien',
       pricingNote: 'Die Anwendung ist für Familien kostenlos: die Notariate bieten sie unter ihrem eigenen Namen an. Website und Web-App sind online; die Versionen für iPhone, Android und Mac sind gebaut und signiert, die Veröffentlichung in den Stores ist der nächste Schritt.',
       linkLabels: ['Website öffnen'],

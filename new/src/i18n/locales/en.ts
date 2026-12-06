@@ -403,7 +403,7 @@ const en: Dictionary = {
         { title: 'Share', text: 'Invite the other heirs and the office when you are ready.' },
       ],
       shotCaptions: ['Today', 'Tasks', 'Documents', 'Family', 'Estimator'],
-      imageLabel: 'Screenshots of Sillage on iPhone and in the web app, with a demonstration case',
+      imageLabel: 'Screenshots of the Sillage app on a desktop and on a phone, with a demonstration case',
       pricing: 'Free for families',
       pricingNote: 'The application is free for families: notary offices offer it under their own name. The website and the web app are live; the iPhone, Android and Mac versions are built and signed, and publishing them on the stores is the next step.',
       linkLabels: ['Open the website'],

@@ -403,7 +403,7 @@ const fr: Dictionary = {
         { title: 'Partagez', text: "Invitez les autres héritiers et l'étude quand vous êtes prêt." },
       ],
       shotCaptions: ["Aujourd'hui", 'Démarches', 'Pièces', 'Famille', 'Simulateur'],
-      imageLabel: "Captures de Sillage sur iPhone et dans l'app web, avec un dossier de démonstration",
+      imageLabel: "Captures de l'application Sillage sur ordinateur et sur téléphone, avec un dossier de démonstration",
       pricing: 'Gratuit pour les familles',
       pricingNote: "L'application est gratuite pour les familles : ce sont les offices notariaux qui la proposent sous leur propre nom. Le site et l'app web sont en ligne ; les versions iPhone, Android et Mac sont construites et signées, leur publication en boutique est la prochaine étape.",
       linkLabels: ['Ouvrir le site'],
