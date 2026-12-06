@@ -48,7 +48,7 @@
 .case-watermark{position:absolute;left:0;right:0;bottom:-.14em;z-index:1;font-family:'DM Sans',sans-serif;font-size:clamp(7rem,19vw,20rem);font-weight:700;letter-spacing:-.07em;line-height:.8;white-space:nowrap;color:var(--case-ink);opacity:.055;pointer-events:none;user-select:none}
 
 /* devices */
-.dev-laptop{position:relative;width:min(100%,780px);border:9px solid #2b3031;border-bottom-width:17px;border-radius:14px 14px 5px 5px;background:#fff;box-shadow:0 40px 80px #0006}
+.dev-laptop{position:relative;width:min(100%,920px);border:9px solid #2b3031;border-bottom-width:17px;border-radius:14px 14px 5px 5px;background:#fff;box-shadow:0 40px 80px #0006}
 .dev-laptop-bar{height:27px;display:flex;align-items:center;gap:5px;padding:0 11px;background:#252c2d;color:#c4cecb;font-size:.56rem}
 .dev-laptop-bar i{width:6px;height:6px;border-radius:50%;background:#818d8a}
 .dev-laptop-bar b{margin:0 auto;font-weight:600;padding-right:22px}

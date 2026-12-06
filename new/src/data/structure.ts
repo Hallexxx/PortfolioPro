@@ -105,9 +105,14 @@ export const caseMedia: CaseMedia[] = [
     shots: [
       '/cases/sillage-mobile-aujourdhui.webp',
       '/cases/sillage-mobile-demarches.webp',
+      '/cases/sillage-mobile-courriers.webp',
       '/cases/sillage-mobile-pieces.webp',
       '/cases/sillage-mobile-famille.webp',
+      '/cases/sillage-mobile-patrimoine.webp',
       '/cases/sillage-mobile-simulateur.webp',
+      '/cases/sillage-mobile-notaire.webp',
+      '/cases/sillage-mobile-aides.webp',
+      '/cases/sillage-mobile-plus.webp',
     ],
     links: ['https://sillage-familles.onrender.com'],
     deepdive: {
@@ -118,6 +123,7 @@ export const caseMedia: CaseMedia[] = [
         '/cases/sillage-app-courriers.webp',
         '/cases/sillage-app-patrimoine.webp',
         '/cases/sillage-app-notaire.webp',
+        '/cases/sillage-app-aides.webp',
       ],
     },
   },
