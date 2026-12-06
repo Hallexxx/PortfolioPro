@@ -192,3 +192,57 @@ export function RotatingWord({ words, interval = 2600, className }: { words: str
     </span>
   )
 }
+
+/**
+ * A row of screenshots that slides from right to left as the page scrolls past it,
+ * so the whole set goes by without the reader touching anything.
+ * The travel is exactly the width that overflows, so the last shot lands flush.
+ * Touch devices keep the plain swipeable row, which is what a thumb expects.
+ */
+export function ScrollRow({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
+  const reduced = useReducedMotion()
+  const frame = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLDivElement>(null)
+  const [distance, setDistance] = useState(0)
+
+  useEffect(() => {
+    if (reduced) return undefined
+    const pointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const measure = () => {
+      const outer = frame.current
+      const inner = rail.current
+      if (!outer || !inner) return
+      const overflow = inner.scrollWidth - outer.clientWidth
+      // Below 48px there is nothing worth animating, and a thumb scrolls better than a transform.
+      setDistance(pointer.matches && overflow > 48 ? overflow : 0)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    if (frame.current) observer.observe(frame.current)
+    if (rail.current) observer.observe(rail.current)
+    pointer.addEventListener('change', measure)
+    return () => {
+      observer.disconnect()
+      pointer.removeEventListener('change', measure)
+    }
+  }, [reduced])
+
+  // The track moves while the section is actually on screen, not while it is still below the fold.
+  const { scrollYProgress } = useScroll({ target: frame, offset: ['start 0.92', 'end 0.08'] })
+  const raw = useTransform(scrollYProgress, [0, 1], [0, -distance])
+  const x = useSpring(raw, { stiffness: 120, damping: 30, mass: 0.35 })
+  const sliding = distance > 0
+
+  return (
+    <div
+      ref={frame}
+      className={`scroll-row ${sliding ? 'is-sliding' : ''} ${className || ''}`}
+      tabIndex={sliding ? undefined : 0}
+      aria-label={label}
+    >
+      <m.div ref={rail} className="scroll-row-rail" style={sliding ? { x } : undefined}>
+        {children}
+      </m.div>
+    </div>
+  )
+}

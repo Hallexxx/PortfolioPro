@@ -3,7 +3,7 @@ import { m, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-
 import { Link, useParams } from 'react-router-dom'
 import { caseMedia, caseMediaBySlug, resolveImage, type CaseMedia } from '../data/structure'
 import type { CaseText } from '../i18n/types'
-import { Magnetic, Parallax, Reveal, SplitText } from '../components/motion'
+import { Magnetic, Parallax, Reveal, ScrollRow, SplitText } from '../components/motion'
 import { useI18n } from '../i18n'
 import './CaseStudy.css'
 
@@ -105,7 +105,7 @@ function Gallery({ media, text, lang }: Entry) {
         </div>
         <p>{text.imageLabel}</p>
       </div>
-      <div className={`case-gallery-track ${flat ? 'flat' : ''}`}>
+      <ScrollRow className={`case-gallery-track ${flat ? 'flat' : ''}`} label={`${media.name}, ${dict.casePage.galleryLabel}`}>
         {media.shots.map((shot, index) => {
           const src = resolveImage(shot, lang)
           const caption = text.shotCaptions[index] ?? ''
@@ -121,7 +121,7 @@ function Gallery({ media, text, lang }: Entry) {
             </Reveal>
           )
         })}
-      </div>
+      </ScrollRow>
     </section>
   )
 }
@@ -331,7 +331,7 @@ export default function CaseStudyPage() {
             </div>
             <p>{text.mobileIntro?.text}</p>
           </div>
-          <div className="case-shots-row" tabIndex={0} aria-label={`${media.name} ${dict.casePage.onPhone}`}>
+          <ScrollRow className="case-shots-row" label={`${media.name} ${dict.casePage.onPhone}`}>
             {media.mobileShots.map((shot, index) => (
               <Reveal as="div" key={shot} dir={index % 2 ? 'right' : 'left'} delay={index * 0.05} amount={0.2}>
                 <figure>
@@ -340,7 +340,7 @@ export default function CaseStudyPage() {
                 </figure>
               </Reveal>
             ))}
-          </div>
+          </ScrollRow>
         </section>
       )}
 
