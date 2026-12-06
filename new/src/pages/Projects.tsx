@@ -3,71 +3,76 @@ import { useReducedMotion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import PortfolioVisual from '../components/PortfolioVisual'
 import { Magnetic, Marquee, Parallax, Reveal, SplitText } from '../components/motion'
-import { portfolioProjects } from '../data/portfolio'
-import { caseByProjectId, caseStudies } from '../data/caseStudies'
+import { caseMedia, caseMediaByProject, projectMedia } from '../data/structure'
+import { useT } from '../i18n'
 import './PortfolioPages.css'
 
-const concepts = caseStudies.filter(entry => !entry.portfolioId)
+const concepts = caseMedia.filter(entry => !entry.portfolioId)
 
 export default function Projects() {
   const location = useLocation()
   const reduced = !!useReducedMotion()
+  const t = useT()
 
   useEffect(() => {
     if (!location.hash) return
     const id = decodeURIComponent(location.hash.slice(1))
-    const timeout = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' }), 100)
+    const timeout = window.setTimeout(
+      () => document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' }),
+      100,
+    )
     return () => window.clearTimeout(timeout)
   }, [location.hash, reduced])
 
   return (
-    <main className="portfolio-page projects-page">
+    <main className="portfolio-page projects-page" id="main">
       <header className="page-hero">
-        <span className="page-index">Portfolio / Réalisations</span>
-        <h1><SplitText text="Des projets conçus" /><br /><em><SplitText text="pour être utilisés." delay={0.12} /></em></h1>
-        <Reveal as="p" dir="up" delay={0.2}>De la petite enfance au cinéma, chaque produit répond à un besoin précis. Voici les interfaces, les décisions et les outils derrière leur réalisation.</Reveal>
-        <Reveal dir="up" delay={0.3}>
+        <span className="page-index">{t.projectsPage.index}</span>
+        <h1><SplitText text={t.projectsPage.title} /><br /><em><SplitText text={t.projectsPage.titleEm} delay={0.1} /></em></h1>
+        <Reveal as="p" dir="up" delay={0.16}>{t.projectsPage.lead}</Reveal>
+        <Reveal dir="up" delay={0.24}>
           <div className="project-jump">
-            {portfolioProjects.map((project, index) => (
-              <a key={project.id} href={`#${project.id}`}>{String(index + 1).padStart(2, '0')} {project.name}</a>
+            {projectMedia.map((media, index) => (
+              <a key={media.id} href={`#${media.id}`}>{String(index + 1).padStart(2, '0')} {t.projects[media.id].name}</a>
             ))}
           </div>
         </Reveal>
       </header>
 
       <div className="projects-marquee">
-        <Marquee items={['Web', 'Mobile', 'React', 'React Native', 'Node.js', 'TypeScript', 'Design produit', 'API']} speed={44} />
+        <Marquee items={['Web', 'Mobile', 'React', 'React Native', 'Node.js', 'TypeScript', 'Design produit', 'API']} speed={46} />
       </div>
 
-      {portfolioProjects.map((project, index) => {
-        const study = caseByProjectId(project.id)
+      {projectMedia.map((media, index) => {
+        const study = caseMediaByProject(media.id)
+        const text = t.projects[media.id]
         return (
-          <section id={project.id} key={project.id} className={`project-dossier project-${project.accent}`}>
+          <section id={media.id} key={media.id} className={`project-dossier project-${media.accent}`}>
             <Reveal className="dossier-copy" dir={index % 2 ? 'right' : 'left'} amount={0.15}>
-              <span className="page-index">{String(index + 1).padStart(2, '0')} / {project.field}</span>
-              <h2>{project.name}<span>.</span></h2>
-              <p className="dossier-lead">{project.description}</p>
+              <span className="page-index">{String(index + 1).padStart(2, '0')} / {text.field}</span>
+              <h2>{text.name}<span>.</span></h2>
+              <p className="dossier-lead">{text.description}</p>
               <div className="dossier-block">
-                <h3>Mon travail</h3>
-                <p>{project.contribution}</p>
+                <h3>{t.projectsPage.myWork}</h3>
+                <p>{text.contribution}</p>
               </div>
               <div className="dossier-block">
-                <h3>Fonctionnalités</h3>
-                <ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+                <h3>{t.projectsPage.features}</h3>
+                <ul>{text.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
               </div>
-              <div className="dossier-stack">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+              <div className="dossier-stack">{media.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
               <div className="dossier-links">
                 {study && (
                   <Magnetic>
-                    <Link className="dossier-cta" to={`/projets/${study.slug}`}>Lire l'étude de cas <span aria-hidden="true">→</span></Link>
+                    <Link className="dossier-cta link-next" to={`/projets/${study.slug}`}>{t.common.readCase}</Link>
                   </Magnetic>
                 )}
-                {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer">Ouvrir le produit <span aria-hidden="true">↗</span></a>}
+                {media.link && <a className="link-out" href={media.link} target="_blank" rel="noopener noreferrer">{t.common.openProduct}</a>}
               </div>
             </Reveal>
             <Reveal className="dossier-media" dir={index % 2 ? 'left' : 'right'} amount={0.15}>
-              <Parallax distance={28}>
-                <PortfolioVisual project={project} />
+              <Parallax distance={24}>
+                <PortfolioVisual media={media} name={text.name} />
               </Parallax>
             </Reveal>
           </section>
@@ -77,29 +82,32 @@ export default function Projects() {
       {concepts.length > 0 && (
         <section className="projects-concepts">
           <div className="page-section-head">
-            <span>Concepts</span>
-            <SplitText as="h2" text="Des idées en cours de route." />
-            <p>Des pistes produit explorées en maquettes et en prototypes, avant toute mise en production.</p>
+            <span>{t.projectsPage.concepts.label}</span>
+            <SplitText as="h2" text={t.projectsPage.concepts.title} />
+            <p>{t.projectsPage.concepts.text}</p>
           </div>
           <div className="concept-grid">
-            {concepts.map((entry, index) => (
-              <Reveal as="div" key={entry.slug} dir="up" delay={index * 0.08}>
-                <Link className={`concept-card concept-${entry.accent}`} to={`/projets/${entry.slug}`}>
-                  <span>{entry.kind} · {entry.status}</span>
-                  <h3>{entry.name}</h3>
-                  <p>{entry.intro}</p>
-                  <b>Voir le concept <span aria-hidden="true">→</span></b>
-                </Link>
-              </Reveal>
-            ))}
+            {concepts.map((entry, index) => {
+              const text = t.cases[entry.slug]
+              return (
+                <Reveal as="div" key={entry.slug} dir="up" delay={index * 0.07}>
+                  <Link className={`concept-card concept-${entry.accent}`} to={`/projets/${entry.slug}`}>
+                    <span>{text.kind}</span>
+                    <h3>{entry.name}</h3>
+                    <p>{text.intro}</p>
+                    <b className="link-next">{t.projectsPage.concepts.cta}</b>
+                  </Link>
+                </Reveal>
+              )
+            })}
           </div>
         </section>
       )}
 
       <section className="page-last-cta">
-        <span>La suite</span>
-        <h2>Et si le prochain<br />projet était le vôtre ?</h2>
-        <Magnetic><Link to="/contact">Échanger avec moi <span aria-hidden="true">↗</span></Link></Magnetic>
+        <span>{t.projectsPage.cta.label}</span>
+        <h2>{t.projectsPage.cta.title}</h2>
+        <Magnetic><Link className="link-out" to="/contact">{t.projectsPage.cta.button}</Link></Magnetic>
       </section>
     </main>
   )

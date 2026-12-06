@@ -1,5 +1,22 @@
 import { Link } from 'react-router-dom'
+import LanguageSelect from './LanguageSelect'
+import { contact } from '../data/cv'
+import { useT } from '../i18n'
 
 export default function Footer() {
-  return <footer className="portfolio-footer"><span>© {new Date().getFullYear()} Alexandre Perez</span><div><a href="https://github.com/Hallexxx" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexandre-perez-griessmann/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:alex.perezab470@gmail.com">E-mail</a></div><Link to="/">Retour en haut ↑</Link></footer>
+  const t = useT()
+  return (
+    <footer className="portfolio-footer">
+      <span>{new Date().getFullYear()} Alexandre Perez</span>
+      <div className="footer-links">
+        <a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={`mailto:${contact.email}`}>{t.footer.email}</a>
+      </div>
+      <div className="footer-end">
+        <LanguageSelect compact />
+        <Link className="link-up" to="/">{t.footer.backToTop}</Link>
+      </div>
+    </footer>
+  )
 }
