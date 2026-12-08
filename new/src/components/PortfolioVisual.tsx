@@ -15,7 +15,7 @@ export default function PortfolioVisual({ media, name, compact = false }: { medi
       {!phoneOnly && (
         <div className="visual-laptop">
           <div className="visual-browser" aria-hidden="true"><i /><i /><i /><span>{name}</span></div>
-          <img src={desktop} alt={`${name} ${dict.casePage.onDesktop}`} loading="lazy" decoding="async" width={1440} height={810} />
+          <img src={desktop} alt={`${name} ${dict.casePage.onDesktop}`} loading="lazy" decoding="async" width={1600} height={1000} />
           <div className="visual-laptop-foot" aria-hidden="true" />
         </div>
       )}
