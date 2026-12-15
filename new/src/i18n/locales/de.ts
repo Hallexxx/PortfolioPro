@@ -1,4 +1,5 @@
 import type { Dictionary } from '../types'
+import xr from './xr-de.ts'
 
 const de: Dictionary = {
   code: 'de',
@@ -371,8 +372,8 @@ const de: Dictionary = {
       contribution: 'Ich habe den Fragebogen-Editor, das Lesen der Antworten und den Selbstbewertungsrahmen nach dem nationalen Standard gebaut.',
       details: ['Anpassbare Fragebögen', 'Ergebnisse und Kampagnen', 'Verfolgter Maßnahmenplan'],
     },
-    'planete-immo': {
-      name: 'Planète Immo',
+    nidovya: {
+      name: 'Nidovya',
       field: 'Immobilien, Web und Mobile',
       description: 'Objekte, Mieter, Mieten und Vermögen in einer Oberfläche, die den Vermietungsalltag und die langfristigen Entscheidungen begleitet.',
       contribution: 'Ich habe die Web- und Mobile-Ansichten, das Vermögens-Cockpit und die Abläufe zur Verfolgung von Mietverträgen und Mieten gebaut.',
@@ -402,8 +403,8 @@ const de: Dictionary = {
         { title: 'Vorankommen', text: 'Eine Aufgabe nach der anderen, mit Frist und zuständiger Person.' },
         { title: 'Teilen', text: 'Lade die anderen Erben und das Notariat ein, wenn du so weit bist.' },
       ],
-      shotCaptions: ['Heute', 'Aufgaben', 'Briefe', 'Dokumente', 'Familie', 'Vermögen', 'Rechner', 'Notariat', 'Hilfen', 'Alles Weitere'],
-      imageLabel: 'Aufnahmen der iPhone-App und der Mac-App, an einer erfundenen Beispielakte',
+      shotCaptions: ["Startseite der Akte", "Dokumente", "Vermögen", "Übertragungsrechner", "Familie", "Verschlüsselter persönlicher Bereich"],
+      imageLabel: "Aufnahmen der iPhone-App und der Mac-App, an einer erfundenen Beispielakte (übersetzte Überschriften, App-Oberfläche auf Französisch)",
       pricing: 'Kostenlos für Familien',
       pricingNote: 'Die Anwendung ist für Familien kostenlos: die Notariate bieten sie unter ihrem eigenen Namen an. Website und Web-App sind online; die Versionen für iPhone, Android und Mac sind gebaut und signiert, die Veröffentlichung in den Stores ist der nächste Schritt.',
       linkLabels: ['Website öffnen'],
@@ -704,14 +705,14 @@ const de: Dictionary = {
         note: { title: 'Öffentliche Bewertungen, frei gewählt.', text: 'Jede befragte Person kann dieselbe Einladung erhalten, ihre Bewertung bei Google oder anderswo zu veröffentlichen. Die private Antwort bleibt getrennt von der öffentlichen Bewertung: keine automatische Veröffentlichung, keine Sortierung nach Note.' },
       },
     },
-    'immo-compta': {
+    nidovya: {
       kind: 'Immobilien und Vermögen',
       status: 'Web online',
       eyebrow: 'Immobilienvermögen, ohne toten Winkel',
       title: 'Weiter sehen als bis zur nächsten Miete.',
-      lead: 'Planète Immo vereint Objekte, Mieter, Mieten, Dokumente und Buchhaltung in einem Raum. Sein Vermögens-Cockpit hilft zudem, Entscheidungen über mehrere Jahre zu vergleichen.',
+      lead: 'Nidovya vereint Objekte, Mieter, Mieten, Dokumente und Buchhaltung in einem Raum. Sein Vermögens-Cockpit hilft zudem, Entscheidungen über mehrere Jahre zu vergleichen.',
       intro: 'Vom Vermietungsalltag zu den Entscheidungen von morgen.',
-      introText: 'Aus dem Projekt ImmoCompta entstanden, gibt Planète Immo Eigentümern und Verwaltern eine gemeinsame Sicht auf ihre Werte. Das Web dient der Tiefe, das Handy hält das Wesentliche bereit.',
+      introText: 'Aus dem Projekt ImmoCompta entstanden, gibt Nidovya Eigentümern und Verwaltern eine gemeinsame Sicht auf ihre Werte. Das Web dient der Tiefe, das Handy hält das Wesentliche bereit.',
       chip: 'Web und Mobile',
       features: [
         { title: 'Der ganze Bestand an einem Ort', text: 'Objektblätter, Mietverhältnisse, Verträge und Mieter, in einer Navigation für mehrere Objekte.' },
@@ -728,67 +729,28 @@ const de: Dictionary = {
       imageLabel: 'Aufnahmen der Anwendung auf dem iPhone und des Webbereichs; es werden keine Mieterdaten veröffentlicht',
       pricing: 'Kostenloses Paket',
       pricingNote: 'Die offizielle Website nennt ein kostenloses Paket für ein Objekt sowie kostenpflichtige Pakete. Die hier gezeigte mobile Anwendung läuft in der Entwicklung und ist nicht in Stores veröffentlicht.',
-      linkLabels: ['Planète Immo öffnen', 'Tarife ansehen'],
+      linkLabels: ['Nidovya öffnen', 'Tarife ansehen'],
       faq: [
-        { q: 'An wen richtet sich Planète Immo?', a: 'An vermietende Eigentümer und Verwalter, die Objekte, Mieter und Vermögensentscheidungen in einem Werkzeug verfolgen.' },
+        { q: 'An wen richtet sich Nidovya?', a: 'An vermietende Eigentümer und Verwalter, die Objekte, Mieter und Vermögensentscheidungen in einem Werkzeug verfolgen.' },
         { q: 'Kann ich kostenlos anfangen?', a: 'Die offizielle Website nennt ein kostenloses Paket für ein Objekt. Die anderen Pakete stehen auf ihrer Tarifseite.' },
         { q: 'Was zeigt das Vermögens-Cockpit?', a: 'Je nach erfassten Daten verbindet es Wert, Schulden, Rendite und Prognosen und bietet Szenarien zum Vergleich.' },
         { q: 'Ist die mobile Anwendung in den Stores?', a: 'Nein. Sie läuft im Projekt und wurde im iPhone-Simulator aufgenommen.' },
         { q: 'Zeigen die Aufnahmen private Daten?', a: 'Nein. Sie zeigen die Oberfläche, ohne Mieterdaten und ohne private Dokumente.' },
       ],
       deepdive: {
-        index: 'Planète Immo im Web',
+        index: 'Nidovya im Web',
         title: 'Entscheiden mit',
         titleEm: 'dem ganzen Bild.',
         text: 'Das Vermögens-Cockpit, in der Webfassung geöffnet. Der Ausschnitt zeigt die echte Oberfläche und lässt private Angaben weg.',
-        stageAlt: 'Weboberfläche des Vermögens-Cockpits von Planète Immo',
+        stageAlt: 'Weboberfläche des Vermögens-Cockpits von Nidovya',
         stageUrl: 'planete-immo.com',
         cards: [],
         note: { title: 'Eine Anwendung, zwei Rhythmen', text: 'Am Computer das Detail der Vorgänge. Auf dem Handy der sofortige Blick auf das, was zählt.' },
       },
     },
-    nidtempo: {
-      kind: 'Anwesenheiten in der Krippe',
-      status: 'Konzept',
-      eyebrow: 'Jede Ankunft zählt',
-      title: 'Wer da ist, auf einen Blick.',
-      lead: 'NidTempo denkt die Anwesenheitserfassung in der Krippe als Faden durch den Tag: Ankünfte, Abholungen und Abweichungen werden für das Team sofort lesbar.',
-      intro: 'Die richtige Zahl Kinder, zur richtigen Zeit.',
-      introText: 'Das Konzept beantwortet einen konkreten Bedarf: die tatsächlichen Anwesenheiten kennen, Abwesenheiten erkennen und einen Verlauf haben, der Team und Leitung nützt.',
-      features: [
-        { title: 'In Sekunden erfassen', text: 'Ankunft und Abholung eines Kindes mit klarem Zeitstempel festhalten, und bei Bedarf eine nachvollziehbare Korrektur.' },
-        { title: 'Die Gruppe live sehen', text: 'Erwartete, anwesende, abwesende und bereits abgeholte Kinder unterscheiden, um den Tag zu organisieren.' },
-        { title: 'Auswertungen vorbereiten', text: 'Verlauf der Anwesenheiten, Abweichung zwischen geplant und tatsächlich, und Exporte zur Prüfung vor der Abrechnung.' },
-      ],
-      steps: [
-        { title: 'Planen', text: 'Importiere oder erfasse den erwarteten Plan.' },
-        { title: 'Erfassen', text: 'Halte Ankünfte und Abholungen im Lauf des Tages fest.' },
-        { title: 'Prüfen', text: 'Sieh dir die Abweichungen an und exportiere den Verlauf.' },
-      ],
-      shotCaptions: [],
-      imageLabel: 'Konzeptentwurf von NidTempo',
-      pricing: 'Noch offen',
-      pricingNote: 'Projekt in der Entwurfsphase. Der Preis wird genannt, sobald das Angebot steht.',
-      linkLabels: [],
-      faq: [
-        { q: 'Gibt es die Anwendung schon?', a: 'Nein. NidTempo wird als Produktkonzept vorgestellt.' },
-        { q: 'Wer würde eine Ankunft erfassen?', a: 'Das Konzept sieht eine einfache Erfassung für das Team vor, mit einer Kontrollansicht für die Leitung.' },
-        { q: 'Wie unterscheidet man Abwesenheit von Verspätung?', a: 'Die Ansicht trennt erwartete, anwesende, abwesende und bereits abgeholte Kinder.' },
-        { q: 'Könnte es Planète Crèche ersetzen?', a: 'Nein. Der Rahmen ist auf Anwesenheiten beschränkt. Eine Anbindung bleibt zu klären.' },
-      ],
-      deepdive: {
-        index: 'Ein lesbarer Tag',
-        title: 'Vom ersten Hallo',
-        titleEm: 'bis zum letzten Tschüss.',
-        text: 'Das Konzept folgt dem echten Verlauf des Tages und behält einen nutzbaren Verlauf, ohne das Team zu belasten.',
-        cards: [
-          { tag: 'Ankünfte', title: 'Schnell erfassen', text: 'Eine klare Geste für die Ankunftszeit, sofort sichtbar für die Leitung.' },
-          { tag: 'Abwesenheiten', title: 'Vorausdenken', text: 'Gemeldete Abwesenheit, Verspätung und erwartetes Kind unterscheiden, um den Tag anzupassen.' },
-          { tag: 'Verlauf', title: 'Die Fakten finden', text: 'Zeiten und Korrekturen festhalten, um Prüfungen zu erleichtern.' },
-        ],
-      },
-    },
+    ...xr.cases,
   },
+  xr: xr.pole,
 }
 
 export default de

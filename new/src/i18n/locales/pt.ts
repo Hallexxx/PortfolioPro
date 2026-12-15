@@ -1,4 +1,5 @@
 import type { Dictionary } from '../types'
+import xr from './xr-pt.ts'
 
 const pt: Dictionary = {
   code: 'pt',
@@ -371,8 +372,8 @@ const pt: Dictionary = {
       contribution: 'Construí a criação dos questionários, a leitura das respostas e o guião de autoavaliação baseado no referencial nacional.',
       details: ['Questionários personalizáveis', 'Resultados e campanhas', 'Plano de ação acompanhado'],
     },
-    'planete-immo': {
-      name: 'Planète Immo',
+    nidovya: {
+      name: 'Nidovya',
       field: 'Imobiliário, web e mobile',
       description: 'Imóveis, inquilinos, rendas e património numa interface que segue tanto o dia a dia do arrendamento como as decisões de longo prazo.',
       contribution: 'Desenvolvi as vistas web e mobile, o painel patrimonial e os percursos de acompanhamento dos contratos e das rendas.',
@@ -402,8 +403,8 @@ const pt: Dictionary = {
         { title: 'Avance', text: 'Uma diligência de cada vez, com o seu prazo e o seu responsável.' },
         { title: 'Partilhe', text: 'Convide os outros herdeiros e o cartório quando estiver pronto.' },
       ],
-      shotCaptions: ['Hoje', 'Diligências', 'Cartas', 'Documentos', 'Família', 'Património', 'Simulador', 'No notário', 'Apoios', 'Tudo o resto'],
-      imageLabel: 'Capturas da aplicação iPhone e da aplicação Mac, sobre um processo de exemplo fictício',
+      shotCaptions: ["Início do processo", "Documentos", "Património", "Simulador de transmissão", "Família", "Espaço pessoal cifrado"],
+      imageLabel: "Capturas da aplicação iPhone e da aplicação Mac, sobre um processo de exemplo fictício (títulos traduzidos, interface em francês)",
       pricing: 'Gratuito para as famílias',
       pricingNote: 'A aplicação é gratuita para as famílias: são os cartórios que a oferecem com o seu próprio nome. O site e a aplicação web estão em linha; as versões iPhone, Android e Mac estão compiladas e assinadas, e publicá-las nas lojas é o passo seguinte.',
       linkLabels: ['Abrir o site'],
@@ -704,14 +705,14 @@ const pt: Dictionary = {
         note: { title: 'Avaliações públicas, escolhidas livremente.', text: 'Cada pessoa pode receber o mesmo convite para publicar a sua avaliação no Google ou noutra plataforma. A resposta privada continua distinta da avaliação pública: nenhuma publicação automática, nenhuma seleção pela nota.' },
       },
     },
-    'immo-compta': {
+    nidovya: {
       kind: 'Imobiliário e património',
       status: 'Web em linha',
       eyebrow: 'O património imobiliário, sem ângulos mortos',
       title: 'Ver mais longe do que a próxima renda.',
-      lead: 'Planète Immo reúne imóveis, inquilinos, rendas, documentos e contabilidade num mesmo espaço. O seu painel patrimonial ajuda também a comparar decisões ao longo de vários anos.',
+      lead: 'Nidovya reúne imóveis, inquilinos, rendas, documentos e contabilidade num mesmo espaço. O seu painel patrimonial ajuda também a comparar decisões ao longo de vários anos.',
       intro: 'Do dia a dia do arrendamento às escolhas de amanhã.',
-      introText: 'Nascido do projeto ImmoCompta, Planète Immo dá a proprietários e gestores uma vista comum sobre os seus bens. A web serve para aprofundar os processos, o telemóvel mantém o essencial à mão.',
+      introText: 'Nascido do projeto ImmoCompta, Nidovya dá a proprietários e gestores uma vista comum sobre os seus bens. A web serve para aprofundar os processos, o telemóvel mantém o essencial à mão.',
       chip: 'Web e mobile',
       features: [
         { title: 'Toda a carteira num sítio', text: 'Fichas dos imóveis, situações de arrendamento, contratos e inquilinos, numa navegação pensada para vários bens.' },
@@ -728,67 +729,28 @@ const pt: Dictionary = {
       imageLabel: 'Capturas da aplicação no iPhone e da área web; não é publicado qualquer dado de inquilinos',
       pricing: 'Plano gratuito',
       pricingNote: 'O site oficial apresenta um plano gratuito para um imóvel, bem como planos pagos. A aplicação mobile aqui mostrada funciona em desenvolvimento e não está publicada nas lojas.',
-      linkLabels: ['Abrir Planète Immo', 'Ver os preços'],
+      linkLabels: ['Abrir Nidovya', 'Ver os preços'],
       faq: [
-        { q: 'A quem se dirige Planète Immo?', a: 'A senhorios e gestores que seguem os seus imóveis, os seus inquilinos e as suas decisões patrimoniais numa só ferramenta.' },
+        { q: 'A quem se dirige Nidovya?', a: 'A senhorios e gestores que seguem os seus imóveis, os seus inquilinos e as suas decisões patrimoniais numa só ferramenta.' },
         { q: 'Posso começar de graça?', a: 'O site oficial apresenta um plano gratuito para um imóvel. Os outros planos estão descritos na sua página de preços.' },
         { q: 'O que mostra o painel patrimonial?', a: 'Conforme os dados introduzidos, aproxima valor, dívida, rendimento e projeções, e propõe cenários para comparar.' },
         { q: 'A aplicação mobile está nas lojas?', a: 'Não. Funciona no projeto e foi captada em simulador de iPhone.' },
         { q: 'As capturas mostram dados privados?', a: 'Não. Mostram a interface, sem contactos de inquilinos nem documentos privados.' },
       ],
       deepdive: {
-        index: 'Planète Immo na web',
+        index: 'Nidovya na web',
         title: 'Decidir com',
         titleEm: 'uma visão de conjunto.',
         text: 'O painel patrimonial, aberto na versão web. O enquadramento mantém a interface real deixando de fora os dados privados.',
-        stageAlt: 'Interface web do painel patrimonial de Planète Immo',
+        stageAlt: 'Interface web do painel patrimonial de Nidovya',
         stageUrl: 'planete-immo.com',
         cards: [],
         note: { title: 'Uma aplicação, dois ritmos', text: 'No computador, o detalhe dos processos. No telemóvel, a leitura imediata do que conta.' },
       },
     },
-    nidtempo: {
-      kind: 'Presenças na creche',
-      status: 'Conceito',
-      eyebrow: 'Cada chegada conta',
-      title: 'Quem está, num relance.',
-      lead: 'NidTempo imagina o registo de presenças na creche como um fio do dia: chegadas, saídas e desvios tornam-se imediatamente legíveis para a equipa.',
-      intro: 'O número certo de crianças, no momento certo.',
-      introText: 'O conceito responde a uma necessidade concreta: conhecer as presenças reais, detetar as ausências e ter um histórico útil às equipas e à direção.',
-      features: [
-        { title: 'Registar em poucos segundos', text: 'Registar a chegada e a saída de uma criança com uma hora clara, e uma correção registada se for preciso.' },
-        { title: 'Ver o grupo em direto', text: 'Distinguir crianças esperadas, presentes, ausentes ou já saídas, para organizar o dia.' },
-        { title: 'Preparar os balanços', text: 'Histórico das presenças, desvio entre previsto e realizado, e exportações a verificar antes da faturação.' },
-      ],
-      steps: [
-        { title: 'Preveja', text: 'Importe ou introduza o horário previsto.' },
-        { title: 'Registe', text: 'Anote as chegadas e as saídas ao longo do dia.' },
-        { title: 'Controle', text: 'Verifique os desvios e exporte o histórico.' },
-      ],
-      shotCaptions: [],
-      imageLabel: 'Maqueta conceptual de NidTempo',
-      pricing: 'Por definir',
-      pricingNote: 'Projeto em fase de conceção. O preço será comunicado quando a oferta estiver pronta.',
-      linkLabels: [],
-      faq: [
-        { q: 'É uma aplicação já disponível?', a: 'Não. NidTempo é apresentado como um conceito de produto.' },
-        { q: 'Quem registaria uma chegada?', a: 'O conceito prevê um registo simples para a equipa, com uma vista de controlo para a direção.' },
-        { q: 'Como distinguir uma ausência de um atraso?', a: 'A vista separa as crianças esperadas, presentes, ausentes e já saídas.' },
-        { q: 'Poderia substituir Planète Crèche?', a: 'Não. O âmbito está centrado nas presenças. Uma integração fica por definir.' },
-      ],
-      deepdive: {
-        index: 'Um dia mais legível',
-        title: 'Do primeiro bom dia',
-        titleEm: 'ao último adeus.',
-        text: 'O conceito segue o decorrer real do dia e guarda um histórico utilizável sem sobrecarregar as equipas.',
-        cards: [
-          { tag: 'Chegadas', title: 'Registar depressa', text: 'Um gesto claro para indicar a hora de chegada, com visibilidade imediata para a direção.' },
-          { tag: 'Ausências', title: 'Antecipar', text: 'Distinguir ausência comunicada, atraso e criança esperada, para ajustar a organização.' },
-          { tag: 'Histórico', title: 'Encontrar os factos', text: 'Guardar registo das horas e das correções para facilitar as verificações.' },
-        ],
-      },
-    },
+    ...xr.cases,
   },
+  xr: xr.pole,
 }
 
 export default pt

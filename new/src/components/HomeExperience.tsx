@@ -2,6 +2,7 @@ import { m, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import PortfolioVisual from './PortfolioVisual'
 import { Counter, Magnetic, Marquee, Parallax, Reveal, RotatingWord, SplitText } from './motion'
+import XrPole from './XrPole'
 import { caseMediaByProject, projectMedia } from '../data/structure'
 import { marqueeStack } from '../data/cv'
 import { useT } from '../i18n'
@@ -134,6 +135,8 @@ export default function HomeExperience() {
           )
         })}
       </section>
+
+      <XrPole />
 
       <section className="portfolio-capabilities">
         <div className="capabilities-heading">
