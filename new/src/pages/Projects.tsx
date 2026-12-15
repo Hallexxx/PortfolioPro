@@ -2,12 +2,13 @@ import { useEffect } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import PortfolioVisual from '../components/PortfolioVisual'
+import XrPole from '../components/XrPole'
 import { Magnetic, Marquee, Parallax, Reveal, SplitText } from '../components/motion'
 import { caseMedia, caseMediaByProject, projectMedia } from '../data/structure'
 import { useT } from '../i18n'
 import './PortfolioPages.css'
 
-const concepts = caseMedia.filter(entry => !entry.portfolioId)
+const concepts = caseMedia.filter(entry => !entry.portfolioId && !entry.pole)
 
 export default function Projects() {
   const location = useLocation()
@@ -35,6 +36,7 @@ export default function Projects() {
             {projectMedia.map((media, index) => (
               <a key={media.id} href={`#${media.id}`}>{String(index + 1).padStart(2, '0')} {t.projects[media.id].name}</a>
             ))}
+            <a href="#xr">XR {t.xr.title}</a>
           </div>
         </Reveal>
       </header>
@@ -78,6 +80,8 @@ export default function Projects() {
           </section>
         )
       })}
+
+      <XrPole />
 
       {concepts.length > 0 && (
         <section className="projects-concepts">

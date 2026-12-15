@@ -115,7 +115,9 @@ function Gallery({ media, text, lang }: Entry) {
               <figure>
                 {flat
                   ? <img src={src} alt={alt} loading="lazy" decoding="async" width={1440} height={900} />
-                  : <Phone src={src} alt={alt} />}
+                  : media.galleryKind === 'store'
+                    ? <img className="store-shot" src={src} alt={alt} loading="lazy" decoding="async" width={720} height={1565} />
+                    : <Phone src={src} alt={alt} />}
                 <figcaption>{caption}</figcaption>
               </figure>
             </Reveal>
@@ -259,7 +261,7 @@ export default function CaseStudyPage() {
 
   const text = dict.cases[media.slug]
   const entry = { media, text, lang }
-  const others = caseMedia.filter(item => item.slug !== media.slug)
+  const others = caseMedia.filter(item => item.slug !== media.slug && item.pole === media.pole)
   const links = media.links.map((url, index) => ({ url, label: text.linkLabels[index] ?? url }))
 
   return (

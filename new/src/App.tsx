@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { LazyMotion, domAnimation } from 'framer-motion'
 import Navbar from './components/Navbar'
 import PageTransition from './components/PageTransition'
@@ -24,6 +24,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomeExperience />} />
               <Route path="/projets" element={<Projects />} />
+              <Route path="/projets/immo-compta" element={<Navigate to="/projets/nidovya" replace />} />
               <Route path="/projets/:slug" element={<CaseStudy />} />
               <Route path="/cv" element={<CV />} />
               <Route path="/contact" element={<Contact />} />

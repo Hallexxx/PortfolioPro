@@ -1,4 +1,5 @@
 import type { Dictionary } from '../types'
+import xr from './xr-en.ts'
 
 const en: Dictionary = {
   code: 'en',
@@ -371,8 +372,8 @@ const en: Dictionary = {
       contribution: 'I built the survey editor, the reading of answers and the self-assessment framework based on the national quality standard.',
       details: ['Custom surveys', 'Results and campaigns', 'Tracked action plan'],
     },
-    'planete-immo': {
-      name: 'Planete Immo',
+    nidovya: {
+      name: 'Nidovya',
       field: 'Real estate, web and mobile',
       description: 'Properties, tenants, rents and assets in an interface that follows both daily rentals and long-term decisions.',
       contribution: 'I built the web and mobile views, the asset cockpit and the flows that follow leases and rents.',
@@ -402,8 +403,8 @@ const en: Dictionary = {
         { title: 'Move forward', text: 'One task after another, with its deadline and the person in charge.' },
         { title: 'Share', text: 'Invite the other heirs and the office when you are ready.' },
       ],
-      shotCaptions: ['Today', 'Tasks', 'Letters', 'Documents', 'Family', 'Estate', 'Estimator', 'The notary', 'Support', 'Everything else'],
-      imageLabel: 'Screenshots of the iPhone app and the Mac app, on a fictional example case',
+      shotCaptions: ["Case home", "Documents", "Estate", "Transfer estimator", "Family", "Encrypted personal space"],
+      imageLabel: "Screenshots of the iPhone app and the Mac app, on a fictional example case (translated headlines, app interface in French)",
       pricing: 'Free for families',
       pricingNote: 'The application is free for families: notary offices offer it under their own name. The website and the web app are live; the iPhone, Android and Mac versions are built and signed, and publishing them on the stores is the next step.',
       linkLabels: ['Open the website'],
@@ -704,14 +705,14 @@ const en: Dictionary = {
         note: { title: 'Public reviews, freely chosen.', text: 'Every respondent can receive the same invitation to publish a review on Google or another platform. The private answer stays separate from the public review: no automatic publishing, no sorting by score.' },
       },
     },
-    'immo-compta': {
+    nidovya: {
       kind: 'Real estate and assets',
       status: 'Live on the web',
       eyebrow: 'Property assets, with no blind spot',
       title: 'See further than the next rent.',
-      lead: 'Planete Immo brings properties, tenants, rents, documents and accounting into one space. Its asset cockpit also helps compare decisions over several years.',
+      lead: 'Nidovya brings properties, tenants, rents, documents and accounting into one space. Its asset cockpit also helps compare decisions over several years.',
       intro: 'From daily rentals to tomorrow choices.',
-      introText: 'Born from the ImmoCompta project, Planete Immo gives owners and managers a shared view of their assets. The web is where cases get detail, the mobile keeps the essentials at hand.',
+      introText: 'Born from the ImmoCompta project, Nidovya gives owners and managers a shared view of their assets. The web is where cases get detail, the mobile keeps the essentials at hand.',
       chip: 'Web and mobile',
       features: [
         { title: 'The whole portfolio in one place', text: 'Property sheets, tenancies, leases and tenants, in a navigation built for several assets.' },
@@ -728,67 +729,28 @@ const en: Dictionary = {
       imageLabel: 'Screenshots of the application on iPhone and of the web area; no tenant data is published',
       pricing: 'Free plan',
       pricingNote: 'The official website offers a free plan for one property, as well as paid plans. The mobile application shown here runs in development and is not published on the stores.',
-      linkLabels: ['Open Planete Immo', 'See the pricing'],
+      linkLabels: ['Open Nidovya', 'See the pricing'],
       faq: [
-        { q: 'Who is Planete Immo for?', a: 'For landlords and managers who follow their properties, their tenants and their asset decisions in one tool.' },
+        { q: 'Who is Nidovya for?', a: 'For landlords and managers who follow their properties, their tenants and their asset decisions in one tool.' },
         { q: 'Can I start for free?', a: 'The official website offers a free plan for one property. The other plans are detailed on its pricing page.' },
         { q: 'What does the asset cockpit show?', a: 'Depending on the data entered, it brings together value, debt, yield and projections, then offers scenarios to compare.' },
         { q: 'Is the mobile application on the stores?', a: 'No. It runs in the project and was captured on an iPhone simulator.' },
         { q: 'Do the screenshots show private data?', a: 'No. They show the interface, with no tenant details and no private documents.' },
       ],
       deepdive: {
-        index: 'Planete Immo on the web',
+        index: 'Nidovya on the web',
         title: 'Deciding with',
         titleEm: 'the whole picture.',
         text: 'The asset cockpit, opened in the web build. The framing keeps the real interface while leaving out private details.',
-        stageAlt: 'Web interface of the Planete Immo asset cockpit',
+        stageAlt: 'Web interface of the Nidovya asset cockpit',
         stageUrl: 'planete-immo.com',
         cards: [],
         note: { title: 'One application, two rhythms', text: 'On a computer, the detail of each case. On a phone, an immediate read of what matters.' },
       },
     },
-    nidtempo: {
-      kind: 'Nursery attendance',
-      status: 'Concept',
-      eyebrow: 'Every arrival counts',
-      title: 'Who is here, at a glance.',
-      lead: 'NidTempo imagines nursery attendance as a thread through the day: arrivals, departures and gaps become immediately readable for the team.',
-      intro: 'The right number of children, at the right moment.',
-      introText: 'The concept answers a concrete need: knowing who is actually there, spotting absences and keeping a history useful to the team and to management.',
-      features: [
-        { title: 'Check in within seconds', text: 'Record a child arriving and leaving with a clear timestamp, and a traced correction when needed.' },
-        { title: 'See the group live', text: 'Tell apart children expected, present, absent or already gone, to organise the day.' },
-        { title: 'Prepare the reports', text: 'Attendance history, the gap between planned and actual, and exports to check before invoicing.' },
-      ],
-      steps: [
-        { title: 'Plan', text: 'Import or enter the expected schedule.' },
-        { title: 'Check in', text: 'Record arrivals and departures as the day goes.' },
-        { title: 'Review', text: 'Check the gaps and export the history.' },
-      ],
-      shotCaptions: [],
-      imageLabel: 'Concept mock-up of NidTempo',
-      pricing: 'To be defined',
-      pricingNote: 'A project still being designed. Pricing will come when the offer is ready.',
-      linkLabels: [],
-      faq: [
-        { q: 'Is this an available application?', a: 'No. NidTempo is presented as a product concept.' },
-        { q: 'Who would record an arrival?', a: 'The concept plans a simple check-in for the team, with an overview for management.' },
-        { q: 'How do you tell an absence from a late arrival?', a: 'The view separates children expected, present, absent and already gone.' },
-        { q: 'Could it replace Planete Creche?', a: 'No. The scope is focused on attendance. An integration remains to be defined.' },
-      ],
-      deepdive: {
-        index: 'A day easier to read',
-        title: 'From the first hello',
-        titleEm: 'to the last goodbye.',
-        text: 'The concept follows the real course of the day and keeps a usable history without adding work for the team.',
-        cards: [
-          { tag: 'Arrivals', title: 'Check in fast', text: 'A clear gesture to record the arrival time, visible to management straight away.' },
-          { tag: 'Absences', title: 'Anticipate', text: 'Tell apart a reported absence, a late arrival and a child still expected, to adjust the day.' },
-          { tag: 'History', title: 'Find the facts', text: 'Keep a trace of hours and corrections to make checks easier.' },
-        ],
-      },
-    },
+    ...xr.cases,
   },
+  xr: xr.pole,
 }
 
 export default en

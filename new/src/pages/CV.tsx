@@ -56,7 +56,7 @@ export default function CV() {
           </div>
         ))}
         <div>
-          <strong><Counter value={caseMedia.length} /></strong>
+          <strong><Counter value={caseMedia.filter(entry => !entry.pole).length} /></strong>
           <b>{t.cvPage.casesLabel}</b>
           <p>{t.cvPage.casesDetail}</p>
         </div>

@@ -1,4 +1,4 @@
-import type { CaseSlug, ProjectId } from '../data/structure'
+import type { CaseSlug, ProjectId, XrSlug } from '../data/structure'
 
 export type Pair = { title: string; text: string }
 
@@ -42,6 +42,17 @@ export type CaseText = {
     note?: Pair
   }
 }
+
+export type XrPole = {
+  label: string
+  title: string
+  titleEm: string
+  text: string
+  targets: string[]
+  cta: string
+}
+
+export type XrText = { pole: XrPole; cases: Record<XrSlug, CaseText> }
 
 export type TimelineText = { title: string; summary: string; lines: string[] }
 
@@ -172,4 +183,5 @@ export type Dictionary = {
   }
   projects: Record<ProjectId, ProjectText>
   cases: Record<CaseSlug, CaseText>
+  xr: XrPole
 }

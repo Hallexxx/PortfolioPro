@@ -6,11 +6,13 @@
 
 export type ProjectId =
   | 'sillage' | 'paraphe' | 'planete-creche' | 'watchlist'
-  | 'elan' | 'nova' | 'qualiecho' | 'planete-immo'
+  | 'elan' | 'nova' | 'qualiecho' | 'nidovya'
 
 export type CaseSlug =
   | 'sillage' | 'paraphe' | 'planete-creche' | 'watchlist' | 'elan'
-  | 'nova' | 'qualiecho' | 'immo-compta' | 'nidtempo'
+  | 'nova' | 'qualiecho' | 'nidovya' | XrSlug
+
+export type XrSlug = 'atlas' | 'agora' | 'praetor' | 'nidovya-vr'
 
 export type ProjectMedia = {
   id: ProjectId
@@ -24,13 +26,14 @@ export type ProjectMedia = {
 export type CaseMedia = {
   slug: CaseSlug
   portfolioId?: ProjectId
+  pole?: 'xr'
   name: string
   num: string
   accent: string
   icon?: string
   stack: string[]
   hero: { desktop?: string; desktop2?: string; phone?: string; phone2?: string }
-  galleryKind: 'phone' | 'flat' | 'concept'
+  galleryKind: 'phone' | 'flat' | 'concept' | 'store'
   shots: string[]
   mobileShots?: string[]
   links: string[]
@@ -88,7 +91,7 @@ export const projectMedia: ProjectMedia[] = [
     link: 'https://qualiecho.onrender.com',
   },
   {
-    id: 'planete-immo', accent: 'immo',
+    id: 'nidovya', accent: 'immo',
     stack: ['React', 'React Native', 'TypeScript'],
     image: '/cases/immo-web-patrimoine.webp', mobile: '/cases/immo-mobile-patrimoine.webp',
     link: 'https://planete-immo.com',
@@ -100,19 +103,16 @@ export const caseMedia: CaseMedia[] = [
     slug: 'sillage', portfolioId: 'sillage', name: 'Sillage', num: '01', accent: 'sillage',
     icon: '/cases/sillage-icon.webp',
     stack: ['React', 'Vite', 'TypeScript', 'Expo', 'Electron', 'Hono', 'Neon Postgres'],
-    hero: { desktop: '/cases/sillage-app-aujourdhui.webp', phone: '/cases/sillage-mobile-aujourdhui.webp' },
-    galleryKind: 'phone',
+    hero: { desktop: '/cases/sillage-app-aujourdhui.webp', phone: '/cases/sillage-mobile-aujourdhui.webp', phone2: '/cases/sillage-mobile-demarches.webp' },
+    // Visuels des stores : l'accroche est traduite, l'interface de l'app reste en français.
+    galleryKind: 'store',
     shots: [
-      '/cases/sillage-mobile-aujourdhui.webp',
-      '/cases/sillage-mobile-demarches.webp',
-      '/cases/sillage-mobile-courriers.webp',
-      '/cases/sillage-mobile-pieces.webp',
-      '/cases/sillage-mobile-famille.webp',
-      '/cases/sillage-mobile-patrimoine.webp',
-      '/cases/sillage-mobile-simulateur.webp',
-      '/cases/sillage-mobile-notaire.webp',
-      '/cases/sillage-mobile-aides.webp',
-      '/cases/sillage-mobile-plus.webp',
+      '/cases/sillage/{lang}/accueil.webp',
+      '/cases/sillage/{lang}/documents.webp',
+      '/cases/sillage/{lang}/patrimoine.webp',
+      '/cases/sillage/{lang}/simulateur.webp',
+      '/cases/sillage/{lang}/famille.webp',
+      '/cases/sillage/{lang}/preparer.webp',
     ],
     links: ['https://sillage-familles.onrender.com'],
     deepdive: {
@@ -272,7 +272,7 @@ export const caseMedia: CaseMedia[] = [
     deepdive: { layout: 'grid', cards: [undefined, undefined, undefined, undefined] },
   },
   {
-    slug: 'immo-compta', portfolioId: 'planete-immo', name: 'Planete Immo', num: '08', accent: 'immo',
+    slug: 'nidovya', portfolioId: 'nidovya', name: 'Nidovya', num: '08', accent: 'immo',
     icon: '/cases/immo-icon.webp',
     stack: ['React', 'React Native', 'TypeScript'],
     hero: { desktop: '/cases/immo-web-patrimoine.webp', phone: '/cases/immo-mobile-patrimoine.webp' },
@@ -282,8 +282,35 @@ export const caseMedia: CaseMedia[] = [
     deepdive: { layout: 'web', stage: '/cases/immo-web-patrimoine.webp', cards: [] },
   },
   {
-    slug: 'nidtempo', name: 'NidTempo', num: '09', accent: 'nidtempo',
-    stack: ['React Native'],
+    slug: 'atlas', pole: 'xr', name: 'Atlas', num: 'XR 01', accent: 'xr',
+    stack: ['WebXR', 'React Three Fiber', '@react-three/xr', 'TypeScript'],
+    hero: {},
+    galleryKind: 'concept',
+    shots: [],
+    links: [],
+    deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
+  },
+  {
+    slug: 'agora', pole: 'xr', name: 'Agora', num: 'XR 02', accent: 'xr',
+    stack: ['WebXR', 'React Three Fiber', '@react-three/xr', 'Cloudflare Workers', 'API Claude'],
+    hero: {},
+    galleryKind: 'concept',
+    shots: [],
+    links: [],
+    deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
+  },
+  {
+    slug: 'praetor', pole: 'xr', name: 'Praetor', num: 'XR 03', accent: 'xr',
+    stack: ['WebXR', 'React Three Fiber', '@react-three/xr', 'Cloudflare Workers', 'API Claude'],
+    hero: {},
+    galleryKind: 'concept',
+    shots: [],
+    links: [],
+    deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
+  },
+  {
+    slug: 'nidovya-vr', pole: 'xr', name: 'Nidovya VR', num: 'XR 04', accent: 'xr',
+    stack: ['WebXR', 'React Three Fiber', '@react-three/xr'],
     hero: {},
     galleryKind: 'concept',
     shots: [],
@@ -291,6 +318,8 @@ export const caseMedia: CaseMedia[] = [
     deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
   },
 ]
+
+export const xrMedia = caseMedia.filter(entry => entry.pole === 'xr')
 
 export const caseMediaBySlug = (slug: string) => caseMedia.find(entry => entry.slug === slug)
 export const caseMediaByProject = (id: string) => caseMedia.find(entry => entry.portfolioId === id)
