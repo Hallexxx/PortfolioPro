@@ -146,6 +146,14 @@
 .scroll-row-rail{display:flex;align-items:flex-start;gap:2rem;width:max-content;padding:0 max(5vw,calc((100vw - 1480px)/2))}
 .scroll-row.is-sliding .scroll-row-rail{will-change:transform}
 .scroll-row-rail>*{flex:0 0 auto;scroll-snap-align:center}
+/* Galerie épinglée : la section reste sous la barre de navigation et la rangée avance pendant le défilement.
+   Les captures prennent la hauteur qui reste sous le titre, pour que la rangée tienne dans l'écran. */
+.pin-row.is-pinned{padding:0;overflow:clip}
+.pin-row.is-pinned .pin-row-sticky{position:sticky;top:var(--pin-top,0px);height:calc(100svh - var(--pin-top,0px));display:flex;flex-direction:column;justify-content:center;gap:clamp(1.25rem,4vh,3rem);overflow:hidden}
+.pin-row.is-pinned .case-head{margin-bottom:0}
+.pin-row.is-pinned .scroll-row{overflow:visible}
+.pin-row.is-pinned .scroll-row-rail{will-change:transform}
+.pin-row.is-pinned .case-gallery-track .dev-phone,.pin-row.is-pinned .case-gallery-track .store-shot,.pin-row.is-pinned .case-shots-row .dev-phone{width:min(296px,calc((100svh - var(--pin-top,0px) - var(--head-h,0px) - 9rem) / 2.2))}
 .case-shots-row figure{margin:0}
 .case-shots-row .dev-phone{width:min(296px,34vh)}
 .case-shots-row figcaption{display:flex;gap:.7rem;margin-top:1rem;font-size:.78rem;font-weight:800;letter-spacing:.06em}

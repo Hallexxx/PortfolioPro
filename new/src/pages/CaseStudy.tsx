@@ -3,7 +3,7 @@ import { m, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-
 import { Link, useParams } from 'react-router-dom'
 import { caseMedia, caseMediaBySlug, resolveImage, type CaseMedia } from '../data/structure'
 import type { CaseText } from '../i18n/types'
-import { Magnetic, Parallax, Reveal, ScrollRow, SplitText } from '../components/motion'
+import { Magnetic, Parallax, PinnedRow, Reveal, ScrollRow, SplitText } from '../components/motion'
 import { useI18n } from '../i18n'
 import './CaseStudy.css'
 
@@ -96,33 +96,48 @@ function Gallery({ media, text, lang }: Entry) {
   const { dict } = useI18n()
   if (!media.shots.length) return null
   const flat = media.galleryKind === 'flat'
+  const label = `${media.name}, ${dict.casePage.galleryLabel}`
+  const head = (
+    <div className="case-head">
+      <div>
+        <span className="case-index">{dict.casePage.galleryLabel}</span>
+        <SplitText as="h2" text={dict.casePage.galleryTitle} />
+      </div>
+      <p>{text.imageLabel}</p>
+    </div>
+  )
+  const shots = media.shots.map((shot, index) => {
+    const src = resolveImage(shot, lang)
+    const caption = text.shotCaptions[index] ?? ''
+    const alt = `${media.name}, ${caption.toLowerCase()}`
+    return (
+      <Reveal as="div" key={shot} dir={index % 2 ? 'right' : 'left'} delay={index * 0.04} amount={0.25}>
+        <figure>
+          {flat
+            ? <img src={src} alt={alt} loading="lazy" decoding="async" width={1440} height={900} />
+            : media.galleryKind === 'store'
+              ? <img className="store-shot" src={src} alt={alt} loading="lazy" decoding="async" width={720} height={1565} />
+              : <Phone src={src} alt={alt} />}
+          <figcaption>{caption}</figcaption>
+        </figure>
+      </Reveal>
+    )
+  })
+
+  // Five phone captures or more: the section pins and the row slides while the page scrolls.
+  if (!flat && media.shots.length > 4) {
+    return (
+      <PinnedRow id="captures" className="case-gallery" head={head} rowClassName="case-gallery-track" label={label}>
+        {shots}
+      </PinnedRow>
+    )
+  }
+
   return (
     <section className="case-gallery" id="captures">
-      <div className="case-head">
-        <div>
-          <span className="case-index">{dict.casePage.galleryLabel}</span>
-          <SplitText as="h2" text={dict.casePage.galleryTitle} />
-        </div>
-        <p>{text.imageLabel}</p>
-      </div>
-      <ScrollRow className={`case-gallery-track ${flat ? 'flat' : ''}`} label={`${media.name}, ${dict.casePage.galleryLabel}`}>
-        {media.shots.map((shot, index) => {
-          const src = resolveImage(shot, lang)
-          const caption = text.shotCaptions[index] ?? ''
-          const alt = `${media.name}, ${caption.toLowerCase()}`
-          return (
-            <Reveal as="div" key={shot} dir={index % 2 ? 'right' : 'left'} delay={index * 0.04} amount={0.25}>
-              <figure>
-                {flat
-                  ? <img src={src} alt={alt} loading="lazy" decoding="async" width={1440} height={900} />
-                  : media.galleryKind === 'store'
-                    ? <img className="store-shot" src={src} alt={alt} loading="lazy" decoding="async" width={720} height={1565} />
-                    : <Phone src={src} alt={alt} />}
-                <figcaption>{caption}</figcaption>
-              </figure>
-            </Reveal>
-          )
-        })}
+      {head}
+      <ScrollRow className={`case-gallery-track ${flat ? 'flat' : ''}`} label={label}>
+        {shots}
       </ScrollRow>
     </section>
   )
@@ -325,15 +340,21 @@ export default function CaseStudyPage() {
       </section>
 
       {media.mobileShots && media.mobileShots.length > 0 && text.mobileCaptions && (
-        <section className="case-mobile" id="mobile">
-          <div className="case-head">
-            <div>
-              <span className="case-index">{media.name} {dict.casePage.mobileLabel}</span>
-              <h2>{text.mobileIntro?.title ?? `${dict.casePage.mobileTitle} ${dict.casePage.mobileTitleEm}`}</h2>
+        <PinnedRow
+          id="mobile"
+          className="case-mobile"
+          rowClassName="case-shots-row"
+          label={`${media.name} ${dict.casePage.onPhone}`}
+          head={(
+            <div className="case-head">
+              <div>
+                <span className="case-index">{media.name} {dict.casePage.mobileLabel}</span>
+                <h2>{text.mobileIntro?.title ?? `${dict.casePage.mobileTitle} ${dict.casePage.mobileTitleEm}`}</h2>
+              </div>
+              <p>{text.mobileIntro?.text}</p>
             </div>
-            <p>{text.mobileIntro?.text}</p>
-          </div>
-          <ScrollRow className="case-shots-row" label={`${media.name} ${dict.casePage.onPhone}`}>
+          )}
+        >
             {media.mobileShots.map((shot, index) => (
               <Reveal as="div" key={shot} dir={index % 2 ? 'right' : 'left'} delay={index * 0.05} amount={0.2}>
                 <figure>
@@ -342,8 +363,7 @@ export default function CaseStudyPage() {
                 </figure>
               </Reveal>
             ))}
-          </ScrollRow>
-        </section>
+        </PinnedRow>
       )}
 
       <section className="case-features" id="experience">

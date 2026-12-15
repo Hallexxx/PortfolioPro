@@ -245,3 +245,77 @@ export function ScrollRow({ children, className, label }: { children: ReactNode;
     </div>
   )
 }
+
+/**
+ * Section pinned under the nav while its row of captures slides from right to left.
+ * The page scroll drives the row directly, without a spring, so it stays smooth under a finger too.
+ * With reduced motion or a very short window, it is a plain row you swipe.
+ */
+export function PinnedRow({ id, className, head, rowClassName, label, children }: {
+  id?: string
+  className?: string
+  head: ReactNode
+  rowClassName?: string
+  label?: string
+  children: ReactNode
+}) {
+  const reduced = useReducedMotion()
+  const section = useRef<HTMLElement>(null)
+  const sticky = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLDivElement>(null)
+  const [pinned, setPinned] = useState(false)
+
+  useEffect(() => {
+    const outer = section.current
+    const box = sticky.current
+    const inner = rail.current
+    if (reduced || !outer || !box || !inner) return undefined
+    let span = 0
+    let top = 0
+    let frameId = 0
+    const update = () => {
+      frameId = 0
+      const travel = outer.offsetHeight - box.offsetHeight
+      const ratio = travel > 0 ? Math.min(Math.max((top - outer.getBoundingClientRect().top) / travel, 0), 1) : 0
+      inner.style.transform = span ? `translate3d(${(-ratio * span).toFixed(1)}px,0,0)` : ''
+    }
+    const onScroll = () => {
+      if (!frameId) frameId = requestAnimationFrame(update)
+    }
+    const measure = () => {
+      const active = window.innerHeight >= 520
+      setPinned(active)
+      top = document.querySelector<HTMLElement>('.portfolio-nav')?.offsetHeight ?? 0
+      const headBox = box.firstElementChild as HTMLElement | null
+      box.style.setProperty('--pin-top', `${top}px`)
+      box.style.setProperty('--head-h', `${headBox?.offsetHeight ?? 0}px`)
+      span = active ? Math.max(inner.scrollWidth - box.clientWidth, 0) : 0
+      outer.style.height = active ? `${span + window.innerHeight - top}px` : ''
+      update()
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(inner)
+    window.addEventListener('resize', measure)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frameId)
+      outer.style.height = ''
+      inner.style.transform = ''
+    }
+  }, [reduced])
+
+  return (
+    <section ref={section} id={id} className={`pin-row ${pinned ? 'is-pinned' : ''} ${className || ''}`}>
+      <div ref={sticky} className="pin-row-sticky">
+        {head}
+        <div className={`scroll-row ${pinned ? 'is-sliding' : ''} ${rowClassName || ''}`} tabIndex={pinned ? undefined : 0} aria-label={label}>
+          <div ref={rail} className="scroll-row-rail">{children}</div>
+        </div>
+      </div>
+    </section>
+  )
+}
