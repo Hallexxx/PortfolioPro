@@ -148,7 +148,7 @@ function Deepdive({ media, text, lang }: Entry) {
       </div>
 
       {shape.stage && (
-        <Reveal dir="up" className="case-stage">
+        <Reveal dir="up" amount={0.05} className="case-stage">
           <Laptop src={resolveImage(shape.stage, lang)} alt={deep.stageAlt || ''} url={deep.stageUrl} />
         </Reveal>
       )}
@@ -184,7 +184,7 @@ function Deepdive({ media, text, lang }: Entry) {
                     <p>{card.text}</p>
                   </div>
                 </Reveal>
-                <Reveal dir={index % 2 ? 'left' : 'right'} delay={0.08}>
+                <Reveal dir={index % 2 ? 'left' : 'right'} delay={0.08} amount={0.05}>
                   <Parallax distance={22}>
                     {src && <Laptop src={src} alt={card.alt || ''} url={card.url} />}
                   </Parallax>
