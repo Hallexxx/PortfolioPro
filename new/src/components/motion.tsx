@@ -66,8 +66,8 @@ export function SplitText({ text, className, delay = 0, stagger = 0.04, as: Tag 
           {index > 0 && ' '}
           <span className="split-word" aria-hidden="true">
             <m.span
-              initial={{ y: '104%' }}
-              animate={inView ? { y: '0%' } : { y: '104%' }}
+              initial={{ y: '135%' }}
+              animate={inView ? { y: '0%' } : { y: '135%' }}
               transition={{ duration: 0.72, delay: delay + index * stagger, ease: EASE }}
             >
               {word}
@@ -176,13 +176,12 @@ export function RotatingWord({ words, interval = 2600, className }: { words: str
 
   return (
     <span className={`rotating-word ${className || ''}`} aria-hidden="true">
-      <span className="rotating-word-sizer">{words.reduce((a, b) => (a.length > b.length ? a : b))}</span>
       {words.map((word, position) => (
         <m.span
           key={word}
           className="rotating-word-item"
           initial={false}
-          animate={position === index ? { y: '0%', opacity: 1 } : { y: position < index ? '-110%' : '110%', opacity: 0 }}
+          animate={position === index ? { y: '0%', opacity: 1 } : { y: position < index ? '-135%' : '135%', opacity: 0 }}
           // Opacity settles faster than the slide, so two words never sit on top of each other.
           transition={{ y: { duration: 0.62, ease: EASE }, opacity: { duration: 0.26, ease: 'easeOut' } }}
         >
