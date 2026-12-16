@@ -1,9 +1,11 @@
-.split-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
-.split-word>span{display:inline-block}
+/* Le masque ne coupe que sous la ligne : jambages, accents, italique et approche des lettres restent visibles. */
+.split-word{display:inline-block;vertical-align:bottom;clip-path:inset(-.5em -.5em -.24em -.5em);max-width:100%}
+.split-word>span{display:inline-block;max-width:100%;hyphens:auto;overflow-wrap:break-word}
 
-.rotating-word{position:relative;display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
-.rotating-word-sizer{display:block;visibility:hidden;white-space:nowrap}
-.rotating-word-item{position:absolute;inset:0;display:block;white-space:nowrap}
+/* Tous les mots sur la meme case de grille : la largeur est celle du plus large, pas du plus long en lettres. */
+.rotating-word{display:inline-grid;vertical-align:bottom;max-width:100%;clip-path:inset(-.3em -.4em -.24em -.4em)}
+/* Les intitulés longs (allemand) passent à la ligne au lieu de déborder du titre. */
+.rotating-word-item{grid-area:1/1;display:block;text-wrap:balance;hyphens:auto}
 
 .marquee{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .marquee-track{display:flex;width:max-content;animation:marquee-roll 38s linear infinite}
