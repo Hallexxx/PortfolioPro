@@ -53,7 +53,7 @@ const it: Dictionary = {
       label: 'Chi sono',
       title: 'Il mio percorso',
       titleEm: 'e il mio lavoro.',
-      text: "Studio informatica alla magistrale di Ynov Sophia Antipolis e lavoro in apprendistato da Kletel Multimédia. Lavoro tanto sull'interfaccia quanto sul server, sui dati e sul rilascio. Il resto del tempo sviluppo le mie applicazioni.",
+      text: "Studio informatica alla magistrale di Ynov Sophia Antipolis e lavoro in apprendistato da Kletel Multimédia. Lavoro tanto sull'interfaccia quanto sul server, sui dati e sul rilascio. Il resto del tempo sviluppo le mie applicazioni con il nome",
       identity: [
         { label: 'Nome', value: 'Alexandre Perez' },
         { label: 'Nato il', value: '11 agosto 2004' },
@@ -422,7 +422,7 @@ const it: Dictionary = {
         titleEm: 'su tutti gli schermi.',
         text: "Il sito presenta il prodotto alle famiglie e agli studi. L'applicazione invece è la stessa sul web, su Mac e sul telefono: un solo codice, una sola regola di business.",
         stageAlt: 'Sito di Sillage, accompagnamento nelle successioni per le famiglie',
-        stageUrl: 'sillage-familles.onrender.com',
+        stageUrl: 'sillage-succession.fr',
         cards: [
           { tag: '01 / Avanzare', title: 'Ogni pratica ha la sua data.', text: "Le pratiche sono ordinate nel tempo, con il termine di legge, il responsabile e i documenti. Un'esportazione del calendario porta le scadenze nell'agenda della famiglia.", alt: 'Elenco delle pratiche in Sillage su computer', url: 'Sillage, pratiche' },
           { tag: '02 / Scrivere', title: 'Le lettere partono insieme.', text: 'Le lettere sono già scritte per ogni ente. La famiglia le rilegge, le esporta in PDF e segna quelle inviate. Senza risposta dopo quindici giorni, viene proposto il sollecito.', alt: 'Lettere pronte da inviare in Sillage', url: 'Sillage, lettere' },
@@ -459,7 +459,7 @@ const it: Dictionary = {
       imageLabel: "Schermate di Paraphe su iPhone e nell'app web, con i dati dimostrativi",
       pricing: 'Non ancora in commercio',
       pricingNote: 'Le applicazioni funzionano su un database reale: account, fascicoli, documenti e appuntamenti vengono dal server. Restano da validare le regole con un notaio, da misurare la qualità di lettura su documenti reali anonimizzati e da firmare le applicazioni prima di qualsiasi uso in produzione. I fascicoli e gli importi mostrati qui sono inventati.',
-      linkLabels: [],
+      linkLabels: ['Aprire il sito'],
       faq: [
         { q: "Paraphe redige l'atto?", a: "No. Legge, incrocia e prepara. La redazione dell'atto e la responsabilità che ne deriva restano al notaio. Ogni rilievo si conferma o si scarta a mano." },
         { q: 'Bisogna cambiare gestionale?', a: 'No. Paraphe lavora accanto a iNot, Kivia o Fichorga: legge file e restituisce una scheda da copiare. Non c è nulla da installare presso il fornitore.' },
@@ -743,7 +743,7 @@ const it: Dictionary = {
         titleEm: "una visione d'insieme.",
         text: "Il cruscotto patrimoniale, aperto nella versione web. L'inquadratura conserva l'interfaccia reale lasciando fuori i dati privati.",
         stageAlt: 'Interfaccia web del cruscotto patrimoniale di Nidovya',
-        stageUrl: 'planete-immo.com',
+        stageUrl: 'nidovya.fr',
         cards: [],
         note: { title: "Un'applicazione, due ritmi", text: 'Sul computer il dettaglio delle pratiche. Sul telefono la lettura immediata di ciò che conta.' },
       },

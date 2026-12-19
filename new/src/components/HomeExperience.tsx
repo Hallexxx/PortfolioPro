@@ -82,7 +82,7 @@ export default function HomeExperience() {
         <div className="home-about-head">
           <span>{t.home.about.label}</span>
           <h2><SplitText text={t.home.about.title} /><br /><em><SplitText text={t.home.about.titleEm} delay={0.08} /></em></h2>
-          <p>{t.home.about.text}</p>
+          <p>{t.home.about.text} <a href="https://studioalexandreperez.fr/">Studio Alexandre Perez</a>.</p>
         </div>
         <div className="home-about-grid">
           {t.home.about.identity.map((item, index) => (

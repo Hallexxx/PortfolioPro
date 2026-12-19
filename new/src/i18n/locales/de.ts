@@ -53,7 +53,7 @@ const de: Dictionary = {
       label: 'Über mich',
       title: 'Mein Weg',
       titleEm: 'und meine Arbeit.',
-      text: 'Ich studiere Informatik im Master an der Ynov Sophia Antipolis und arbeite dual bei Kletel Multimédia. Ich arbeite an der Oberfläche genauso wie am Server, an den Daten und am Deployment. In der übrigen Zeit entwickle ich meine eigenen Anwendungen.',
+      text: 'Ich studiere Informatik im Master an der Ynov Sophia Antipolis und arbeite dual bei Kletel Multimédia. Ich arbeite an der Oberfläche genauso wie am Server, an den Daten und am Deployment. In der übrigen Zeit entwickle ich meine eigenen Anwendungen unter dem Namen',
       identity: [
         { label: 'Name', value: 'Alexandre Perez' },
         { label: 'Geboren', value: '11. August 2004' },
@@ -422,7 +422,7 @@ const de: Dictionary = {
         titleEm: 'auf allen Bildschirmen.',
         text: 'Die Website stellt das Produkt Familien und Notariaten vor. Die Anwendung selbst ist im Web, auf dem Mac und auf dem Handy dieselbe: ein Code, eine Fachregel.',
         stageAlt: 'Website von Sillage, Nachlassbegleitung für Familien',
-        stageUrl: 'sillage-familles.onrender.com',
+        stageUrl: 'sillage-succession.fr',
         cards: [
           { tag: '01 / Vorankommen', title: 'Jede Aufgabe hat ihr Datum.', text: 'Die Aufgaben sind in der Zeit angeordnet, mit gesetzlicher Frist, zuständiger Person und Dokumenten. Ein Kalenderexport trägt die Termine in den Familienkalender ein.', alt: 'Aufgabenliste in Sillage am Computer', url: 'Sillage, Aufgaben' },
           { tag: '02 / Schreiben', title: 'Die Briefe gehen gebündelt raus.', text: 'Die Briefe sind für jede Stelle bereits verfasst. Die Familie liest sie, exportiert sie als PDF und markiert die versendeten. Ohne Antwort nach fünfzehn Tagen wird die Erinnerung vorgeschlagen.', alt: 'Fertige Briefe in Sillage', url: 'Sillage, Briefe' },
@@ -459,7 +459,7 @@ const de: Dictionary = {
       imageLabel: 'Aufnahmen von Paraphe auf dem iPhone und in der Web-App, mit den Beispieldaten',
       pricing: 'Noch nicht im Verkauf',
       pricingNote: 'Die Anwendungen laufen auf einer echten Datenbank: Konten, Akten, Dokumente und Termine kommen vom Server. Es bleibt, die Regeln mit einem Notar zu prüfen, die Lesequalität an echten anonymisierten Dokumenten zu messen und die Anwendungen vor jedem Produktivbetrieb zu signieren. Die hier gezeigten Akten und Beträge sind erfunden.',
-      linkLabels: [],
+      linkLabels: ['Website öffnen'],
       faq: [
         { q: 'Entwirft Paraphe die Urkunde?', a: 'Nein. Es liest, vergleicht und bereitet vor. Entwurf und Verantwortung bleiben beim Notar. Jeder Befund wird von Hand bestätigt oder verworfen.' },
         { q: 'Muss man die Fachsoftware wechseln?', a: 'Nein. Paraphe arbeitet neben iNot, Kivia oder Fichorga: es liest Dateien und gibt ein Blatt zum Kopieren zurück. Beim Hersteller muss nichts installiert werden.' },
@@ -743,7 +743,7 @@ const de: Dictionary = {
         titleEm: 'dem ganzen Bild.',
         text: 'Das Vermögens-Cockpit, in der Webfassung geöffnet. Der Ausschnitt zeigt die echte Oberfläche und lässt private Angaben weg.',
         stageAlt: 'Weboberfläche des Vermögens-Cockpits von Nidovya',
-        stageUrl: 'planete-immo.com',
+        stageUrl: 'nidovya.fr',
         cards: [],
         note: { title: 'Eine Anwendung, zwei Rhythmen', text: 'Am Computer das Detail der Vorgänge. Auf dem Handy der sofortige Blick auf das, was zählt.' },
       },

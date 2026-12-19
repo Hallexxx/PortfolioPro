@@ -53,7 +53,7 @@ const fr: Dictionary = {
       label: 'À propos',
       title: 'Mon parcours',
       titleEm: 'et mon travail.',
-      text: "Je suis en master informatique à Ynov Sophia Antipolis et en alternance chez Kletel Multimédia. Je travaille autant sur l'interface que sur le serveur, les données et le déploiement. Le reste du temps, je développe mes propres applications.",
+      text: "Je suis en master informatique à Ynov Sophia Antipolis et en alternance chez Kletel Multimédia. Je travaille autant sur l'interface que sur le serveur, les données et le déploiement. Le reste du temps, je développe mes propres applications sous le nom de",
       identity: [
         { label: 'Nom', value: 'Alexandre Perez' },
         { label: 'Né le', value: '11 août 2004' },
@@ -422,7 +422,7 @@ const fr: Dictionary = {
         titleEm: 'sur tous les écrans.',
         text: "Le site présente le produit aux familles et aux offices. L'application, elle, est la même sur le web, sur Mac et sur le téléphone : un seul code, une seule règle métier.",
         stageAlt: 'Site de Sillage, parcours succession pour les familles',
-        stageUrl: 'sillage-familles.onrender.com',
+        stageUrl: 'sillage-succession.fr',
         cards: [
           { tag: '01 / Avancer', title: 'Chaque démarche a sa date.', text: "Les démarches sont rangées dans le temps, avec leur délai légal, leur responsable et leurs pièces. Un export calendrier reprend les échéances dans l'agenda de la famille.", alt: 'Liste des démarches dans Sillage sur ordinateur', url: 'Sillage, démarches' },
           { tag: '02 / Écrire', title: 'Les lettres partent groupées.', text: "Les courriers sont déjà rédigés pour chaque organisme. La famille les relit, les exporte en PDF et marque ceux qui sont partis. Sans réponse après quinze jours, la relance est proposée.", alt: 'Courriers prêts à envoyer dans Sillage', url: 'Sillage, courriers' },
@@ -459,7 +459,7 @@ const fr: Dictionary = {
       imageLabel: "Captures de Paraphe sur iPhone et dans l'app web, avec le jeu de données de démonstration",
       pricing: 'Pas encore commercialisé',
       pricingNote: "Les applications fonctionnent sur une vraie base : comptes, dossiers, pièces et rendez-vous viennent du serveur. Il reste à valider les règles avec un notaire, à mesurer la qualité de lecture sur de vraies pièces anonymisées et à signer les applications avant toute mise en production. Les dossiers et les montants montrés ici sont fictifs.",
-      linkLabels: [],
+      linkLabels: ['Ouvrir le site'],
       faq: [
         { q: "Paraphe rédige-t-il l'acte ?", a: "Non. Il lit, croise et prépare. La rédaction de l'acte et la responsabilité qui va avec restent celles du notaire. Chaque constat se valide ou s'écarte à la main." },
         { q: 'Faut-il changer de logiciel métier ?', a: "Non. Paraphe travaille à côté d'iNot, Kivia ou Fichorga : il lit des fichiers et rend une fiche à copier. Rien n'est à installer chez l'éditeur." },
@@ -743,7 +743,7 @@ const fr: Dictionary = {
         titleEm: "une vue d'ensemble.",
         text: "Le cockpit patrimonial, ouvert dans la version web. Le cadrage conserve l'interface réelle tout en écartant les coordonnées privées.",
         stageAlt: 'Interface web du cockpit patrimonial Nidovya',
-        stageUrl: 'planete-immo.com',
+        stageUrl: 'nidovya.fr',
         cards: [],
         note: { title: 'Une application, deux rythmes', text: "Sur l'ordinateur, le détail des dossiers. Sur le téléphone, la lecture immédiate de ce qui compte." },
       },

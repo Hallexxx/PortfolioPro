@@ -53,7 +53,7 @@ const es: Dictionary = {
       label: 'Sobre mí',
       title: 'Mi trayectoria',
       titleEm: 'y mi trabajo.',
-      text: 'Estudio un máster en informática en Ynov Sophia Antipolis y trabajo en Kletel Multimédia en formación dual. Trabajo tanto en la interfaz como en el servidor, los datos y el despliegue. El resto del tiempo desarrollo mis propias aplicaciones.',
+      text: 'Estudio un máster en informática en Ynov Sophia Antipolis y trabajo en Kletel Multimédia en formación dual. Trabajo tanto en la interfaz como en el servidor, los datos y el despliegue. El resto del tiempo desarrollo mis propias aplicaciones con el nombre de',
       identity: [
         { label: 'Nombre', value: 'Alexandre Perez' },
         { label: 'Fecha de nacimiento', value: '11 de agosto de 2004' },
@@ -422,7 +422,7 @@ const es: Dictionary = {
         titleEm: 'en todas las pantallas.',
         text: 'El sitio presenta el producto a las familias y a las notarías. La aplicación es la misma en web, en Mac y en el teléfono: un solo código, una sola regla de negocio.',
         stageAlt: 'Sitio de Sillage, acompañamiento en sucesiones para las familias',
-        stageUrl: 'sillage-familles.onrender.com',
+        stageUrl: 'sillage-succession.fr',
         cards: [
           { tag: '01 / Avanzar', title: 'Cada trámite tiene su fecha.', text: 'Los trámites se ordenan en el tiempo, con su plazo legal, su responsable y sus documentos. Una exportación de calendario lleva los vencimientos a la agenda de la familia.', alt: 'Lista de trámites en Sillage en ordenador', url: 'Sillage, trámites' },
           { tag: '02 / Escribir', title: 'Las cartas salen en bloque.', text: 'Las cartas ya están redactadas para cada organismo. La familia las revisa, las exporta en PDF y marca las enviadas. Sin respuesta tras quince días, se propone el recordatorio.', alt: 'Cartas listas para enviar en Sillage', url: 'Sillage, cartas' },
@@ -459,7 +459,7 @@ const es: Dictionary = {
       imageLabel: 'Capturas de Paraphe en iPhone y en la app web, con el conjunto de datos de demostración',
       pricing: 'Aún no comercializado',
       pricingNote: 'Las aplicaciones funcionan sobre una base real: cuentas, expedientes, documentos y citas vienen del servidor. Queda validar las reglas con un notario, medir la calidad de lectura sobre documentos reales anonimizados y firmar las aplicaciones antes de cualquier puesta en producción. Los expedientes y los importes mostrados aquí son ficticios.',
-      linkLabels: [],
+      linkLabels: ['Abrir el sitio'],
       faq: [
         { q: '¿Paraphe redacta el acto?', a: 'No. Lee, cruza y prepara. La redacción del acto y la responsabilidad que conlleva siguen siendo del notario. Cada constatación se valida o se descarta a mano.' },
         { q: '¿Hay que cambiar de software de gestión?', a: 'No. Paraphe trabaja al lado de iNot, Kivia o Fichorga: lee archivos y devuelve una ficha para copiar. No hay que instalar nada en el editor.' },
@@ -743,7 +743,7 @@ const es: Dictionary = {
         titleEm: 'una visión de conjunto.',
         text: 'El cuadro de mando patrimonial, abierto en la versión web. El encuadre conserva la interfaz real dejando fuera los datos privados.',
         stageAlt: 'Interfaz web del cuadro de mando patrimonial de Nidovya',
-        stageUrl: 'planete-immo.com',
+        stageUrl: 'nidovya.fr',
         cards: [],
         note: { title: 'Una aplicación, dos ritmos', text: 'En el ordenador, el detalle de los expedientes. En el teléfono, la lectura inmediata de lo que cuenta.' },
       },

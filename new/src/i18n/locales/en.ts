@@ -53,7 +53,7 @@ const en: Dictionary = {
       label: 'About',
       title: 'My background',
       titleEm: 'and my work.',
-      text: "I am a computer science master's student at Ynov Sophia Antipolis, working at Kletel Multimedia alongside my studies. I work on the interface as much as on the server, the data and the deployment. The rest of the time, I build my own applications.",
+      text: "I am a computer science master's student at Ynov Sophia Antipolis, working at Kletel Multimedia alongside my studies. I work on the interface as much as on the server, the data and the deployment. The rest of the time, I build my own applications under the name",
       identity: [
         { label: 'Name', value: 'Alexandre Perez' },
         { label: 'Born', value: '11 August 2004' },
@@ -422,7 +422,7 @@ const en: Dictionary = {
         titleEm: 'on every screen.',
         text: 'The website introduces the product to families and to offices. The application itself is the same on the web, on Mac and on the phone: one codebase, one set of rules.',
         stageAlt: 'Sillage website, the inheritance companion for families',
-        stageUrl: 'sillage-familles.onrender.com',
+        stageUrl: 'sillage-succession.fr',
         cards: [
           { tag: '01 / Advance', title: 'Every task has a date.', text: 'Tasks are laid out over time, with their legal deadline, the person in charge and their documents. A calendar export puts the deadlines in the family agenda.', alt: 'Task list in Sillage on a computer', url: 'Sillage, tasks' },
           { tag: '02 / Write', title: 'Letters go out as a batch.', text: 'The letters are already written for each organisation. The family reads them, exports them to PDF and marks the ones that were sent. With no reply after fifteen days, a follow-up is offered.', alt: 'Ready-made letters in Sillage', url: 'Sillage, letters' },
@@ -459,7 +459,7 @@ const en: Dictionary = {
       imageLabel: 'Screenshots of Paraphe on iPhone and in the web app, with the demonstration data set',
       pricing: 'Not commercial yet',
       pricingNote: 'The applications run on a real database: accounts, cases, documents and appointments come from the server. The rules still need validation by a notary, the reading quality still needs measuring on real anonymised documents, and the applications need signing before any production use. The cases and amounts shown here are fictional.',
-      linkLabels: [],
+      linkLabels: ['Open the website'],
       faq: [
         { q: 'Does Paraphe draft the deed?', a: 'No. It reads, cross-checks and prepares. Drafting the deed and the responsibility that comes with it stay with the notary. Every finding is accepted or dismissed by hand.' },
         { q: 'Do offices have to change their software?', a: 'No. Paraphe works next to iNot, Kivia or Fichorga: it reads files and returns a sheet to copy. Nothing has to be installed at the vendor.' },
@@ -743,7 +743,7 @@ const en: Dictionary = {
         titleEm: 'the whole picture.',
         text: 'The asset cockpit, opened in the web build. The framing keeps the real interface while leaving out private details.',
         stageAlt: 'Web interface of the Nidovya asset cockpit',
-        stageUrl: 'planete-immo.com',
+        stageUrl: 'nidovya.fr',
         cards: [],
         note: { title: 'One application, two rhythms', text: 'On a computer, the detail of each case. On a phone, an immediate read of what matters.' },
       },

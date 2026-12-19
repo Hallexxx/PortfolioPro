@@ -54,7 +54,7 @@ export const projectMedia: ProjectMedia[] = [
     id: 'sillage', accent: 'sillage',
     stack: ['React', 'Expo', 'Electron', 'Hono', 'Neon Postgres'],
     image: '/cases/sillage-app-aujourdhui.webp', mobile: '/cases/sillage-mobile-aujourdhui.webp',
-    link: 'https://sillage-familles.onrender.com',
+    link: 'https://sillage-succession.fr',
   },
   {
     id: 'paraphe', accent: 'paraphe',
@@ -71,7 +71,7 @@ export const projectMedia: ProjectMedia[] = [
     id: 'watchlist', accent: 'watchlist',
     stack: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
     image: '/cases/watchlist/{lang}/accueil.webp', mobile: '/cases/watchlist/{lang}/programme.webp',
-    link: 'https://watchlist-uth1.onrender.com/',
+    link: 'https://watchlist-app.fr/',
   },
   {
     id: 'elan', accent: 'elan',
@@ -94,7 +94,7 @@ export const projectMedia: ProjectMedia[] = [
     id: 'nidovya', accent: 'immo',
     stack: ['React', 'React Native', 'TypeScript'],
     image: '/cases/immo-web-patrimoine.webp', mobile: '/cases/immo-mobile-patrimoine.webp',
-    link: 'https://planete-immo.com',
+    link: 'https://nidovya.fr',
   },
 ]
 
@@ -114,7 +114,7 @@ export const caseMedia: CaseMedia[] = [
       '/cases/sillage/{lang}/famille.webp',
       '/cases/sillage/{lang}/preparer.webp',
     ],
-    links: ['https://sillage-familles.onrender.com'],
+    links: ['https://sillage-succession.fr'],
     deepdive: {
       layout: 'web',
       stage: '/cases/sillage-site-hero.webp',
@@ -141,7 +141,7 @@ export const caseMedia: CaseMedia[] = [
       '/cases/paraphe-mobile-rendez-vous.webp',
       '/cases/paraphe-mobile-simulateur.webp',
     ],
-    links: [],
+    links: ['https://paraphepro.fr'],
     deepdive: {
       layout: 'web',
       stage: '/cases/paraphe-site-hero.webp',
@@ -196,7 +196,7 @@ export const caseMedia: CaseMedia[] = [
       '/cases/watchlist/{lang}/profil.webp',
     ],
     links: [
-      'https://watchlist-uth1.onrender.com/',
+      'https://watchlist-app.fr/',
       'https://apps.apple.com/fr/app/watchlist/id6767681028',
       'https://play.google.com/store/apps/details?id=com.watchlist.cinememory.app',
     ],
@@ -278,7 +278,7 @@ export const caseMedia: CaseMedia[] = [
     hero: { desktop: '/cases/immo-web-patrimoine.webp', phone: '/cases/immo-mobile-patrimoine.webp' },
     galleryKind: 'phone',
     shots: ['/cases/immo-mobile-patrimoine.webp', '/cases/immo-mobile-modules.webp'],
-    links: ['https://planete-immo.com', 'https://planete-immo.com/pricing'],
+    links: ['https://nidovya.fr', 'https://nidovya.fr/pricing'],
     deepdive: { layout: 'web', stage: '/cases/immo-web-patrimoine.webp', cards: [] },
   },
   {
