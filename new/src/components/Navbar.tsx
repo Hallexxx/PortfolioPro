@@ -7,6 +7,9 @@ import { useT } from '../i18n'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  // Netlify serves pages with a trailing slash: /projets/ is the same page as /projets.
+  const path = location.pathname.replace(/\/+$/, '') || '/'
+  const current = (to: string) => path + location.hash === to || (path === to && !location.hash)
   const { scrollYProgress } = useScroll()
   const t = useT()
 
@@ -31,7 +34,7 @@ export default function Navbar() {
           </Link>
           <div className="nav-links">
             {links.slice(0, 4).map(link => (
-              <Link key={link.to} to={link.to} aria-current={location.pathname + location.hash === link.to || (location.pathname === link.to && !location.hash) ? 'page' : undefined}>{link.label}</Link>
+              <Link key={link.to} to={link.to} aria-current={current(link.to) ? 'page' : undefined}>{link.label}</Link>
             ))}
           </div>
           <div className="nav-end">
@@ -45,7 +48,7 @@ export default function Navbar() {
         {open && (
           <div id="mobile-nav" className="nav-mobile">
             {links.map(link => (
-              <Link key={link.to} to={link.to} aria-current={location.pathname + location.hash === link.to || (location.pathname === link.to && !location.hash) ? 'page' : undefined}>{link.label}</Link>
+              <Link key={link.to} to={link.to} aria-current={current(link.to) ? 'page' : undefined}>{link.label}</Link>
             ))}
           </div>
         )}

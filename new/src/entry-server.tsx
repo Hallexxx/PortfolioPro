@@ -4,9 +4,9 @@ import { StaticRouter } from 'react-router-dom/server'
 import App from './App'
 import { I18nProvider } from './i18n'
 import fr from './i18n/locales/fr'
-import { pageMeta, publicPaths } from './seo'
+import { pageMeta, publicPaths, urlOf } from './seo'
 
-export { publicPaths }
+export { publicPaths, urlOf }
 
 /** Renders one address in French, the language of the pre-rendered pages. */
 export function render(url: string) {
