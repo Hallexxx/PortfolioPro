@@ -1,25 +1,18 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { m, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { m, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import './motion.css'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 type Dir = 'up' | 'down' | 'left' | 'right' | 'none'
 
-const offset: Record<Dir, { x: number; y: number }> = {
-  up: { x: 0, y: 32 },
-  down: { x: 0, y: -32 },
-  left: { x: -36, y: 0 },
-  right: { x: 36, y: 0 },
-  none: { x: 0, y: 0 },
-}
-
 /**
- * Reveals its content once, when it scrolls into view.
- * Only opacity and transform are animated: both run on the compositor,
- * so a page full of these still scrolls at full frame rate.
+ * Reveals its content as it scrolls into view.
+ * The content is always in the HTML and visible by default: the reveal is a CSS
+ * scroll-driven animation, so it never hides anything from a crawler, a browser
+ * without support or a visitor who prefers less motion (see motion.css).
  */
-export function Reveal({ children, dir = 'up', delay = 0, amount = 0.2, className, as = 'div' }: {
+export function Reveal({ children, dir = 'up', delay = 0, className, as: Tag = 'div' }: {
   children: ReactNode
   dir?: Dir
   delay?: number
@@ -27,51 +20,32 @@ export function Reveal({ children, dir = 'up', delay = 0, amount = 0.2, classNam
   className?: string
   as?: 'div' | 'section' | 'article' | 'span' | 'li' | 'p'
 }) {
-  const reduced = useReducedMotion()
-  const Tag = m[as]
-  if (reduced) return <Tag className={className}>{children}</Tag>
-  const from = offset[dir]
-  return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, x: from.x, y: from.y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
-    >
-      {children}
-    </Tag>
-  )
+  const style = delay ? ({ '--reveal-shift': `${Math.round(delay * 100)}%` } as CSSProperties) : undefined
+  return <Tag className={`reveal reveal-${dir}${className ? ` ${className}` : ''}`} style={style}>{children}</Tag>
 }
 
-/** Heading that reveals word by word, each word rising from a clipped line. */
-export function SplitText({ text, className, delay = 0, stagger = 0.04, as: Tag = 'span' }: {
+/**
+ * Heading that reveals word by word, each word rising from a clipped line.
+ * `onLoad` plays it once on arrival (a title at the top of the page);
+ * otherwise it follows the scroll. Either way the words are visible without it.
+ */
+export function SplitText({ text, className, delay = 0, stagger = 0.04, as: Tag = 'span', onLoad = false }: {
   text: string
   className?: string
   delay?: number
   stagger?: number
   as?: 'span' | 'h1' | 'h2' | 'h3' | 'p'
+  onLoad?: boolean
 }) {
-  const reduced = useReducedMotion()
-  const ref = useRef<HTMLElement>(null)
-  // The inner spans are clipped by their mask, so IntersectionObserver must watch the wrapper.
-  const inView = useInView(ref, { once: true, amount: 0.1 })
-  if (reduced) return <Tag className={className}>{text}</Tag>
   const words = text.split(' ')
   return (
-    <Tag ref={ref as never} className={className} aria-label={text}>
+    <Tag className={`split ${onLoad ? 'split-load' : 'split-scroll'}${className ? ` ${className}` : ''}`} aria-label={text}>
       {words.map((word, index) => (
         // A real space between words, so a wrapped line does not start with a leftover gap.
         <Fragment key={`${word}-${index}`}>
           {index > 0 && ' '}
           <span className="split-word" aria-hidden="true">
-            <m.span
-              initial={{ y: '135%' }}
-              animate={inView ? { y: '0%' } : { y: '135%' }}
-              transition={{ duration: 0.72, delay: delay + index * stagger, ease: EASE }}
-            >
-              {word}
-            </m.span>
+            <span style={{ '--i': index, '--split-delay': `${(delay + index * stagger).toFixed(2)}s` } as CSSProperties}>{word}</span>
           </span>
         </Fragment>
       ))}
@@ -79,9 +53,26 @@ export function SplitText({ text, className, delay = 0, stagger = 0.04, as: Tag 
   )
 }
 
+/**
+ * Reduced-motion preference, read after hydration.
+ * The server cannot know it, so the first client render must assume "no preference"
+ * to produce the same markup as the pre-rendered page.
+ */
+export function useReducedAfterMount() {
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return reduced
+}
+
 /** Button or link that leans toward the cursor. Pointer devices only. */
 export function Magnetic({ children, className, strength = 0.28 }: { children: ReactNode; className?: string; strength?: number }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const ref = useRef<HTMLSpanElement>(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -111,7 +102,7 @@ export function Magnetic({ children, className, strength = 0.28 }: { children: R
 
 /** Translates its content as the page scrolls past it. */
 export function Parallax({ children, distance = 60, className }: { children: ReactNode; distance?: number; className?: string }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const raw = useTransform(scrollYProgress, [0, 1], [distance, -distance])
@@ -121,10 +112,10 @@ export function Parallax({ children, distance = 60, className }: { children: Rea
 
 /** Counts up to `value` the first time it enters the viewport. */
 export function Counter({ value, suffix = '', duration = 1300 }: { value: number; suffix?: string; duration?: number }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })
-  const [shown, setShown] = useState(reduced ? value : 0)
+  const [shown, setShown] = useState(value)
 
   useEffect(() => {
     if (!inView || reduced) return
@@ -144,7 +135,7 @@ export function Counter({ value, suffix = '', duration = 1300 }: { value: number
 
 /** Horizontal strip that loops forever, paused while off screen. */
 export function Marquee({ items, speed = 38, reverse = false, className }: { items: string[]; speed?: number; reverse?: boolean; className?: string }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const sequence = [...items, ...items]
   return (
     <div className={`marquee ${className || ''}`} aria-hidden="true">
@@ -163,7 +154,7 @@ export function Marquee({ items, speed = 38, reverse = false, className }: { ite
  * Quieter than a typewriter, and it never reflows the line around it.
  */
 export function RotatingWord({ words, interval = 2600, className }: { words: string[]; interval?: number; className?: string }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
@@ -199,7 +190,7 @@ export function RotatingWord({ words, interval = 2600, className }: { words: str
  * Touch devices keep the plain swipeable row, which is what a thumb expects.
  */
 export function ScrollRow({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const frame = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const [distance, setDistance] = useState(0)
@@ -259,7 +250,7 @@ export function PinnedRow({ id, className, head, rowClassName, label, children }
   label?: string
   children: ReactNode
 }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const section = useRef<HTMLElement>(null)
   const sticky = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)

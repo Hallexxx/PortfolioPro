@@ -4,12 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" />
+    <!-- Page ouverte en arriere-plan : les animations d'arrivee resteraient figees sur leur debut, on les saute. -->
+    <script>document.visibilityState === 'hidden' && document.documentElement.classList.add('no-intro')</script>
     <title>Alexandre Perez, développeur web et mobile</title>
     <meta name="description" content="Développeur web et mobile en alternance. Sillage, Paraphe, Watchlist, Planète Crèche : des applications complètes, de l'interface jusqu'à la mise en ligne." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://alexportfolio.fr/" />
     <meta name="theme-color" content="#f4f1ec" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alexandre Perez" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://alexportfolio.fr/" />
     <meta property="og:title" content="Alexandre Perez, développeur web et mobile" />
-    <meta property="og:image" content="/portrait.webp" />
+    <meta property="og:description" content="Développeur web et mobile en alternance. Sillage, Paraphe, Watchlist, Planète Crèche : des applications complètes, de l'interface jusqu'à la mise en ligne." />
+    <meta property="og:image" content="https://alexportfolio.fr/portrait.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="image" href="/portrait.webp" fetchpriority="high" />

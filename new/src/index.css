@@ -51,7 +51,7 @@ button{background:none;border:0}
 .nav-inner{max-width:1540px;height:82px;padding:0 5vw;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 .nav-brand{font-family:'DM Sans',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-.05em;white-space:nowrap;line-height:1.15}
 .nav-brand span{color:#d65a41}
-.nav-brand small{display:block;color:#717a75;font-size:.57rem;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+.nav-brand small{display:block;color:#5f6863;font-size:.72rem;font-weight:700;letter-spacing:0}
 .nav-links{display:flex;gap:2.2rem}
 .nav-links a{font-size:.8rem;font-weight:800;transition:color .25s}
 .nav-links a:hover,.nav-links a[aria-current=page]{color:#d65a41}
@@ -63,7 +63,7 @@ button{background:none;border:0}
 .nav-mobile a{display:block;padding:.85rem 0;border-bottom:1px solid #d8d1c7;font-weight:800}
 .nav-mobile a[aria-current=page]{color:#d65a41}
 
-.page-loading{min-height:70vh;padding:12rem 5vw;background:#f4f1ec;color:#8b918d;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}
+.page-loading{min-height:70vh;padding:12rem 5vw;background:#f4f1ec;color:#8b918d;font-weight:800;letter-spacing:0;font-size:.75rem}
 .page-enter{animation:page-enter .4s cubic-bezier(.22,1,.36,1) both}
 @keyframes page-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 

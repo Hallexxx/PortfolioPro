@@ -7,7 +7,7 @@ export default function Footer() {
   const t = useT()
   return (
     <footer className="portfolio-footer">
-      <span>{new Date().getFullYear()} Alexandre Perez</span>
+      <span suppressHydrationWarning>{new Date().getFullYear()} Alexandre Perez</span>
       <div className="footer-links">
         <a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -15,7 +15,7 @@ export default function Footer() {
       </div>
       <div className="footer-end">
         <LanguageSelect compact />
-        <Link className="link-up" to="/">{t.footer.backToTop}</Link>
+        <Link to="/">{t.footer.backToTop}</Link>
       </div>
     </footer>
   )

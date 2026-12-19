@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import PortfolioVisual from '../components/PortfolioVisual'
@@ -28,17 +28,14 @@ export default function Projects() {
   return (
     <main className="portfolio-page projects-page" id="main">
       <header className="page-hero">
-        <span className="page-index">{t.projectsPage.index}</span>
-        <h1><SplitText text={t.projectsPage.title} /><br /><em><SplitText text={t.projectsPage.titleEm} delay={0.1} /></em></h1>
-        <Reveal as="p" dir="up" delay={0.16}>{t.projectsPage.lead}</Reveal>
-        <Reveal dir="up" delay={0.24}>
-          <div className="project-jump">
-            {projectMedia.map((media, index) => (
-              <a key={media.id} href={`#${media.id}`}>{String(index + 1).padStart(2, '0')} {t.projects[media.id].name}</a>
-            ))}
-            <a href="#xr">XR {t.xr.title}</a>
-          </div>
-        </Reveal>
+        <h1><SplitText text={t.projectsPage.title} onLoad /><br /><em><SplitText text={t.projectsPage.titleEm} delay={0.1} onLoad /></em></h1>
+        <p className="rise" style={{ '--d': '0.16s' } as CSSProperties}>{t.projectsPage.lead}</p>
+        <div className="project-jump rise" style={{ '--d': '0.24s' } as CSSProperties}>
+          {projectMedia.map(media => (
+            <a key={media.id} href={`#${media.id}`}>{t.projects[media.id].name}</a>
+          ))}
+          <a href="#xr">XR, {t.xr.title}</a>
+        </div>
       </header>
 
       <div className="projects-marquee">
@@ -51,7 +48,7 @@ export default function Projects() {
         return (
           <section id={media.id} key={media.id} className={`project-dossier project-${media.accent}`}>
             <Reveal className="dossier-copy" dir={index % 2 ? 'right' : 'left'} amount={0.15}>
-              <span className="page-index">{String(index + 1).padStart(2, '0')} / {text.field}</span>
+              <span className="page-index">{text.field}</span>
               <h2>{text.name}<span>.</span></h2>
               <p className="dossier-lead">{text.description}</p>
               <div className="dossier-block">
@@ -66,7 +63,7 @@ export default function Projects() {
               <div className="dossier-links">
                 {study && (
                   <Magnetic>
-                    <Link className="dossier-cta link-next" to={`/projets/${study.slug}`}>{t.common.readCase}</Link>
+                    <Link className="dossier-cta" to={`/projets/${study.slug}`}>{t.common.readCase}</Link>
                   </Magnetic>
                 )}
                 {media.link && <a className="link-out" href={media.link} target="_blank" rel="noopener noreferrer">{t.common.openProduct}</a>}
@@ -86,7 +83,6 @@ export default function Projects() {
       {concepts.length > 0 && (
         <section className="projects-concepts">
           <div className="page-section-head">
-            <span>{t.projectsPage.concepts.label}</span>
             <SplitText as="h2" text={t.projectsPage.concepts.title} />
             <p>{t.projectsPage.concepts.text}</p>
           </div>
@@ -99,7 +95,7 @@ export default function Projects() {
                     <span>{text.kind}</span>
                     <h3>{entry.name}</h3>
                     <p>{text.intro}</p>
-                    <b className="link-next">{t.projectsPage.concepts.cta}</b>
+                    <b>{t.projectsPage.concepts.cta}</b>
                   </Link>
                 </Reveal>
               )
@@ -109,9 +105,8 @@ export default function Projects() {
       )}
 
       <section className="page-last-cta">
-        <span>{t.projectsPage.cta.label}</span>
         <h2>{t.projectsPage.cta.title}</h2>
-        <Magnetic><Link className="link-out" to="/contact">{t.projectsPage.cta.button}</Link></Magnetic>
+        <Magnetic><Link className="last-cta-link" to="/contact">{t.projectsPage.cta.button}</Link></Magnetic>
       </section>
     </main>
   )

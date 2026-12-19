@@ -20,14 +20,12 @@ export default function Contact() {
   return (
     <main className="portfolio-page contact-page" id="main">
       <header className="page-hero">
-        <span className="page-index">{t.contactPage.index}</span>
         <h1>{t.contactPage.title}<br /><em>{t.contactPage.titleEm}</em></h1>
         <p>{t.contactPage.lead}</p>
       </header>
 
       <section className="contact-layout">
         <div className="contact-aside">
-          <span>{t.contactPage.asideLabel}</span>
           <h2>{t.contactPage.asideTitle}</h2>
           <p>{t.contactPage.asideText}</p>
           <div>
@@ -63,7 +61,7 @@ export default function Contact() {
             {t.contactPage.message}
             <textarea name="message" rows={7} value={message} onChange={event => setMessage(event.target.value)} minLength={10} required placeholder={t.contactPage.messagePlaceholder} />
           </label>
-          <button className="link-out" type="submit">{t.contactPage.submit}</button>
+          <button type="submit">{t.contactPage.submit}</button>
         </form>
       </section>
 

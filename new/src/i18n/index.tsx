@@ -57,9 +57,7 @@ export function I18nProvider({ initialLang, initialDict, children }: { initialLa
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = dict.meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', dict.meta.description)
-  }, [lang, dict])
+  }, [lang])
 
   const setLang = useCallback((next: Lang) => {
     if (next === lang) return

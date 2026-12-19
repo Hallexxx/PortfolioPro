@@ -17,3 +17,28 @@
 @media(prefers-reduced-motion:reduce){
   .marquee-track{animation:none}
 }
+
+/*
+ * Entrees. Le contenu est visible par defaut et reste dans le HTML pre-rendu :
+ * - .rise et .split-load jouent une fois a l'arrivee (animation CSS, sans JavaScript) ;
+ * - .reveal et .split-scroll suivent le defilement (animation-timeline), et rien ne bouge
+ *   la ou le navigateur ne la connait pas.
+ */
+@keyframes rise{from{opacity:0;transform:translate3d(0,var(--rise-y,22px),0) scale(var(--rise-scale,1)) rotate(var(--rise-r0,0deg))}}
+@keyframes reveal{from{opacity:0;transform:translate3d(var(--rx,0),var(--ry,32px),0)}}
+@keyframes word-up{from{transform:translateY(135%)}}
+
+@media(prefers-reduced-motion:no-preference){
+  .rise{animation:rise .75s cubic-bezier(.22,1,.36,1) var(--d,0s) both}
+  .split-load .split-word>span{animation:word-up .72s cubic-bezier(.22,1,.36,1) var(--split-delay,0s) both}
+  @supports (animation-timeline:view()){
+    .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry calc(var(--reveal-shift,0%)) entry calc(55% + var(--reveal-shift,0%))}
+    .split-scroll{view-timeline-name:--split}
+    .split-scroll .split-word>span{animation:word-up linear both;animation-timeline:--split;animation-range:entry calc(var(--i,0) * 4%) entry calc(45% + var(--i,0) * 4%)}
+  }
+}
+.no-intro .rise,.no-intro .split-load .split-word>span{animation:none}
+.reveal-down{--ry:-32px}
+.reveal-left{--rx:-36px;--ry:0px}
+.reveal-right{--rx:36px;--ry:0px}
+.reveal-none{--ry:0px}

@@ -15,6 +15,7 @@ export default function Navbar() {
   const links = [
     { label: t.nav.home, to: '/' },
     { label: t.nav.projects, to: '/projets' },
+    { label: t.nav.xr, to: '/projets#xr' },
     { label: t.nav.cv, to: '/cv' },
     { label: t.nav.contact, to: '/contact' },
   ]
@@ -29,13 +30,13 @@ export default function Navbar() {
             <small>Portfolio</small>
           </Link>
           <div className="nav-links">
-            {links.slice(0, 3).map(link => (
-              <Link key={link.to} to={link.to} aria-current={location.pathname === link.to ? 'page' : undefined}>{link.label}</Link>
+            {links.slice(0, 4).map(link => (
+              <Link key={link.to} to={link.to} aria-current={location.pathname + location.hash === link.to || (location.pathname === link.to && !location.hash) ? 'page' : undefined}>{link.label}</Link>
             ))}
           </div>
           <div className="nav-end">
             <LanguageSelect />
-            <Link className="nav-contact link-out" to="/contact">{t.nav.cta}</Link>
+            <Link className="nav-contact" to="/contact">{t.nav.cta}</Link>
             <button className="nav-menu" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav">
               {open ? t.nav.close : t.nav.menu}
             </button>
@@ -44,7 +45,7 @@ export default function Navbar() {
         {open && (
           <div id="mobile-nav" className="nav-mobile">
             {links.map(link => (
-              <Link key={link.to} to={link.to} aria-current={location.pathname === link.to ? 'page' : undefined}>{link.label}</Link>
+              <Link key={link.to} to={link.to} aria-current={location.pathname + location.hash === link.to || (location.pathname === link.to && !location.hash) ? 'page' : undefined}>{link.label}</Link>
             ))}
           </div>
         )}
