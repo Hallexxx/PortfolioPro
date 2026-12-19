@@ -25,5 +25,7 @@
       "@/*": ["src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Rendu au build par Node (node:stream), hors du code envoye au navigateur.
+  "exclude": ["src/entry-server.tsx"]
 }

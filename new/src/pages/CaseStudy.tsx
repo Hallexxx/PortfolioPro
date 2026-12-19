@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
-import { m, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import type { CSSProperties } from 'react'
+import { m, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Link, useParams } from 'react-router-dom'
 import { caseMedia, caseMediaBySlug, resolveImage, type CaseMedia } from '../data/structure'
 import type { CaseText } from '../i18n/types'
-import { Magnetic, Parallax, PinnedRow, Reveal, ScrollRow, SplitText } from '../components/motion'
+import { Magnetic, Parallax, PinnedRow, Reveal, ScrollRow, SplitText, useReducedAfterMount } from '../components/motion'
 import { useI18n } from '../i18n'
+import NotFound from './NotFound'
 import './CaseStudy.css'
 
 const Phone = ({ src, alt }: { src: string; alt: string }) => (
@@ -21,25 +22,21 @@ const Laptop = ({ src, alt, url }: { src: string; alt: string; url?: string }) =
 
 type Entry = { media: CaseMedia; text: CaseText; lang: string }
 
+const rise = (delay: number, y: number, r0: number) => ({ '--d': `${delay}s`, '--rise-y': `${y}px`, '--rise-r0': `${r0}deg` }) as CSSProperties
+
 function HeroVisual({ media, text, lang }: Entry) {
   const { desktop, desktop2, phone, phone2 } = media.hero
   const pick = (src?: string) => (src ? resolveImage(src, lang) : undefined)
   const deskSrc = pick(desktop)
   const phoneSrc = pick(phone)
-  const reduced = useReducedMotion()
 
   if (deskSrc && phoneSrc) {
     return (
       <div className="case-hero-mix">
         <Laptop src={deskSrc} alt={`${media.name} ${text.imageLabel}`} url={media.links[0]?.replace(/^https?:\/\//, '').replace(/\/$/, '')} />
-        <m.div
-          className="case-hero-mix-phone"
-          initial={reduced ? false : { opacity: 0, y: 40, rotate: 8 }}
-          animate={{ opacity: 1, y: 0, rotate: 5 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="case-hero-mix-phone rise" style={rise(0.3, 40, 8)}>
           <Phone src={phoneSrc} alt={`${media.name} ${text.imageLabel}`} />
-        </m.div>
+        </div>
         {text.chip && <span className="case-chip">{text.chip}</span>}
       </div>
     )
@@ -62,23 +59,13 @@ function HeroVisual({ media, text, lang }: Entry) {
   if (phoneSrc) {
     return (
       <div className="case-hero-duo">
-        <m.div
-          className="case-hero-duo-front"
-          initial={reduced ? false : { opacity: 0, y: 50, rotate: -14 }}
-          animate={{ opacity: 1, y: 0, rotate: -5 }}
-          transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="case-hero-duo-front rise" style={rise(0.12, 50, -14)}>
           <Phone src={phoneSrc} alt={text.imageLabel} />
-        </m.div>
+        </div>
         {phone2 && (
-          <m.div
-            className="case-hero-duo-back"
-            initial={reduced ? false : { opacity: 0, y: 50, rotate: 16 }}
-            animate={{ opacity: 0.92, y: 0, rotate: 6 }}
-            transition={{ duration: 0.9, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="case-hero-duo-back rise" style={rise(0.26, 50, 16)}>
             <Phone src={pick(phone2)!} alt="" />
-          </m.div>
+          </div>
         )}
       </div>
     )
@@ -100,7 +87,6 @@ function Gallery({ media, text, lang }: Entry) {
   const head = (
     <div className="case-head">
       <div>
-        <span className="case-index">{dict.casePage.galleryLabel}</span>
         <SplitText as="h2" text={dict.casePage.galleryTitle} />
       </div>
       <p>{text.imageLabel}</p>
@@ -156,7 +142,6 @@ function Deepdive({ media, text, lang }: Entry) {
     <section className="case-deep">
       <div className="case-head">
         <div>
-          <span className="case-index">{deep.index}</span>
           <h2><SplitText text={deep.title} /><br /><em className="case-em"><SplitText text={deep.titleEm} delay={0.1} /></em></h2>
         </div>
         <p>{deep.text}</p>
@@ -252,27 +237,12 @@ export default function CaseStudyPage() {
   const { slug = '' } = useParams()
   const { lang, dict } = useI18n()
   const media = caseMediaBySlug(slug)
-  const reduced = useReducedMotion()
+  const reduced = useReducedAfterMount()
   const { scrollYProgress } = useScroll()
   const watermarkRaw = useTransform(scrollYProgress, [0, 0.25], [0, -160])
   const watermarkX = useSpring(watermarkRaw, { stiffness: 60, damping: 24 })
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-    if (!media) return
-    const previous = document.title
-    document.title = `${media.name} | Alexandre Perez`
-    return () => { document.title = previous }
-  }, [slug, media])
-
-  if (!media) {
-    return (
-      <main className="case-page case-missing" id="main">
-        <h1>{dict.casePage.missing}</h1>
-        <Link className="link-next" to="/projets">{dict.casePage.missingLink}</Link>
-      </main>
-    )
-  }
+  if (!media) return <NotFound />
 
   const text = dict.cases[media.slug]
   const entry = { media, text, lang }
@@ -286,28 +256,16 @@ export default function CaseStudyPage() {
         <div className="case-hero-inner">
           <div>
             <Link className="case-back link-back" to="/projets">{dict.casePage.back}</Link>
-            <m.div
-              className="case-identity"
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div className="case-identity rise" style={{ '--rise-y': '16px' } as CSSProperties}>
               {media.icon
                 ? <img src={media.icon} alt="" width={54} height={54} decoding="async" />
                 : <span className="case-monogram" aria-hidden="true">{media.name[0]}</span>}
               <span>{media.name}</span>
-            </m.div>
+            </div>
             <p className="case-hero-eyebrow">{text.eyebrow}</p>
-            <h1><SplitText text={text.title} /></h1>
-            <p className="case-kicker">{media.num} / {text.kind}<i /> {text.status}</p>
-            <m.p
-              className="case-lead"
-              initial={reduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {text.lead}
-            </m.p>
+            <h1><SplitText text={text.title} onLoad /></h1>
+            <p className="case-kicker">{text.kind}<i /> {text.status}</p>
+            <p className="case-lead rise" style={{ '--d': '0.3s', '--rise-y': '18px' } as CSSProperties}>{text.lead}</p>
             <div className="case-hero-actions">
               {links[0] && (
                 <Magnetic>
@@ -317,7 +275,7 @@ export default function CaseStudyPage() {
               {links.slice(1, 3).map(item => (
                 <a className="case-ghost link-out" key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>
               ))}
-              {media.shots.length > 0 && <a className="case-ghost link-down" href="#captures">{dict.casePage.screens}</a>}
+              {media.shots.length > 0 && <a className="case-ghost" href="#captures">{dict.casePage.screens}</a>}
             </div>
           </div>
           <div className="case-hero-visual">
@@ -329,7 +287,6 @@ export default function CaseStudyPage() {
       </section>
 
       <section className="case-intro">
-        <span className="case-index">{dict.casePage.ideaLabel}</span>
         <SplitText as="h2" text={text.intro} />
         <div className="case-intro-side">
           <Reveal as="p" dir="up" delay={0.08}>{text.introText}</Reveal>
@@ -348,7 +305,6 @@ export default function CaseStudyPage() {
           head={(
             <div className="case-head">
               <div>
-                <span className="case-index">{media.name} {dict.casePage.mobileLabel}</span>
                 <h2>{text.mobileIntro?.title ?? `${dict.casePage.mobileTitle} ${dict.casePage.mobileTitleEm}`}</h2>
               </div>
               <p>{text.mobileIntro?.text}</p>
@@ -359,7 +315,7 @@ export default function CaseStudyPage() {
               <Reveal as="div" key={shot} dir={index % 2 ? 'right' : 'left'} delay={index * 0.05} amount={0.2}>
                 <figure>
                   <Phone src={resolveImage(shot, lang)} alt={`${media.name}, ${(text.mobileCaptions?.[index] ?? '').toLowerCase()}`} />
-                  <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{text.mobileCaptions?.[index]}</figcaption>
+                  <figcaption>{text.mobileCaptions?.[index]}</figcaption>
                 </figure>
               </Reveal>
             ))}
@@ -369,7 +325,6 @@ export default function CaseStudyPage() {
       <section className="case-features" id="experience">
         <div className="case-head">
           <div>
-            <span className="case-index">{dict.casePage.experienceLabel}</span>
             <h2><SplitText text={dict.casePage.experienceTitle} /><br /><em className="case-em"><SplitText text={dict.casePage.experienceTitleEm} delay={0.08} /></em></h2>
           </div>
           <p>{dict.casePage.experienceText}</p>
@@ -377,7 +332,6 @@ export default function CaseStudyPage() {
         <div className="case-feature-list">
           {text.features.map((feature, index) => (
             <Reveal as="article" key={feature.title} className="case-feature" dir={index % 2 ? 'right' : 'left'} delay={index * 0.04}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
               <div>
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
@@ -393,7 +347,6 @@ export default function CaseStudyPage() {
       <section className="case-steps">
         <div className="case-head">
           <div>
-            <span className="case-index">{dict.casePage.stepsLabel}</span>
             <SplitText as="h2" text={dict.casePage.stepsTitle} />
           </div>
           <p>{dict.casePage.stepsText}</p>
@@ -401,7 +354,7 @@ export default function CaseStudyPage() {
         <div className="case-steps-grid">
           {text.steps.map((step, index) => (
             <Reveal as="div" key={step.title} className="case-step" dir="up" delay={index * 0.08}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
+              <span>{index + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </Reveal>
@@ -411,7 +364,6 @@ export default function CaseStudyPage() {
 
       <section className="case-pricing" id="disponibilite">
         <div>
-          <span className="case-index">{dict.casePage.pricingLabel}</span>
           <h2>{dict.casePage.pricingTitle}<br />{dict.casePage.pricingTitleEm}</h2>
         </div>
         <Reveal dir="right" className="case-panel">
@@ -422,7 +374,7 @@ export default function CaseStudyPage() {
             {links.map(item => (
               <a className="case-ghost link-out" key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>
             ))}
-            <Link className="case-ghost link-next" to="/contact">{dict.casePage.talk}</Link>
+            <Link className="case-ghost" to="/contact">{dict.casePage.talk}</Link>
           </div>
           {media.qr && text.qrText && (
             <div className="case-qr">
@@ -435,7 +387,6 @@ export default function CaseStudyPage() {
 
       <section className="case-faq">
         <div>
-          <span className="case-index">{dict.casePage.faqLabel}</span>
           <h2>{dict.casePage.faqTitle}<br />{dict.casePage.faqTitleEm}</h2>
         </div>
         <div className="case-faq-list">
@@ -457,7 +408,7 @@ export default function CaseStudyPage() {
                 <span>{dict.cases[item.slug].kind}</span>
                 <h3>{item.name}</h3>
                 <p>{dict.cases[item.slug].intro}</p>
-                <b className="link-next">{dict.common.seeProject}</b>
+                <b>{dict.common.seeProject}</b>
               </Link>
             </Reveal>
           ))}

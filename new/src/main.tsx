@@ -1,4 +1,5 @@
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { I18nProvider, detectLang, loadDictionary } from './i18n'
 import './index.css'
@@ -10,8 +11,16 @@ const dict = await loadDictionary(lang)
 
 document.documentElement.lang = lang
 
-createRoot(document.getElementById('root')!).render(
+const app = (
   <I18nProvider initialLang={lang} initialDict={dict}>
-    <App />
-  </I18nProvider>,
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </I18nProvider>
 )
+
+// A pre-rendered page keeps its HTML. The inline script after #root empties it
+// when it does not match the address or the visitor's language (see scripts/prerender.mjs).
+const root = document.getElementById('root')!
+if (root.dataset.route) hydrateRoot(root, app)
+else createRoot(root).render(app)

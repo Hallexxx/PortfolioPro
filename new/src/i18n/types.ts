@@ -71,11 +71,13 @@ export type Dictionary = {
     language: string
     languageHint: string
     skip: string
+    xr: string
   }
   footer: { backToTop: string; email: string }
+  notFound: { title: string; text: string; home: string; projects: string }
   common: { loading: string; readCase: string; openProduct: string; seeProject: string; allProjects: string }
   home: {
-    eyebrow: string
+    xrNote: string
     greeting: string
     iAm: string
     typed: string[]
