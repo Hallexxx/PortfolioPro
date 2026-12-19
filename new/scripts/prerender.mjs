@@ -5,9 +5,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
-const site = 'https://alexportfolio.fr'
 
-const { render, publicPaths } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
+const { render, publicPaths, urlOf } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'))
 
@@ -71,7 +70,7 @@ for (const path of [...publicPaths, '/404']) {
   writeFileSync(join(dist, file), page(path, result))
 }
 
-const urls = publicPaths.map(path => `  <url><loc>${site}${path}</loc></url>`).join('\n')
+const urls = publicPaths.map(path => `  <url><loc>${urlOf(path)}</loc></url>`).join('\n')
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
 
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true })
