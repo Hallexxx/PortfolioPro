@@ -38,6 +38,8 @@ export type CaseMedia = {
   mobileShots?: string[]
   links: string[]
   qr?: string
+  // Captures shown inside the headset preview, in the order of CaseText.vr.labels.
+  vrScenes?: string[]
   deepdive?: {
     layout: 'phone' | 'web' | 'grid'
     stage?: string
@@ -283,12 +285,26 @@ export const caseMedia: CaseMedia[] = [
   },
   {
     slug: 'atlas', pole: 'xr', name: 'Atlas', num: 'XR 01', accent: 'xr',
-    stack: ['WebXR', 'React Three Fiber', '@react-three/xr', 'TypeScript'],
+    stack: ['WebXR', 'React Three Fiber', '@react-three/xr', 'TypeScript', 'World Bank API', 'UCDP'],
     hero: {},
-    galleryKind: 'concept',
-    shots: [],
+    vrScenes: [
+      '/cases/atlas-explorer.webp',
+      '/cases/atlas-cours-ue.webp',
+      '/cases/atlas-conflits.webp',
+      '/cases/atlas-quiz.webp',
+    ],
+    galleryKind: 'flat',
+    shots: [
+      '/cases/atlas-explorer.webp',
+      '/cases/atlas-pib.webp',
+      '/cases/atlas-ue.webp',
+      '/cases/atlas-conflits.webp',
+    ],
     links: [],
-    deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
+    deepdive: {
+      layout: 'web',
+      cards: ['/cases/atlas-cours-ue.webp', '/cases/atlas-cours-conflits.webp', '/cases/atlas-quiz.webp'],
+    },
   },
   {
     slug: 'agora', pole: 'xr', name: 'Agora', num: 'XR 02', accent: 'xr',

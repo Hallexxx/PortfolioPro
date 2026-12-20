@@ -9,7 +9,7 @@
 .case-nova{--case-bg:#131821;--case-ink:#f5f1e8;--case-accent:#edb640;--case-soft:#1b2130}
 .case-qualiecho{--case-bg:#f2e9e2;--case-ink:#1b292f;--case-accent:#b95a40;--case-soft:#e9ded5}
 .case-immo{--case-bg:#dce6e5;--case-ink:#1b3736;--case-accent:#317b79;--case-soft:#d0dedd}
-.case-xr{--case-bg:#10141b;--case-ink:#eef2f4;--case-accent:#7fd3c4;--case-soft:#171d27}
+.case-xr{--case-bg:#10141b;--case-ink:#eef2f4;--case-accent:#7fd3c4;--case-soft:#171d27;--vr-accent:var(--case-accent)}
 .case-paraphe{--case-bg:#eef1ee;--case-ink:#16221e;--case-accent:#006343;--case-soft:#e3e9e4}
 .case-sillage{--case-bg:#eaf0ed;--case-ink:#13302d;--case-accent:#1d4a45;--case-soft:#dce8e3}
 
