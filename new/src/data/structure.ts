@@ -38,6 +38,8 @@ export type CaseMedia = {
   mobileShots?: string[]
   links: string[]
   qr?: string
+  // Captures shown inside the headset preview, in the order of CaseText.vr.labels.
+  vrScenes?: string[]
   deepdive?: {
     layout: 'phone' | 'web' | 'grid'
     stage?: string
@@ -284,7 +286,13 @@ export const caseMedia: CaseMedia[] = [
   {
     slug: 'atlas', pole: 'xr', name: 'Atlas', num: 'XR 01', accent: 'xr',
     stack: ['WebXR', 'React Three Fiber', '@react-three/xr', 'TypeScript', 'World Bank API', 'UCDP'],
-    hero: { desktop: '/cases/atlas-explorer.webp', desktop2: '/cases/atlas-conflits.webp' },
+    hero: {},
+    vrScenes: [
+      '/cases/atlas-explorer.webp',
+      '/cases/atlas-cours-ue.webp',
+      '/cases/atlas-conflits.webp',
+      '/cases/atlas-quiz.webp',
+    ],
     galleryKind: 'flat',
     shots: [
       '/cases/atlas-explorer.webp',

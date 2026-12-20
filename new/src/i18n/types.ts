@@ -41,6 +41,8 @@ export type CaseText = {
     ribbon?: { tag: string; title: string; text: string; alts: string[] }
     note?: Pair
   }
+  // Interactive preview of an XR app inside a headset: one label per scene.
+  vr?: { label: string; labels: string[]; hint: string; note: string }
 }
 
 export type XrPole = {

@@ -5,6 +5,7 @@ import { caseMedia, caseMediaBySlug, resolveImage, type CaseMedia } from '../dat
 import type { CaseText } from '../i18n/types'
 import { Magnetic, Parallax, PinnedRow, Reveal, ScrollRow, SplitText, useReducedAfterMount } from '../components/motion'
 import { useI18n } from '../i18n'
+import { VrHeadset } from '../components/VrHeadset'
 import NotFound from './NotFound'
 import './CaseStudy.css'
 
@@ -29,6 +30,10 @@ function HeroVisual({ media, text, lang }: Entry) {
   const pick = (src?: string) => (src ? resolveImage(src, lang) : undefined)
   const deskSrc = pick(desktop)
   const phoneSrc = pick(phone)
+
+  if (media.vrScenes && text.vr) {
+    return <VrHeadset scenes={media.vrScenes.map(src => resolveImage(src, lang))} {...text.vr} />
+  }
 
   if (deskSrc && phoneSrc) {
     return (
@@ -280,7 +285,7 @@ export default function CaseStudyPage() {
           </div>
           <div className="case-hero-visual">
             <HeroVisual {...entry} />
-            <span className="case-hero-caption">{text.imageLabel}</span>
+            {!text.vr && <span className="case-hero-caption">{text.imageLabel}</span>}
           </div>
         </div>
         <m.div className="case-watermark" aria-hidden="true" style={reduced ? undefined : { x: watermarkX }}>{media.name}</m.div>
