@@ -12,7 +12,7 @@ export type CaseSlug =
   | 'sillage' | 'paraphe' | 'planete-creche' | 'watchlist' | 'elan'
   | 'nova' | 'qualiecho' | 'nidovya' | XrSlug
 
-export type XrSlug = 'atlas' | 'agora' | 'praetor' | 'nidovya-vr'
+export type XrSlug = 'atlas' | 'agora'
 
 export type ProjectMedia = {
   id: ProjectId
@@ -289,21 +289,21 @@ export const caseMedia: CaseMedia[] = [
     hero: {},
     vrScenes: [
       '/cases/atlas-explorer.webp',
-      '/cases/atlas-cours-ue.webp',
-      '/cases/atlas-conflits.webp',
+      '/cases/atlas-cours-guerre.webp',
+      '/cases/atlas-comparer.webp',
       '/cases/atlas-quiz.webp',
     ],
     galleryKind: 'flat',
     shots: [
       '/cases/atlas-explorer.webp',
-      '/cases/atlas-pib.webp',
-      '/cases/atlas-ue.webp',
-      '/cases/atlas-conflits.webp',
+      '/cases/atlas-comparer.webp',
+      '/cases/atlas-classement.webp',
+      '/cases/atlas-cours-detroits.webp',
     ],
-    links: [],
+    links: ['https://xr-atlas.pages.dev'],
     deepdive: {
       layout: 'web',
-      cards: ['/cases/atlas-cours-ue.webp', '/cases/atlas-cours-conflits.webp', '/cases/atlas-quiz.webp'],
+      cards: ['/cases/atlas-cours-guerre.webp', '/cases/atlas-cours-detroits.webp', '/cases/atlas-quiz.webp'],
     },
   },
   {
@@ -315,27 +315,7 @@ export const caseMedia: CaseMedia[] = [
     links: [],
     deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
   },
-  {
-    slug: 'praetor', pole: 'xr', name: 'Praetor', num: 'XR 03', accent: 'xr',
-    stack: ['WebXR', 'React Three Fiber', '@react-three/xr', 'Cloudflare Workers', 'API Claude'],
-    hero: {},
-    galleryKind: 'concept',
-    shots: [],
-    links: [],
-    deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
-  },
-  {
-    slug: 'nidovya-vr', pole: 'xr', name: 'Nidovya VR', num: 'XR 04', accent: 'xr',
-    stack: ['WebXR', 'React Three Fiber', '@react-three/xr'],
-    hero: {},
-    galleryKind: 'concept',
-    shots: [],
-    links: [],
-    deepdive: { layout: 'grid', cards: [undefined, undefined, undefined] },
-  },
 ]
-
-export const xrMedia = caseMedia.filter(entry => entry.pole === 'xr')
 
 export const caseMediaBySlug = (slug: string) => caseMedia.find(entry => entry.slug === slug)
 export const caseMediaByProject = (id: string) => caseMedia.find(entry => entry.portfolioId === id)

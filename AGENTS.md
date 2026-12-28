@@ -21,6 +21,8 @@ Guide pour travailler sur le portfolio d'Alexandre Perez, en ligne sur https://a
 - `src/entry-server.tsx` : rendu serveur d'une adresse avec `renderToPipeableStream` (`onAllReady`) et `StaticRouter`, en francais.
 - `scripts/prerender.mjs` : ecrit `dist/<page>/index.html`, `dist/404.html` et `dist/sitemap.xml`. Le build echoue si une page n'a pas de `h1`.
 - `src/i18n/` : six langues (fr, en, es, de, it, pt) sur les memes adresses. La langue vient du choix enregistre (`portfolio-lang`), sinon du navigateur, sinon l'anglais. Les pages sont pre-rendues en francais ; un petit script apres `#root` vide le HTML si le visiteur lit une autre langue, et l'application le rend alors elle-meme.
+- Fiches reprises du site du studio (jeux, applications recentes, realite virtuelle) : `npm run sync:fiches` lit le `dist/` du depot voisin `../Studio-Alexandre-Perez` (ou `STUDIO_DIR`) et ecrit `src/fiches/` et `public/atelier/`. Ne rien y modifier a la main : on change la fiche dans le depot du studio, on y relance `python3 build.py`, puis la commande ici. `src/pages/Fiche.tsx` affiche ces pages et y ajoute "Ce que j'ai construit" ; `src/data/fiches.ts` les liste avec leurs techniques, `src/i18n/locales/fiches-*.ts` porte les textes propres au portfolio. `src/components/Feuillets.tsx` presente les cinq applications hors realite virtuelle sur l'accueil et la page Projets.
+- A l'inverse, le studio reprend `caseMedia` et `public/cases/` : ne pas y ajouter une application qui a sa fiche dans `src/fiches/`.
 - `src/data/structure.ts` : projets, etudes de cas, captures et liens. `src/data/cv.ts` : parcours et contact.
 
 ## Regles du code

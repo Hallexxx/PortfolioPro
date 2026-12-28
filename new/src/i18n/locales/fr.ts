@@ -1,5 +1,6 @@
 import type { Dictionary } from '../types'
 import xr from './xr-fr.ts'
+import fiches from './fiches-fr.ts'
 
 const fr: Dictionary = {
   code: 'fr',
@@ -31,7 +32,7 @@ const fr: Dictionary = {
     allProjects: 'Tous les projets',
   },
   home: {
-    xrNote: "Nouveau pôle XR : Atlas en prototype, trois autres applications en conception ou prévues.",
+    xrNote: "Pôle XR : cinq prototypes pour le casque et le navigateur, une sixième application en conception.",
     greeting: 'Bonjour,',
     iAm: 'je suis',
     typed: ['Alexandre Perez', 'développeur web', 'développeur mobile', 'en master informatique'],
@@ -41,8 +42,8 @@ const fr: Dictionary = {
     base: 'Basé en France, disponible à distance',
     scroll: 'Faire défiler',
     figures: [
-      { value: 9, suffix: '', label: 'études de cas', detail: "Chaque projet documenté, captures réelles à l'appui." },
-      { value: 6, suffix: '', label: 'produits en ligne', detail: 'Accessibles sur le web ou sur les boutiques mobiles.' },
+      { value: 18, suffix: '', label: 'études de cas', detail: "Chaque projet documenté, captures réelles à l'appui." },
+      { value: 12, suffix: '', label: 'produits en ligne', detail: 'Accessibles sur le web ou sur les boutiques mobiles.' },
       { value: 2, suffix: ' ans', label: 'en entreprise', detail: 'IFSI puis Kletel Multimédia, en alternance.' },
     ],
     approach: {
@@ -101,7 +102,7 @@ const fr: Dictionary = {
     index: 'Projets',
     title: 'Des produits faits',
     titleEm: 'pour être utilisés.',
-    lead: "Succession, notariat, cinéma, petite enfance, immobilier. Chaque application répond à un besoin précis. Voici ce que j'ai construit et les décisions derrière.",
+    lead: "Succession, notariat, cinéma, petite enfance, immobilier, jeux, réalité virtuelle. Chaque application répond à un besoin précis. Voici ce que j'ai construit et les décisions derrière.",
     myWork: 'Mon travail',
     features: 'Ce que fait le produit',
     concepts: {
@@ -760,6 +761,7 @@ const fr: Dictionary = {
     ...xr.cases,
   },
   xr: xr.pole,
+  fiches,
 }
 
 export default fr

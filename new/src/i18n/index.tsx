@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Dictionary } from './types'
 
 export const LANGUAGES = [
@@ -64,8 +64,11 @@ export function I18nProvider({ initialLang, initialDict, children }: { initialLa
     setSwitching(true)
     loadDictionary(next)
       .then(loaded => {
-        setDict(loaded)
-        setLangState(next)
+        // The page keeps its content while the one in the new language loads.
+        startTransition(() => {
+          setDict(loaded)
+          setLangState(next)
+        })
         try { window.localStorage.setItem(STORAGE_KEY, next) } catch { /* storage refused */ }
       })
       .finally(() => setSwitching(false))

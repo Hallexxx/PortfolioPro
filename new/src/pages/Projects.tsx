@@ -2,6 +2,7 @@ import { useEffect, type CSSProperties } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import PortfolioVisual from '../components/PortfolioVisual'
+import Feuillets from '../components/Feuillets'
 import XrPole from '../components/XrPole'
 import { Magnetic, Marquee, Parallax, Reveal, SplitText } from '../components/motion'
 import { caseMedia, caseMediaByProject, projectMedia } from '../data/structure'
@@ -34,6 +35,7 @@ export default function Projects() {
           {projectMedia.map(media => (
             <a key={media.id} href={`#${media.id}`}>{t.projects[media.id].name}</a>
           ))}
+          <a href="#nouveaux">{t.fiches.sheets.title} {t.fiches.sheets.titleEm}</a>
           <a href="#xr">XR, {t.xr.title}</a>
         </div>
       </header>
@@ -77,6 +79,8 @@ export default function Projects() {
           </section>
         )
       })}
+
+      <Feuillets />
 
       <XrPole />
 

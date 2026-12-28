@@ -1,5 +1,6 @@
 import type { Dictionary } from '../types'
 import xr from './xr-it.ts'
+import fiches from './fiches-it.ts'
 
 const it: Dictionary = {
   code: 'it',
@@ -31,7 +32,7 @@ const it: Dictionary = {
     allProjects: 'Tutti i progetti',
   },
   home: {
-    xrNote: "Nuovo polo XR: Atlas in prototipo, altre tre app in progettazione o previste.",
+    xrNote: "Polo XR: cinque prototipi per il visore e il browser, una sesta app in progettazione.",
     greeting: 'Ciao,',
     iAm: 'sono',
     typed: ['Alexandre Perez', 'sviluppatore web', 'sviluppatore mobile', 'studente di magistrale'],
@@ -41,8 +42,8 @@ const it: Dictionary = {
     base: 'Con base in Francia, disponibile da remoto',
     scroll: 'Scorri',
     figures: [
-      { value: 9, suffix: '', label: 'casi studio', detail: 'Ogni progetto documentato, con schermate reali.' },
-      { value: 6, suffix: '', label: 'prodotti online', detail: 'Accessibili sul web o sugli store mobili.' },
+      { value: 18, suffix: '', label: 'casi studio', detail: 'Ogni progetto documentato, con schermate reali.' },
+      { value: 12, suffix: '', label: 'prodotti online', detail: 'Accessibili sul web o sugli store mobili.' },
       { value: 2, suffix: ' anni', label: 'in azienda', detail: 'IFSI e poi Kletel Multimédia, in apprendistato.' },
     ],
     approach: {
@@ -101,7 +102,7 @@ const it: Dictionary = {
     index: 'Progetti',
     title: 'Prodotti fatti',
     titleEm: 'per essere usati.',
-    lead: 'Successioni, notariato, cinema, prima infanzia, immobiliare. Ogni applicazione risponde a un bisogno preciso. Ecco cosa ho costruito e le decisioni che ci stanno dietro.',
+    lead: 'Successioni, notariato, cinema, prima infanzia, immobiliare, giochi, realtà virtuale. Ogni applicazione risponde a un bisogno preciso. Ecco cosa ho costruito e le decisioni che ci stanno dietro.',
     myWork: 'Il mio lavoro',
     features: 'Cosa fa il prodotto',
     concepts: {
@@ -760,6 +761,7 @@ const it: Dictionary = {
     ...xr.cases,
   },
   xr: xr.pole,
+  fiches,
 }
 
 export default it

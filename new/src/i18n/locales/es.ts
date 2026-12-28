@@ -1,5 +1,6 @@
 import type { Dictionary } from '../types'
 import xr from './xr-es.ts'
+import fiches from './fiches-es.ts'
 
 const es: Dictionary = {
   code: 'es',
@@ -31,7 +32,7 @@ const es: Dictionary = {
     allProjects: 'Todos los proyectos',
   },
   home: {
-    xrNote: "Nuevo polo XR: Atlas en prototipo, otras tres aplicaciones en diseño o previstas.",
+    xrNote: "Polo XR: cinco prototipos para el visor y el navegador, una sexta aplicación en diseño.",
     greeting: 'Hola,',
     iAm: 'soy',
     typed: ['Alexandre Perez', 'desarrollador web', 'desarrollador móvil', 'estudiante de máster'],
@@ -41,8 +42,8 @@ const es: Dictionary = {
     base: 'Con base en Francia, disponible en remoto',
     scroll: 'Desplazarse',
     figures: [
-      { value: 9, suffix: '', label: 'casos de estudio', detail: 'Cada proyecto documentado, con capturas reales.' },
-      { value: 6, suffix: '', label: 'productos en línea', detail: 'Accesibles en la web o en las tiendas móviles.' },
+      { value: 18, suffix: '', label: 'casos de estudio', detail: 'Cada proyecto documentado, con capturas reales.' },
+      { value: 12, suffix: '', label: 'productos en línea', detail: 'Accesibles en la web o en las tiendas móviles.' },
       { value: 2, suffix: ' años', label: 'en empresa', detail: 'IFSI y después Kletel Multimédia, en formación dual.' },
     ],
     approach: {
@@ -101,7 +102,7 @@ const es: Dictionary = {
     index: 'Proyectos',
     title: 'Productos hechos',
     titleEm: 'para usarse.',
-    lead: 'Sucesiones, notaría, cine, primera infancia, inmobiliario. Cada aplicación responde a una necesidad concreta. Esto es lo que he construido y las decisiones que hay detrás.',
+    lead: 'Sucesiones, notaría, cine, primera infancia, inmobiliario, juegos, realidad virtual. Cada aplicación responde a una necesidad concreta. Esto es lo que he construido y las decisiones que hay detrás.',
     myWork: 'Mi trabajo',
     features: 'Lo que hace el producto',
     concepts: {
@@ -760,6 +761,7 @@ const es: Dictionary = {
     ...xr.cases,
   },
   xr: xr.pole,
+  fiches,
 }
 
 export default es

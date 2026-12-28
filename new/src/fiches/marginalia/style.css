@@ -1,0 +1,90 @@
+/* Marginalia : encre de nuit, toile, papier vélin, tranche dorée. L'or ne sert qu'à la lecture qui avance. */
+.pj-marginalia{--fond:#141829;--encre:#ece8f3;--toile:#232a45;--or:#c9a44a;--lichen:#7fb59c;--tampon:#c8475b;--titre:Gloock,Georgia,serif;--texte:Literata,Georgia,serif;--fiche:'Courier Prime',monospace;--bouton:var(--lichen);--bouton-encre:#141829;--rayon:10px;--coque:#0c0f1c}
+.pj-marginalia h1,.pj-marginalia h2,.pj-marginalia h3{font-weight:400;letter-spacing:-.01em}
+.pj-marginalia .statut,.pj-marginalia .legende,.pj-marginalia figcaption{font-family:var(--fiche)}
+/* Un seul filet d'or au bord de la fenêtre : la page aussi se lit. */
+:where(.pj-marginalia) .fil-or{position:fixed;right:0;top:var(--tete);bottom:0;width:3px;z-index:20;pointer-events:none}
+:where(.pj-marginalia) .fil-or i{display:block;height:100%;background:var(--or);transform:scaleY(var(--lu,0));transform-origin:top}
+.pj-marginalia .haut{overflow:hidden;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.pj-marginalia .haut-visuel{display:grid;place-items:center;perspective:1700px}
+:where(.pj-marginalia) .livre{position:relative;width:min(310px,64vw);transform-style:preserve-3d;transform:translateX(34%) rotateX(6deg) rotateY(-14deg) rotateZ(1deg)}
+:where(.pj-marginalia) .livre-bloc{position:relative;padding:9px 14px 9px 3px;border-radius:3px 12px 12px 3px;background:repeating-linear-gradient(90deg,#d8cfe4 0 1px,#f3eff8 1px 3px);box-shadow:0 0 0 7px var(--toile),40px 50px 70px -20px rgba(0,0,0,.6)}
+:where(.pj-marginalia) .livre-bloc:after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--or);border-radius:0 12px 12px 0}
+:where(.pj-marginalia) .livre-bloc img{width:100%;height:auto;border-radius:2px 10px 10px 2px}
+:where(.pj-marginalia) .livre-plat{position:absolute;inset:-7px -7px -7px -5px;transform-style:preserve-3d;transform-origin:left;transform:rotateY(-148deg);animation:ouvrir 2s var(--sortie) .15s backwards}
+@keyframes ouvrir{from{transform:rotateY(-38deg)}}
+:where(.pj-marginalia) .plat-recto,:where(.pj-marginalia) .plat-verso{position:absolute;inset:0;border-radius:4px 14px 14px 4px;backface-visibility:hidden}
+:where(.pj-marginalia) .plat-recto{display:grid;place-items:center;background:var(--toile);font:400 40px var(--titre)}
+:where(.pj-marginalia) .plat-recto:before{content:"";position:absolute;inset:18px;border:1px solid var(--or);border-radius:8px}
+:where(.pj-marginalia) .plat-verso{transform:rotateY(180deg);background:#2f3857;padding:16% 14%}
+:where(.pj-marginalia) .plat-verso:before{content:"";position:absolute;inset:14% 14% 26%;background:repeating-linear-gradient(#ece8f3 0 33px,#a79fb8 33px 34px);border-radius:3px;transform:rotate(-2deg)}
+:where(.pj-marginalia) .plat-verso i{position:relative;display:block;width:max-content;margin:14px 0 0 16%;padding:1px 9px;border:2px solid var(--tampon);border-radius:4px;color:#9c2c40;font:700 19px var(--fiche);transform:rotate(-7deg)}
+:where(.pj-marginalia) .plat-verso i:nth-child(2){margin-left:42%;transform:rotate(4deg)}
+:where(.pj-marginalia) .plat-verso i:nth-child(3){margin-left:12%;transform:rotate(2deg)}
+:where(.pj-marginalia) .plat-verso i:nth-child(4){margin-left:36%;transform:rotate(-5deg)}
+.pj-marginalia .idee{background:var(--toile)}
+/* Le rayon : chaque dos est une fonction. */
+:where(.pj-marginalia) .rayon{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+:where(.pj-marginalia) .rayon-tete p{margin-top:20px}
+:where(.pj-marginalia) .rayon-tete,:where(.pj-marginalia) .rayon-corps{grid-column:1}
+:where(.pj-marginalia) .rayon-app{grid-column:2;grid-row:1/3;position:relative;height:720px}
+:where(.pj-marginalia) .rayon-app .tel{position:absolute;width:min(270px,62%)}
+:where(.pj-marginalia) .rayon-app .tel-a{left:0;top:0;transform:rotate(-3deg)}
+:where(.pj-marginalia) .rayon-app .tel-b{right:0;bottom:0;transform:rotate(4deg)}
+:where(.pj-marginalia) .planche{position:relative;padding:34px 18px 0;border-bottom:16px solid #3a2c4c;box-shadow:0 26px 30px -18px rgba(0,0,0,.6)}
+:where(.pj-marginalia) .planche-dos{display:flex;align-items:flex-end;gap:3px;height:290px}
+:where(.pj-marginalia) .dos{position:relative;flex:1 1 0;min-width:44px;max-width:92px;height:var(--ht,90%);padding:20px 4px;border:0;border-radius:4px 4px 0 0;background:var(--c);color:#f6f2fb;font:400 19px/1.15 var(--titre);cursor:pointer;transform-origin:bottom;transition:transform .7s var(--sortie);box-shadow:inset 6px 0 8px -5px rgba(255,255,255,.25),inset -7px 0 9px -5px rgba(0,0,0,.4)}
+:where(.pj-marginalia) .dos span{writing-mode:vertical-rl;margin:auto;max-height:100%}
+:where(.pj-marginalia) .dos:before,:where(.pj-marginalia) .dos:after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.4)}
+:where(.pj-marginalia) .dos:before{top:12px}:where(.pj-marginalia) .dos:after{bottom:16px}
+:where(.pj-marginalia) .dos-0{--c:#7a3142;--ht:92%}:where(.pj-marginalia) .dos-1{--c:#2f4a6b;--ht:80%}:where(.pj-marginalia) .dos-2{--c:#3b5b4b;--ht:98%}:where(.pj-marginalia) .dos-3{--c:#5a3f78;--ht:84%}:where(.pj-marginalia) .dos-4{--c:#6b4a2a;--ht:94%}:where(.pj-marginalia) .dos-5{--c:#2c5a66;--ht:88%}
+:where(.pj-marginalia) .dos:hover{transform:translateY(-12px)}
+:where(.pj-marginalia) .dos[aria-pressed="true"]{transform:translateY(-30px) rotate(-1.5deg)}
+:where(.pj-marginalia) .dos:focus-visible{outline:3px solid var(--lichen);outline-offset:2px}
+:where(.pj-marginalia) .fiches{display:grid;gap:24px;margin-top:40px}
+:where(.pj-marginalia) .fiches article{padding:26px 28px;background:#ece8f3;color:#1b2036;border-radius:4px}
+:where(.pj-marginalia) .fiches h3{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #a79fb8}
+:where(.pj-marginalia) .choix article:not(.ouvert){display:none}
+:where(.pj-marginalia) .choix{min-height:200px}
+.vif :where(.pj-marginalia) .fiches .ouvert{animation:poser .6s var(--sortie)}
+@keyframes poser{from{transform:translateY(-26px) rotate(-2deg)}}
+/* La tranche se dore. */
+:where(.pj-marginalia) .dorure{--course:260vh;background:var(--toile)}
+:where(.pj-marginalia) .dorure .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,130px);align-items:center;padding:20px var(--marge)}
+:where(.pj-marginalia) .dorure-livre{position:relative;justify-self:end}
+:where(.pj-marginalia) .dorure-livre .tel{width:min(300px,calc((100svh - 160px)*.45))}
+:where(.pj-marginalia) .tranche{position:absolute;left:calc(100% + 22px);top:4%;bottom:4%;width:12px;border-radius:2px;background:repeating-linear-gradient(#ece8f3 0 2px,#a79fb8 2px 4px);overflow:hidden}
+:where(.pj-marginalia) .tranche i{position:absolute;inset:0;background:var(--or);transform-origin:bottom}
+.vif :where(.pj-marginalia) .tranche i{transform:scaleY(clamp(0,var(--p)*1.35,1))}
+:where(.pj-marginalia) .tampon{position:absolute;left:-15%;bottom:16%;padding:8px 16px;border:3px solid var(--tampon);border-radius:6px;background:#141829;color:#ff8296;font:700 21px var(--fiche);transform:rotate(-8deg)}
+.vif :where(.pj-marginalia) .tampon{transition:transform .35s var(--sortie),opacity .12s;transform:rotate(-14deg) scale(1.7);opacity:0}
+.vif :where(.pj-marginalia) .fini .tampon{transform:rotate(-8deg);opacity:1}
+:where(.pj-marginalia) .dorure-texte p{margin-top:24px;font-size:19px}
+/* L'hélice, sur papier vélin. */
+.pj-marginalia .adn{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;background:#ece8f3;color:#1b2036;overflow:hidden;padding-top:0;padding-bottom:0;min-height:760px}
+:where(.pj-marginalia) .adn canvas{width:100%;height:760px;touch-action:pan-y;cursor:grab}
+:where(.pj-marginalia) .adn-texte{padding:70px 0}
+:where(.pj-marginalia) .adn-texte p{margin-top:24px}
+:where(.pj-marginalia) .soir{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:clamp(30px,8vw,140px);align-items:center;justify-content:space-between}
+:where(.pj-marginalia) .soir-texte p{margin:22px 0 40px}
+:where(.pj-marginalia) .soir li{font:400 clamp(34px,5vw,76px)/1.16 var(--titre);color:#a9a3bd;transition:color .3s,transform .5s var(--sortie);width:max-content;max-width:100%}
+:where(.pj-marginalia) .soir li:hover{color:var(--lichen);transform:translateX(18px)}
+.pj-marginalia .vues{--vues-fond:var(--toile)}
+@media(max-width:900px){
+  .pj-marginalia .haut{grid-template-columns:minmax(0,1fr)}
+  :where(.pj-marginalia) .livre{transform:translateX(16%) rotateX(4deg) rotateY(-10deg)}
+  :where(.pj-marginalia) .livre-plat{transform:rotateY(-112deg)}
+  .pj-marginalia .haut-visuel{padding:20px 0 40px}
+  :where(.pj-marginalia) .rayon,:where(.pj-marginalia) .soir{grid-template-columns:minmax(0,1fr)}
+  :where(.pj-marginalia) .rayon-app{grid-column:1;grid-row:auto;height:560px}
+  :where(.pj-marginalia) .planche{padding:34px 6px 0}:where(.pj-marginalia) .dos{min-width:0;font-size:17px;padding:20px 0}
+  :where(.pj-marginalia) .dorure .pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:26px}
+  :where(.pj-marginalia) .dorure-livre{justify-self:center}
+  :where(.pj-marginalia) .dorure-livre .tel{width:min(230px,calc((100svh - 420px)*.45))}
+  :where(.pj-marginalia) .dorure-texte p{font-size:17px;margin-top:14px}
+  :where(.pj-marginalia) .tampon{font-size:16px}
+  .pj-marginalia .adn{grid-template-columns:minmax(0,1fr);justify-items:center;padding-bottom:80px}
+  :where(.pj-marginalia) .adn canvas{height:420px}:where(.pj-marginalia) .adn-texte{padding:0}
+  :where(.pj-marginalia) .soir .tel{justify-self:center}
+}
+

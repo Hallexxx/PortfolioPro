@@ -1,0 +1,110 @@
+/* Nidovya VR : la crèche, ses gommettes de tissu, le vert des murs et les rondeurs du tapis. */
+.pj-nidovya-vr{--fond:#e6ede8;--encre:#1f2d3a;--doux:#46545f;--feuille:#1f6f5c;--papier:#fcfdfa;--jaune:#f1bd49;--rouge:#b8432a;--titre:"Grandstander",sans-serif;--texte:"Atkinson Hyperlegible Next",sans-serif;--bouton:#1f6f5c;--bouton-encre:#fff;--rayon:16px}
+.pj-nidovya-vr h1,.pj-nidovya-vr h2{font-weight:700;letter-spacing:-.02em}
+.pj-nidovya-vr{position:relative}
+.pj-nidovya-vr h1{font-size:clamp(38px,3.7vw,64px)}
+.pj-nidovya-vr h3{font-weight:700}
+:where(.pj-nidovya-vr) .guirlande{position:absolute;z-index:1;left:50%;top:0;width:max(100%,1190px);transform:translateX(-50%);pointer-events:none}
+:where(.pj-nidovya-vr) .guirlande rect{transform-box:fill-box}
+.vif :where(.pj-nidovya-vr) .guirlande rect{transform-origin:50% 0;animation:pendre 3.4s ease-in-out var(--d) infinite alternate}
+@keyframes pendre{from{transform:rotate(40deg)}to{transform:rotate(50deg)}}
+.pj-nidovya-vr .haut{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(26px,3.4vw,60px);padding-top:clamp(84px,8vw,118px)}
+.pj-nidovya-vr .haut-texte{align-self:start}
+.pj-nidovya-vr .identite{margin-top:clamp(12px,3vh,34px)}
+.pj-nidovya-vr .regard{display:grid;gap:14px}
+.pj-nidovya-vr .regard-scene{height:min(64svh,680px);min-height:380px;border-radius:44px}
+.pj-nidovya-vr .regard-commandes{bottom:auto;top:18px}
+.pj-nidovya-vr .haut .legende{margin-top:10px}
+.pj-nidovya-vr .choix{display:flex;flex-wrap:wrap;gap:8px}
+.pj-nidovya-vr .choix button{min-height:48px;padding:0 20px;border:0;border-radius:16px;background:#c9d9cf;color:var(--encre);font:700 16px/1.2 var(--texte);cursor:pointer}
+.pj-nidovya-vr .choix button[aria-pressed=true]{background:var(--jaune)}
+.pj-nidovya-vr button:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+html:not(.js) .pj-nidovya-vr .choix,.pj-nidovya-vr .sans-3d .choix{display:none}
+.pj-nidovya-vr .idee{padding-top:0}
+/* Les dangers. */
+.pj:where(.pj-nidovya-vr) .chasse{display:grid;gap:clamp(22px,2.6vw,40px);background:var(--papier)}
+:where(.pj-nidovya-vr) .chasse-tete{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 60px;align-items:end}
+:where(.pj-nidovya-vr) .chasse-vue{overflow-x:auto;border-radius:36px;scrollbar-width:none}
+:where(.pj-nidovya-vr) .chasse-piece{position:relative;aspect-ratio:2000/1160;overflow:hidden}
+:where(.pj-nidovya-vr) .chasse-piece img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+:where(.pj-nidovya-vr) .chasse-piece button{position:absolute;left:var(--x);bottom:calc((100% - var(--y))*1.0776);width:max(4.6%,52px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;transform:translate(-50%,50%);cursor:inherit}
+:where(.pj-nidovya-vr) .chasse-piece button:before{content:'';position:absolute;inset:0;border:6px solid var(--rouge);border-radius:47% 53% 50% 50%/54% 48% 52% 46%;opacity:0;transform:scale(1.7) rotate(-30deg);transition:transform .5s var(--sortie),opacity .2s}
+:where(.pj-nidovya-vr) .chasse-piece button.vu:before{opacity:1;transform:none}
+:where(.pj-nidovya-vr) .chasse-suivi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 30px}
+:where(.pj-nidovya-vr) .chasse-suivi .compte{font:700 clamp(20px,1.7vw,26px)/1.3 var(--titre)}
+:where(.pj-nidovya-vr) .chasse-suivi button{min-height:48px;padding:0 20px;border:2px solid var(--feuille);border-radius:16px;background:none;color:var(--feuille);font:700 16px/1.2 var(--texte);cursor:pointer}
+html:not(.js) :where(.pj-nidovya-vr) .chasse-suivi,html:not(.js) :where(.pj-nidovya-vr) .chasse-piece button{display:none}
+.pj:where(.pj-nidovya-vr) .chasse ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:where(.pj-nidovya-vr) .chasse li{padding:20px 22px;border-radius:16px;background:var(--fond)}
+:where(.pj-nidovya-vr) .chasse li strong,:where(.pj-nidovya-vr) .chasse li span{display:block}
+:where(.pj-nidovya-vr) .chasse li strong{font:700 20px/1.25 var(--titre);margin-bottom:6px}
+.js :where(.pj-nidovya-vr) .chasse li>*{visibility:hidden}
+.js :where(.pj-nidovya-vr) .chasse li.vu>*{visibility:visible}
+.js :where(.pj-nidovya-vr) .chasse li{background:none;box-shadow:inset 0 0 0 2px #c3d1c8}
+.js :where(.pj-nidovya-vr) .chasse li.vu{background:var(--jaune);box-shadow:none}
+/* La journée : l'horloge avance, le moment suivant s'ouvre depuis elle. */
+.pj:where(.pj-nidovya-vr) .journee{--course:760vh;background:var(--feuille);color:#fff}
+:where(.pj-nidovya-vr) .horloge{width:160px;fill:none;stroke:var(--encre);stroke-width:4;stroke-linecap:round}
+:where(.pj-nidovya-vr) .horloge circle{fill:var(--papier);stroke:var(--jaune);stroke-width:8}
+:where(.pj-nidovya-vr) .horloge .petite{stroke-width:9;transform:rotate(var(--h,220deg))}
+:where(.pj-nidovya-vr) .horloge .grande{stroke-width:6;stroke:var(--rouge);transform:rotate(var(--m,120deg))}
+:where(.pj-nidovya-vr) .horloge .axe{fill:var(--encre);stroke:none}
+:where(.pj-nidovya-vr) .journee-tete{display:grid;gap:16px}
+:where(.pj-nidovya-vr) .journee ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-top:40px}
+:where(.pj-nidovya-vr) .journee li img{display:block;width:100%;height:auto;border-radius:24px}
+:where(.pj-nidovya-vr) .journee time{font:700 clamp(30px,3.2vw,52px)/1 var(--titre);color:var(--jaune)}
+:where(.pj-nidovya-vr) .journee li h3{margin:10px 0 8px}
+.vif :where(.pj-nidovya-vr) .journee-tete{position:absolute;left:var(--marge);top:clamp(30px,6vh,70px);width:calc(40% - var(--marge) - 110px);align-content:start}
+.vif :where(.pj-nidovya-vr) .journee-tete h2{font-size:clamp(28px,3vw,50px)}
+.vif :where(.pj-nidovya-vr) .journee .horloge{position:absolute;z-index:3;width:clamp(150px,13vw,210px);transform:translate(-50%,-50%);left:calc(100% + 110px);top:calc(50vh - var(--tete)/2 - clamp(30px,6vh,70px))}
+.vif :where(.pj-nidovya-vr) .journee ol{position:absolute;inset:0;display:block;margin:0}
+.vif :where(.pj-nidovya-vr) .journee li{position:absolute;inset:0}
+.vif :where(.pj-nidovya-vr) .journee li img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:0;clip-path:circle(calc(var(--ouvre,0)*125%) at 0 50%)}
+.vif :where(.pj-nidovya-vr) .journee li:first-child img{clip-path:none}
+.vif :where(.pj-nidovya-vr) .journee li>div{position:absolute;left:var(--marge);bottom:clamp(30px,7vh,80px);width:calc(40% - var(--marge) - 110px);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .5s var(--sortie)}
+.vif :where(.pj-nidovya-vr) .journee li.actif>div{opacity:1;transform:none;transition-delay:.15s}
+/* Le rythme. */
+.pj:where(.pj-nidovya-vr) .rythme{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center;background:var(--papier)}
+:where(.pj-nidovya-vr) .rythme h2+p{margin-top:22px;font-size:18px}
+.pj:where(.pj-nidovya-vr) .prudence{margin-top:22px;padding:16px 20px;border-radius:16px;background:#f6dcd4;font-weight:700}
+:where(.pj-nidovya-vr) .rythme-jeu{display:grid;justify-items:center;gap:18px;text-align:center}
+:where(.pj-nidovya-vr) .cadran{width:min(100%,420px);fill:none;stroke-linecap:round}
+:where(.pj-nidovya-vr) .cadran .arc{stroke:#c9d9cf;stroke-width:22}
+:where(.pj-nidovya-vr) .cadran .juste{stroke:var(--feuille);stroke-width:22;stroke-linecap:butt}
+:where(.pj-nidovya-vr) .cadran .aiguille{stroke:var(--encre);stroke-width:7;transform:rotate(-88deg);transition:transform .45s var(--sortie)}
+:where(.pj-nidovya-vr) .cadran circle{fill:var(--encre)}
+:where(.pj-nidovya-vr) .rythme .mesure{min-height:2.7em;font:700 clamp(20px,1.7vw,26px)/1.35 var(--titre)}
+:where(.pj-nidovya-vr) .rythme.bon .mesure{color:var(--feuille)}
+:where(.pj-nidovya-vr) .appui{width:168px;height:168px;border:0;border-radius:50%;background:var(--rouge);color:#fff;font:700 24px/1.1 var(--titre);box-shadow:0 0 0 12px #f6dcd4;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s}
+:where(.pj-nidovya-vr) .appui:active{transform:scale(.9)}
+:where(.pj-nidovya-vr) .rythme.bon .appui{background:var(--feuille);box-shadow:0 0 0 12px #c9d9cf}
+html:not(.js) :where(.pj-nidovya-vr) .rythme-jeu{display:none}
+.pj-nidovya-vr .partout{background:#1f2d3a;color:#fff}
+.pj-nidovya-vr .partout figure img{border-radius:24px}
+.pj-nidovya-vr .atouts h3{padding-left:38px;position:relative}
+.pj-nidovya-vr .atouts h3:before{content:'';position:absolute;left:4px;top:.2em;width:18px;height:18px;border-radius:3px;background:var(--rouge);transform:rotate(45deg)}
+.pj-nidovya-vr .atouts li:nth-child(2) h3:before{background:#dba62c}
+.pj-nidovya-vr .atouts li:nth-child(3) h3:before{background:#2a7a57}
+.pj-nidovya-vr .atouts li:nth-child(4) h3:before{background:#4d86ad}
+.pj-nidovya-vr .etat{background:var(--jaune)}
+@media(max-width:900px){
+  .pj-nidovya-vr .haut,.pj:where(.pj-nidovya-vr) .rythme,:where(.pj-nidovya-vr) .chasse-tete{grid-template-columns:minmax(0,1fr)}
+  .pj-nidovya-vr .haut{padding-top:92px}
+  .pj-nidovya-vr .regard-scene{height:min(56svh,120vw);min-height:300px;border-radius:28px}
+  .pj:where(.pj-nidovya-vr) .chasse ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vif :where(.pj-nidovya-vr) .journee-tete{width:auto;right:var(--marge);top:20px;gap:8px}
+  .vif :where(.pj-nidovya-vr) .journee-tete h2{font-size:27px}
+  .vif :where(.pj-nidovya-vr) .journee-tete p{font-size:16px;line-height:1.4}
+  .vif :where(.pj-nidovya-vr) .journee li img{width:100%;height:50%;top:auto;bottom:0;clip-path:circle(calc(var(--ouvre,0)*140%) at calc(100% - 70px) 0)}
+  .vif :where(.pj-nidovya-vr) .journee li>div{width:auto;right:calc(var(--marge) + 100px);bottom:calc(50% + 18px)}
+  .vif :where(.pj-nidovya-vr) .journee li h3{font-size:20px;margin:6px 0 4px}
+  .vif :where(.pj-nidovya-vr) .journee li p{font-size:16px;line-height:1.35}
+  .vif :where(.pj-nidovya-vr) .journee .horloge{transform:none;left:auto;right:calc(70px - var(--marge) - 48px);width:96px;top:calc((100vh - var(--tete))/2 - 20px)}
+}
+@media(max-width:640px){
+  .pj-nidovya-vr .regard-commandes p{display:none}
+  :where(.pj-nidovya-vr) .chasse-piece{width:680px}
+  .pj:where(.pj-nidovya-vr) .chasse ul{grid-template-columns:minmax(0,1fr)}
+  :where(.pj-nidovya-vr) .chasse-vue{margin-right:calc(var(--marge)*-1);border-radius:24px 0 0 24px}
+}
+

@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import PortfolioVisual from './PortfolioVisual'
 import { Counter, Magnetic, Marquee, Parallax, Reveal, RotatingWord, SplitText } from './motion'
+import Feuillets from './Feuillets'
 import XrPole from './XrPole'
 import { caseMediaByProject, projectMedia } from '../data/structure'
 import { marqueeStack } from '../data/cv'
@@ -125,6 +126,8 @@ export default function HomeExperience() {
           )
         })}
       </section>
+
+      <Feuillets />
 
       <XrPole />
 

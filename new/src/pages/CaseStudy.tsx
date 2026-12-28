@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { m, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Link, useParams } from 'react-router-dom'
 import { caseMedia, caseMediaBySlug, resolveImage, type CaseMedia } from '../data/structure'
+import { ficheMedia } from '../data/fiches'
 import type { CaseText } from '../i18n/types'
 import { Magnetic, Parallax, PinnedRow, Reveal, ScrollRow, SplitText, useReducedAfterMount } from '../components/motion'
 import { useI18n } from '../i18n'
@@ -251,7 +252,12 @@ export default function CaseStudyPage() {
 
   const text = dict.cases[media.slug]
   const entry = { media, text, lang }
-  const others = caseMedia.filter(item => item.slug !== media.slug && item.pole === media.pole)
+  const others = [
+    ...caseMedia.filter(item => item.slug !== media.slug && item.pole === media.pole)
+      .map(item => ({ slug: item.slug, accent: item.accent, name: item.name, kind: dict.cases[item.slug].kind, intro: dict.cases[item.slug].intro })),
+    ...ficheMedia.filter(item => item.pole === media.pole)
+      .map(item => ({ slug: item.slug, accent: media.accent, name: dict.fiches.summaries[item.slug].name, kind: dict.fiches.summaries[item.slug].kind, intro: dict.fiches.summaries[item.slug].lead })),
+  ]
   const links = media.links.map((url, index) => ({ url, label: text.linkLabels[index] ?? url }))
 
   return (
@@ -410,9 +416,9 @@ export default function CaseStudyPage() {
           {others.slice(0, 3).map((item, index) => (
             <Reveal as="div" key={item.slug} dir="up" delay={index * 0.07}>
               <Link className={`case-next-card case-${item.accent}`} to={`/projets/${item.slug}`}>
-                <span>{dict.cases[item.slug].kind}</span>
+                <span>{item.kind}</span>
                 <h3>{item.name}</h3>
-                <p>{dict.cases[item.slug].intro}</p>
+                <p>{item.intro}</p>
                 <b>{dict.common.seeProject}</b>
               </Link>
             </Reveal>

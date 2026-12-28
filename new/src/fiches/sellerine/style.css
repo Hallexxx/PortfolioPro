@@ -1,0 +1,84 @@
+/* Sellerine : doublure claire, sapin, sang de boeuf. La couture jaune dit ce qui est retenu, et rien d'autre. */
+.pj-sellerine{--fond:#dde2dc;--encre:#14201d;--titre:"Anybody",sans-serif;--texte:"Instrument Sans",sans-serif;--bouton:#1f3a34;--bouton-encre:#fff;--rayon:26px;--fil:#e9b824;--glisse:cubic-bezier(.32,.72,0,1)}
+.pj-sellerine h1,.pj-sellerine h2{font-stretch:135%;font-weight:750;letter-spacing:-.02em}
+.pj-sellerine h1{font-size:clamp(33px,3.05vw,52px);line-height:1.1;font-stretch:122%}
+.pj-sellerine h2{font-size:clamp(28px,3.7vw,58px);line-height:1.1}
+.pj-sellerine h3{font-stretch:125%;font-weight:700}
+.pj-sellerine .btn{min-height:52px;border-radius:999px}
+.pj-sellerine .haut{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(26px,3.4vw,60px)}
+.pj-sellerine .regard{display:grid;grid-template-rows:1fr auto;gap:14px}
+.pj-sellerine .regard-scene{height:min(66svh,680px);min-height:380px;border-radius:26px}
+.pj-sellerine .regard-commandes{bottom:auto;top:16px}
+.pj-sellerine .haut .legende{margin-top:10px}
+.pj-sellerine .choix{display:flex;flex-wrap:wrap;gap:10px 26px}
+.pj-sellerine .choix>div{display:flex;flex-wrap:wrap;gap:6px}
+.pj-sellerine .choix button{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px;border:0;border-radius:999px;background:#c7cfc7;color:var(--encre);font:600 15px/1 var(--texte);cursor:pointer;transition:background-color .35s var(--glisse),color .35s var(--glisse)}
+.pj-sellerine .choix button:after{content:'';position:absolute;inset:4px;border:2px dashed var(--fil);border-radius:999px;opacity:0;transition:opacity .35s var(--glisse)}
+.pj-sellerine .choix button[aria-pressed=true]{background:#1f3a34;color:#fff}
+.pj-sellerine .choix button[aria-pressed=true]:after{opacity:1}
+.pj-sellerine .choix button:focus-visible{outline:3px solid #1f3a34;outline-offset:3px}
+.pj-sellerine .tons i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+:where(.pj-sellerine) .regard.charge .choix button[aria-pressed=true]:after{animation:couture 1s linear infinite}
+@keyframes couture{50%{opacity:.25}}
+html:not(.js) .pj-sellerine .choix,.pj-sellerine .sans-3d .choix{display:none}
+/* La couture court d'un bord à l'autre sous le haut de la page. */
+:where(.pj-sellerine) .couture{height:2px;background:repeating-linear-gradient(90deg,var(--fil) 0 18px,transparent 18px 30px)}
+.vif :where(.pj-sellerine) .couture{animation:coudre 2.4s var(--glisse) both}
+@keyframes coudre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* La portière, pilotée par le défilement. */
+.pj:where(.pj-sellerine) .portiere{--course:360vh;background:#26352f;color:#fff}
+:where(.pj-sellerine) .portiere video{display:block;width:100%;height:auto;border-radius:26px}
+:where(.pj-sellerine) .portiere-texte{padding-top:30px}
+:where(.pj-sellerine) .portiere-texte li{padding:10px 0;font-size:18px}
+.vif :where(.pj-sellerine) .portiere video{position:absolute;inset:0;height:100%;border-radius:0;object-fit:cover}
+.vif :where(.pj-sellerine) .portiere-texte{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 60px;align-items:end;padding:120px var(--marge) clamp(26px,4vw,60px);background:linear-gradient(transparent,rgba(13,22,19,.86) 62%)}
+.vif :where(.pj-sellerine) .portiere-texte p{grid-row:2}
+.vif :where(.pj-sellerine) .portiere-texte ol{display:grid;grid-row:1/3;grid-column:2}
+.vif :where(.pj-sellerine) .portiere-texte li{grid-area:1/1;align-self:end;padding:0;font:700 clamp(18px,1.7vw,26px)/1.35 var(--titre);font-stretch:115%;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .5s var(--glisse)}
+.vif :where(.pj-sellerine) .portiere-texte li.actif{opacity:1;transform:none;transition-delay:.12s}
+/* Le rideau. */
+:where(.pj-sellerine) .ab{display:grid;gap:clamp(26px,3.4vw,54px)}
+:where(.pj-sellerine) .ab-tete{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 60px;align-items:end}
+:where(.pj-sellerine) .ab-scene{--x:50%;position:relative;overflow:hidden;border-radius:26px;aspect-ratio:16/8.2}
+:where(.pj-sellerine) .ab-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:where(.pj-sellerine) .ab-b{clip-path:inset(0 0 0 var(--x))}
+:where(.pj-sellerine) .ab-fil{position:absolute;inset:0;transform:translateX(var(--x));pointer-events:none}
+:where(.pj-sellerine) .ab-fil:before{content:'';position:absolute;left:-1px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(var(--fil) 0 14px,transparent 14px 23px)}
+:where(.pj-sellerine) .ab-fil i{position:absolute;left:-26px;top:calc(50% - 26px);width:52px;height:52px;border-radius:50%;background:var(--fil)}
+:where(.pj-sellerine) .ab-fil i:before{content:'';position:absolute;inset:18px 14px;border:solid #14201d;border-width:0 3px}
+:where(.pj-sellerine) .ab-scene input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+:where(.pj-sellerine) .ab-scene:has(input:focus-visible){outline:3px solid #1f3a34;outline-offset:4px}
+:where(.pj-sellerine) .ab table{width:100%;border-collapse:collapse;font-size:17px}
+:where(.pj-sellerine) .ab th,:where(.pj-sellerine) .ab td{padding:14px 18px 14px 0;text-align:left;border-bottom:1px solid #a9b5aa;line-height:1.35}
+:where(.pj-sellerine) .ab thead th{font:700 18px/1.2 var(--titre);font-stretch:120%}
+/* Les trois lumières. */
+.pj:where(.pj-sellerine) .lumieres{padding:0;display:grid;background:#101815;color:#fff}
+:where(.pj-sellerine) .lumieres-scene,:where(.pj-sellerine) .lumieres-texte{grid-area:1/1}
+:where(.pj-sellerine) .lumieres-scene{position:relative;height:calc(100svh - var(--tete));min-height:560px;overflow:hidden}
+:where(.pj-sellerine) .lumieres-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+:where(.pj-sellerine) .lumieres-scene .la{z-index:1}
+:where(.pj-sellerine) .lumieres-texte{position:relative;z-index:2;align-self:end;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px 60px;align-items:end;padding:110px var(--marge) clamp(28px,4vw,60px);background:linear-gradient(transparent,rgba(9,15,13,.82) 60%)}
+:where(.pj-sellerine) .lumieres-texte h2{grid-row:1/3}
+html:not(.js) :where(.pj-sellerine) .lumieres-scene{display:grid;grid-template-columns:repeat(3,1fr)}
+html:not(.js) :where(.pj-sellerine) .lumieres-scene img{position:static}
+/* Au casque et à l'écran : commun aux deux ateliers. */
+:where(.pj-sellerine) .partout{display:grid;gap:clamp(40px,6vw,90px)}
+.pj-sellerine .partout{background:#1f3a34;color:#fff}
+.pj-sellerine .atouts h3{padding-top:18px;border-top:2px dashed #1f3a34}
+@media(max-width:900px){
+  .pj-sellerine .haut{grid-template-columns:minmax(0,1fr)}
+  .pj-sellerine .regard-scene{height:min(56svh,120vw);min-height:300px}
+  :where(.pj-sellerine) .ab-tete,:where(.pj-sellerine) .lumieres-texte,.vif :where(.pj-sellerine) .portiere-texte{grid-template-columns:minmax(0,1fr)}
+  .vif :where(.pj-sellerine) .portiere-texte p,.vif :where(.pj-sellerine) .portiere-texte ol,:where(.pj-sellerine) .lumieres-texte h2{grid-row:auto;grid-column:1}
+  :where(.pj-sellerine) .ab-scene{aspect-ratio:4/3.6}
+}
+@media(max-width:640px){.pj-sellerine .regard-commandes p{display:none}:where(.pj-sellerine) .ab th,:where(.pj-sellerine) .ab td{padding-right:10px;font-size:15px}.pj-sellerine .choix button{padding:0 14px}}
+/* Les silhouettes : chacune arrive derrière une couture. */
+.pj:where(.pj-sellerine) .silhouettes{display:grid;gap:clamp(22px,2.6vw,40px)}
+:where(.pj-sellerine) .defile-voitures{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1600/780}
+:where(.pj-sellerine) .defile-voitures img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:where(.pj-sellerine) .defile-voitures .la{z-index:1}
+html:not(.js) :where(.pj-sellerine) .defile-voitures{display:grid;aspect-ratio:auto;gap:12px}
+html:not(.js) :where(.pj-sellerine) .defile-voitures img{position:static;height:auto}
+@media(max-width:640px){:where(.pj-sellerine) .defile-voitures{aspect-ratio:4/3}}
+

@@ -1,0 +1,71 @@
+/* Mine de rien : rose en public, prune en privé. Aplats, têtes, rideau rond. */
+.pj-mine-de-rien{--fond:#f7b4cb;--encre:#2a1033;--rose:#f7b4cb;--rose-clair:#fcd3e1;--prune:#2a1033;--moutarde:#f5b91e;--titre:Anybody,'Arial Black',sans-serif;--texte:'Atkinson Hyperlegible Next',Arial,sans-serif;--bouton:#2a1033;--bouton-encre:#fff7f2;--rayon:22px;--coque:#1b0a22}
+.pj-mine-de-rien h1,.pj-mine-de-rien h2,.pj-mine-de-rien h3{font-weight:800;font-stretch:125%;letter-spacing:-.015em}
+.pj-mine-de-rien h1{font-size:clamp(38px,5vw,78px);font-stretch:140%}
+/* Les mots allemands sont longs : la même police, resserrée. */
+html[lang="de"] .pj-mine-de-rien :is(h1,h2,h3){font-stretch:88%}
+.pj-mine-de-rien .tel{box-shadow:none}
+.pj-mine-de-rien .haut{display:block;padding-bottom:0;overflow:hidden}
+.pj-mine-de-rien .haut-texte{max-width:1100px}
+.pj-mine-de-rien .haut-visuel{margin-top:20px}
+.pj-mine-de-rien .identite{margin:12px 0 18px}
+.pj-mine-de-rien .chapo{margin:20px 0 24px;max-width:70ch}
+:where(.pj-mine-de-rien) .foule{display:flex;align-items:flex-end;margin:0 calc(-1*var(--marge));padding:0 1vw}
+:where(.pj-mine-de-rien) .foule .tete{flex:1 1 0;min-width:0;margin:0 -.4vw}
+:where(.pj-mine-de-rien) .foule .tete:nth-child(3n+1){margin-bottom:-1.6vw}:where(.pj-mine-de-rien) .foule .tete:nth-child(4n+2){margin-bottom:1vw}
+.pj-mine-de-rien .haut .legende{position:relative;margin:0 calc(-1*var(--marge));padding:16px var(--marge);max-width:none;background:var(--prune);color:#fff7f2;text-align:center;font-size:16px}
+:where(.pj-mine-de-rien) .tete{cursor:pointer;min-width:0}
+:where(.pj-mine-de-rien) .yeux{transform-origin:50px 43px}
+.vif :where(.pj-mine-de-rien) .tete .yeux{animation:cligner 6s linear var(--r) infinite}
+@keyframes cligner{0%,95.5%,100%{transform:none}97.5%{transform:scaleY(.06)}}
+:where(.pj-mine-de-rien) .tete.pris{animation:sursaut .55s var(--sortie)}
+:where(.pj-mine-de-rien) .tete.pris .plate{opacity:0}:where(.pj-mine-de-rien) .tete.pris .ronde{opacity:1}
+@keyframes sursaut{0%{transform:none}35%{transform:translateY(-22%) scale(1.04,.98)}100%{transform:none}}
+/* Le rideau rond : le public disparaît, l'écran devient privé. */
+:where(.pj-mine-de-rien) .rideau{--course:280vh}
+:where(.pj-mine-de-rien) .cote{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:clamp(30px,7vw,120px);align-items:center;padding:40px var(--marge)}
+:where(.pj-mine-de-rien) .cote h2{font-size:clamp(38px,6vw,96px);line-height:1}
+:where(.pj-mine-de-rien) .cote p{margin-top:26px;font-size:19px}
+:where(.pj-mine-de-rien) .cote .tel{width:min(320px,calc((100svh - 150px)*.49))}
+:where(.pj-mine-de-rien) .public{background:var(--rose)}
+:where(.pj-mine-de-rien) .prive{background:var(--prune);color:#fff7f2}
+.vif :where(.pj-mine-de-rien) .cote{position:absolute;inset:0}
+.vif :where(.pj-mine-de-rien) .prive{clip-path:circle(calc(clamp(0,(var(--p) - .12)*1.5,1)*150%) at 78% 74%)}
+.pj:where(.pj-mine-de-rien) .jeux{padding-left:0;padding-right:0;padding-bottom:0}
+:where(.pj-mine-de-rien) .jeux>h2{padding:0 var(--marge) 60px}
+:where(.pj-mine-de-rien) .jeu{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px clamp(30px,7vw,120px);align-items:center;padding:clamp(60px,7vw,110px) var(--marge);overflow:hidden}
+:where(.pj-mine-de-rien) .jeu h3{font-size:clamp(34px,4.2vw,66px);line-height:1}
+:where(.pj-mine-de-rien) .jeu .joueurs{margin:18px 0;font-weight:700}
+:where(.pj-mine-de-rien) .jeu p{font-size:19px}
+:where(.pj-mine-de-rien) .jeu>.tel,:where(.pj-mine-de-rien) .jeu>.oeil{justify-self:center}
+:where(.pj-mine-de-rien) .jeu-0{background:var(--moutarde)}:where(.pj-mine-de-rien) .jeu-1{background:#8fd0e8}:where(.pj-mine-de-rien) .jeu-2{background:#b79be8}
+:where(.pj-mine-de-rien) .jeu-1 .jeu-texte{order:2}
+:where(.pj-mine-de-rien) .jeu-tetes{position:absolute;bottom:-34px;left:36%;display:flex;gap:10px;width:clamp(150px,17vw,260px)}
+:where(.pj-mine-de-rien) .jeu-1 .jeu-tetes{left:auto;right:4%}
+:where(.pj-mine-de-rien) .jeu-tetes .tete{flex:1}
+.vif :where(.pj-mine-de-rien) .oeil{clip-path:ellipse(76% calc(5% + clamp(0,(var(--p) - .12)*1.9,1)*72%) at 50% 50%)}
+.pj:where(.pj-mine-de-rien) .missions{padding:70px 0}
+:where(.pj-mine-de-rien) .missions{background:var(--prune);color:var(--rose);overflow:hidden;display:grid;gap:18px}
+:where(.pj-mine-de-rien) .missions p{display:flex;gap:18px;width:max-content;max-width:none;margin-left:-6vw}
+:where(.pj-mine-de-rien) .missions p+p{margin-left:-22vw}
+:where(.pj-mine-de-rien) .missions span{padding:16px 30px;border-radius:22px;background:#48215a;color:#fff7f2;font:700 clamp(20px,2.6vw,38px)/1.2 var(--titre);white-space:nowrap}
+:where(.pj-mine-de-rien) .missions p+p span{background:var(--rose);color:var(--prune)}
+:where(.pj-mine-de-rien) .salon{background:var(--rose-clair);display:grid;gap:50px;overflow:hidden}
+.pj:where(.pj-mine-de-rien) .salon{padding-bottom:0}
+:where(.pj-mine-de-rien) .salon-texte{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,6vw,110px);align-items:end}
+:where(.pj-mine-de-rien) .tele{justify-self:center;width:min(980px,100%);padding:14px;border-radius:26px;background:var(--prune)}
+:where(.pj-mine-de-rien) .tele img{width:100%;height:auto;border-radius:14px}
+:where(.pj-mine-de-rien) .canape{display:flex;justify-content:center;gap:2vw;margin:-70px auto -30px;width:min(760px,94%);position:relative}
+:where(.pj-mine-de-rien) .canape .tete{flex:1}
+.pj-mine-de-rien .vues{--vues-fond:var(--rose-clair)}
+.pj-mine-de-rien .etat{background:var(--prune);color:#fff7f2;--bouton:var(--moutarde);--bouton-encre:var(--prune)}
+@media(max-width:900px){
+  :where(.pj-mine-de-rien) .foule{flex-wrap:wrap;row-gap:10px}:where(.pj-mine-de-rien) .foule .tete{flex:0 0 20%;margin:0!important}
+  :where(.pj-mine-de-rien) .cote{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:22px;padding:20px var(--marge)}
+  :where(.pj-mine-de-rien) .cote>div:first-child{justify-self:start}:where(.pj-mine-de-rien) .cote p{font-size:16px;margin-top:12px}
+  :where(.pj-mine-de-rien) .cote .tel{width:min(230px,calc((100svh - 420px)*.49))}
+  .vif :where(.pj-mine-de-rien) .prive{clip-path:circle(calc(clamp(0,(var(--p) - .12)*1.5,1)*150%) at 50% 80%)}
+  :where(.pj-mine-de-rien) .jeu,:where(.pj-mine-de-rien) .salon-texte{grid-template-columns:minmax(0,1fr)}:where(.pj-mine-de-rien) .jeu-1 .jeu-texte{order:0}
+  :where(.pj-mine-de-rien) .jeu{padding-bottom:120px}:where(.pj-mine-de-rien) .jeu-tetes{left:auto;right:16px;bottom:-14px;width:130px}
+}
+

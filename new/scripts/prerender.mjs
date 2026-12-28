@@ -1,5 +1,5 @@
 // Ecrit une page HTML complete pour chaque adresse publique, plus 404.html et sitemap.xml.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -13,7 +13,9 @@ const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf
 // La page d'accueil et la 404 sont dans le paquet principal ; les autres sont chargees a part.
 const moduleFor = path => {
   if (path === '/projets') return 'src/pages/Projects.tsx'
-  if (path.startsWith('/projets/')) return 'src/pages/CaseStudy.tsx'
+  const slug = path.split('/')[2]
+  if (slug && existsSync(join(root, 'src/fiches', slug))) return ['src/pages/Fiche.tsx', `src/fiches/${slug}/style.css`, `src/fiches/${slug}/fr.html?raw`]
+  if (slug) return 'src/pages/CaseStudy.tsx'
   if (path === '/cv') return 'src/pages/CV.tsx'
   if (path === '/contact') return 'src/pages/Contact.tsx'
   return null
@@ -39,11 +41,13 @@ const setMeta = (html, pattern, value) => {
 const guard = `<script>(function(r){var p=location.pathname.replace(/\\/+$/,'')||'/',l=null,d=r.dataset.route;try{l=localStorage.getItem('portfolio-lang')}catch(e){}if(!/^(fr|en|es|de|it|pt)$/.test(l||'')){l='en';var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<n.length;i++){var b=String(n[i]||'').toLowerCase().split('-')[0];if(/^(fr|en|es|de|it|pt)$/.test(b)){l=b;break}}}if((d!=='/404'&&d!==p)||l!=='fr'){r.textContent='';r.removeAttribute('data-route')}})(document.getElementById('root'))</script>`
 
 function page(path, { html, meta }) {
-  const chunks = chunksOf(moduleFor(path))
+  const seen = new Set()
+  const chunks = [moduleFor(path)].flat().flatMap(key => chunksOf(key, seen))
   const head = [
-    ...new Set(chunks.flatMap(chunk => chunk.css || [])),
+    // Une feuille de style importee seule est elle-meme le fichier de son module.
+    ...new Set(chunks.flatMap(chunk => [...(chunk.css || []), ...(chunk.file.endsWith('.css') ? [chunk.file] : [])])),
   ].filter(href => !template.includes(`/${href}`)).map(href => `<link rel="stylesheet" href="/${href}">`)
-    .concat(chunks.map(chunk => chunk.file).filter(file => !template.includes(`/${file}`)).map(file => `<link rel="modulepreload" href="/${file}">`))
+    .concat(chunks.map(chunk => chunk.file).filter(file => file.endsWith('.js') && !template.includes(`/${file}`)).map(file => `<link rel="modulepreload" href="/${file}">`))
     .join('')
   // Le portrait n'est affiche qu'en haut de l'accueil et du CV.
   let out = ['/', '/cv'].includes(path) ? template : template.replace(/\s*<link rel="preload" as="image" href="\/portrait\.webp"[^>]*>/, '')
