@@ -32,15 +32,14 @@ const de: Dictionary = {
     allProjects: 'Alle Projekte',
   },
   home: {
-    xrNote: "XR-Bereich: fünf Prototypen für Headset oder Browser, eine sechste App in Konzeption.",
+    layers: ['Oberfläche', 'Fachlogik', 'Datenbank', 'Deployment'],
     greeting: 'Hallo,',
     iAm: 'ich bin',
-    typed: ['Alexandre Perez', 'Webentwickler', 'Mobile-Entwickler', 'Masterstudent Informatik'],
+    typed: ['Alexandre Perez', 'Webentwickler', 'Mobile-Entwickler', 'Masterstudent'],
     lead: 'Ich baue Anwendungen von Anfang bis Ende: Oberfläche, Fachlogik, Datenbank und Betrieb. Alles hier unten ist von mir, vom ersten Bildschirm bis zum Deployment.',
     hire: 'Stell mich ein',
     seeWork: 'Meine Projekte',
     base: 'In Frankreich, remote verfügbar',
-    scroll: 'Scrollen',
     figures: [
       { value: 18, suffix: '', label: 'Fallstudien', detail: 'Jedes Projekt dokumentiert, mit echten Screenshots.' },
       { value: 12, suffix: '', label: 'Produkte online', detail: 'Im Web oder in den App-Stores erreichbar.' },

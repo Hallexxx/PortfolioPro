@@ -56,7 +56,7 @@ button{background:none;border:0}
 .nav-links a{font-size:.8rem;font-weight:800;transition:color .25s}
 .nav-links a:hover,.nav-links a[aria-current=page]{color:#d65a41}
 .nav-end{display:flex;align-items:center;gap:.75rem}
-.nav-contact{height:40px;padding:0 1rem;border:1px solid #171b1c;border-radius:3px;font-size:.78rem;font-weight:850;transition:background .25s,color .25s}
+.nav-contact{display:inline-flex;align-items:center;white-space:nowrap;height:44px;padding:0 1rem;border:1px solid #171b1c;border-radius:3px;font-size:.78rem;font-weight:850;transition:background .25s,color .25s}
 .nav-contact:hover{background:#171b1c;color:#fff}
 .nav-menu{display:none;height:40px;border:1px solid #171b1c;border-radius:3px;padding:0 .85rem;cursor:pointer;font-size:.78rem;font-weight:800}
 .nav-mobile{display:grid;border-top:1px solid #d8d1c7;padding:.5rem 5vw 1.2rem;background:#f4f1ec}

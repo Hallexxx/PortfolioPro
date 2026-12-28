@@ -41,6 +41,8 @@ Chaque projet definit `--case-bg`, `--case-ink` et `--case-accent` (`CaseStudy.c
 
 - Courbe commune `cubic-bezier(.22,1,.36,1)`.
 - Haut de page : montee courte (`.rise`) et titres qui sortent mot a mot d'un masque (`SplitText onLoad`), a l'arrivee.
+- Ouverture de l'accueil (`Portrait.tsx`) : la photo detouree reste a droite pendant que le texte defile. Elle est coupee en quatre bandes, une par couche d'une application ; elles coulissent, montrent le nom de la couche, puis se recomposent. Le visage reste toujours visible.
+- `Tranche` : dans l'ouverture et le parcours, les mots des titres sont coupes en deux et leurs moities se rejoignent au defilement. A garder pour ces deux sections.
 - Au defilement : `Reveal` et `SplitText` lies a la position (`animation-timeline: view()`), parallaxe legere sur les visuels, galeries de captures epinglees qui defilent de droite a gauche.
 - Le contenu est toujours visible sans l'animation : sans JavaScript, dans un onglet ouvert en arriere-plan, dans un navigateur sans `animation-timeline`, ou avec `prefers-reduced-motion`.
 - Les fleches sont dessinees en CSS (`.link-out`, `.link-down`, `.link-back`) et reservees aux liens externes, aux telechargements et au retour.

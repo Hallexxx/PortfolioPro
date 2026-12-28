@@ -32,15 +32,14 @@ const it: Dictionary = {
     allProjects: 'Tutti i progetti',
   },
   home: {
-    xrNote: "Polo XR: cinque prototipi per il visore e il browser, una sesta app in progettazione.",
+    layers: ['Interfaccia', 'Logica di business', 'Database', 'Messa online'],
     greeting: 'Ciao,',
     iAm: 'sono',
-    typed: ['Alexandre Perez', 'sviluppatore web', 'sviluppatore mobile', 'studente di magistrale'],
+    typed: ['Alexandre Perez', 'sviluppatore web', 'sviluppatore mobile', 'studente magistrale'],
     lead: "Costruisco applicazioni dall'inizio alla fine: l'interfaccia, la logica di business, il database e la messa online. Tutto quello che trovi qui sotto è mio, dalla prima schermata al rilascio.",
     hire: 'Assumimi',
     seeWork: 'Vedere i miei progetti',
     base: 'Con base in Francia, disponibile da remoto',
-    scroll: 'Scorri',
     figures: [
       { value: 18, suffix: '', label: 'casi studio', detail: 'Ogni progetto documentato, con schermate reali.' },
       { value: 12, suffix: '', label: 'prodotti online', detail: 'Accessibili sul web o sugli store mobili.' },

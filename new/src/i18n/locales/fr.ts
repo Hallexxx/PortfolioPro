@@ -32,15 +32,14 @@ const fr: Dictionary = {
     allProjects: 'Tous les projets',
   },
   home: {
-    xrNote: "Pôle XR : cinq prototypes pour le casque et le navigateur, une sixième application en conception.",
+    layers: ['Interface', 'Logique métier', 'Base de données', 'Mise en ligne'],
     greeting: 'Bonjour,',
     iAm: 'je suis',
-    typed: ['Alexandre Perez', 'développeur web', 'développeur mobile', 'en master informatique'],
+    typed: ['Alexandre Perez', 'développeur web', 'développeur mobile', 'étudiant en master'],
     lead: "Je construis des applications de bout en bout : l'interface, la logique métier, la base de données et la mise en ligne. Les projets ci-dessous sont les miens, du premier écran jusqu'au déploiement.",
     hire: 'Me recruter',
     seeWork: 'Voir mes projets',
     base: 'Basé en France, disponible à distance',
-    scroll: 'Faire défiler',
     figures: [
       { value: 18, suffix: '', label: 'études de cas', detail: "Chaque projet documenté, captures réelles à l'appui." },
       { value: 12, suffix: '', label: 'produits en ligne', detail: 'Accessibles sur le web ou sur les boutiques mobiles.' },

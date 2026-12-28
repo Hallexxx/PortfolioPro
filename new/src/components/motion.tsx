@@ -53,6 +53,17 @@ export function SplitText({ text, className, delay = 0, stagger = 0.04, as: Tag 
   )
 }
 
+/** Text cut in two along its middle: the halves slide together on scroll (Portrait.css). */
+export function Tranche({ text }: { text: string }) {
+  return (
+    <span className="tranche">
+      {text.split(' ').map((word, index) => (
+        <Fragment key={`${word}-${index}`}>{index > 0 && ' '}<span data-mot={word}><span>{word}</span></span></Fragment>
+      ))}
+    </span>
+  )
+}
+
 /**
  * Reduced-motion preference, read after hydration.
  * The server cannot know it, so the first client render must assume "no preference"
