@@ -1,4 +1,5 @@
 import type { CaseSlug, ProjectId, XrSlug } from '../data/structure'
+import type { FicheSlug, FicheSummary } from '../fiches/index.ts'
 
 export type Pair = { title: string; text: string }
 
@@ -55,6 +56,16 @@ export type XrPole = {
 }
 
 export type XrText = { pole: XrPole; cases: Record<XrSlug, CaseText> }
+
+/** Pages with their own art direction: summaries come from the studio site, the rest is written here. */
+export type FichesText = {
+  sheets: { title: string; titleEm: string; text: string; cta: string }
+  made: string
+  madeText: string
+  next: string
+  making: Record<FicheSlug, Pair>
+  summaries: Record<FicheSlug, FicheSummary>
+}
 
 export type TimelineText = { title: string; summary: string; lines: string[] }
 
@@ -195,4 +206,5 @@ export type Dictionary = {
   projects: Record<ProjectId, ProjectText>
   cases: Record<CaseSlug, CaseText>
   xr: XrPole
+  fiches: FichesText
 }

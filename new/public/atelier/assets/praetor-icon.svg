@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Praetor</title>
+  <rect width="512" height="512" fill="#7d1d38" />
+  <g fill="none" stroke="#f3e7c9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 128v240M192 384h128M144 176h224" />
+    <path d="M144 176l-44 104h88zM368 176l-44 104h88z" />
+  </g>
+  <path d="M100 280a44 38 0 0 0 88 0zM324 280a44 38 0 0 0 88 0z" fill="#f3e7c9" />
+  <circle cx="256" cy="120" r="20" fill="#f3e7c9" />
+</svg>

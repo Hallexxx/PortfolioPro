@@ -1,5 +1,6 @@
 import type { Dictionary } from '../types'
 import xr from './xr-pt.ts'
+import fiches from './fiches-pt.ts'
 
 const pt: Dictionary = {
   code: 'pt',
@@ -31,7 +32,7 @@ const pt: Dictionary = {
     allProjects: 'Todos os projetos',
   },
   home: {
-    xrNote: "Novo polo XR: Atlas em protótipo, outras três aplicações em conceção ou previstas.",
+    xrNote: "Polo XR: cinco protótipos para os óculos e o navegador, uma sexta aplicação em conceção.",
     greeting: 'Olá,',
     iAm: 'sou',
     typed: ['Alexandre Perez', 'programador web', 'programador mobile', 'estudante de mestrado'],
@@ -41,8 +42,8 @@ const pt: Dictionary = {
     base: 'Com base em França, disponível à distância',
     scroll: 'Deslizar',
     figures: [
-      { value: 9, suffix: '', label: 'estudos de caso', detail: 'Cada projeto documentado, com capturas reais.' },
-      { value: 6, suffix: '', label: 'produtos em linha', detail: 'Acessíveis na web ou nas lojas de aplicações.' },
+      { value: 18, suffix: '', label: 'estudos de caso', detail: 'Cada projeto documentado, com capturas reais.' },
+      { value: 11, suffix: '', label: 'produtos em linha', detail: 'Acessíveis na web ou nas lojas de aplicações.' },
       { value: 2, suffix: ' anos', label: 'em empresa', detail: 'IFSI e depois Kletel Multimédia, em alternância.' },
     ],
     approach: {
@@ -101,7 +102,7 @@ const pt: Dictionary = {
     index: 'Projetos',
     title: 'Produtos feitos',
     titleEm: 'para serem usados.',
-    lead: 'Sucessões, notariado, cinema, primeira infância, imobiliário. Cada aplicação responde a uma necessidade precisa. Eis o que construí e as decisões por trás.',
+    lead: 'Sucessões, notariado, cinema, primeira infância, imobiliário, jogos, realidade virtual. Cada aplicação responde a uma necessidade precisa. Eis o que construí e as decisões por trás.',
     myWork: 'O meu trabalho',
     features: 'O que o produto faz',
     concepts: {
@@ -760,6 +761,7 @@ const pt: Dictionary = {
     ...xr.cases,
   },
   xr: xr.pole,
+  fiches,
 }
 
 export default pt

@@ -20,7 +20,8 @@ export function render(url: string) {
       <I18nProvider initialLang="fr" initialDict={fr}>
         <StaticRouter location={url}><App /></StaticRouter>
       </I18nProvider>,
-      { onAllReady() { pipe(sink) }, onShellError: reject, onError: reject },
+      // Whole pages are written to files: nothing is left to be moved in place by a script.
+      { progressiveChunkSize: Infinity, onAllReady() { pipe(sink) }, onShellError: reject, onError: reject },
     )
   })
 }

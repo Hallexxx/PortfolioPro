@@ -1,0 +1,93 @@
+/* Sourdine : velours, feutre, et l'empreinte. L'ambre demande, la brume informe, le céladon répond. */
+.pj-sourdine{--fond:#e7e3ec;--encre:#1e1726;--ebene:#1e1726;--ivoire:#faf8fc;--velours:#6b2d5c;--ambre:#f0a030;--brume:#a9b8f0;--celadon:#7fc8a9;--titre:'M PLUS Rounded 1c',Arial,sans-serif;--texte:'M PLUS Rounded 1c',Arial,sans-serif;--bouton:#6b2d5c;--bouton-encre:#faf8fc;--rayon:999px;--coque:#1e1726}
+.pj-sourdine h1,.pj-sourdine h2,.pj-sourdine h3{font-weight:800;letter-spacing:-.02em}
+.pj-sourdine h1{font-size:clamp(38px,4.9vw,76px)}
+.pj-sourdine .haut{background:var(--velours);color:var(--ivoire);--bouton:var(--ambre);--bouton-encre:var(--ebene)}
+.pj-sourdine .empreinte.aide{color:var(--ambre)}.pj-sourdine .empreinte.info{color:var(--brume)}.pj-sourdine .empreinte.reponse{color:var(--celadon)}
+:where(.pj-sourdine) .empreinte i{transition:transform .16s ease-out}
+:where(.pj-sourdine) .empreinte.joue i{transform:scaleY(.3)}
+:where(.pj-sourdine) .empreinte.joue i.fait{transform:none}
+:where(.pj-sourdine) .montres{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(16px,2.4vw,40px);align-items:start}
+:where(.pj-sourdine) .montre{margin:0;position:relative}
+:where(.pj-sourdine) .montre figcaption{margin-top:14px;text-align:center;font-weight:700}
+:where(.pj-sourdine) .montre.ronde{margin-top:110px}
+:where(.pj-sourdine) .montre:before{content:"";position:absolute;z-index:0;left:24%;right:24%;top:-46px;height:calc(100% + 60px);border-radius:26px;background:#4b1d40}
+:where(.pj-sourdine) .montre figcaption{position:relative;z-index:1;margin-top:52px}
+:where(.pj-sourdine) .boitier{position:relative;z-index:1;overflow:hidden;background:#000;border:8px solid var(--ebene);color:var(--ivoire);line-height:1.2}
+:where(.pj-sourdine) .carree .boitier{aspect-ratio:5/6;border-radius:clamp(38px,4.4vw,62px);padding:6% 6% 7%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px}
+:where(.pj-sourdine) .ronde .boitier{aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+:where(.pj-sourdine) .lieu{text-align:center;font-size:14px;max-width:none!important}
+:where(.pj-sourdine) .grille{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-flow:column;gap:5px;min-height:0}
+:where(.pj-sourdine) .grille button{--h:clamp(13px,1.25vw,20px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;min-width:0;min-height:44px;padding:4px 11px;border:0;border-radius:15px;background:var(--ambre);color:var(--ebene);font:700 clamp(12px,1vw,15px)/1.1 var(--texte);cursor:pointer;transition:transform .14s ease-out}
+:where(.pj-sourdine) .grille .info{background:var(--brume)}
+:where(.pj-sourdine) .grille button:active{transform:scale(.94)}
+:where(.pj-sourdine) .grille button:focus-visible{outline:3px solid var(--ivoire);outline-offset:-3px}
+:where(.pj-sourdine) .heure{font-size:clamp(30px,4vw,58px);font-weight:700}
+:where(.pj-sourdine) .recu{--h:clamp(28px,2.6vw,42px);width:76%;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+:where(.pj-sourdine) .recu p{line-height:1.2;font-size:14px}
+:where(.pj-sourdine) .recu strong{display:block;font-size:18px}
+:where(.pj-sourdine) .recu span:not(.empreinte){display:block}
+:where(.pj-sourdine) .recu button{grid-column:1/-1;justify-self:center;width:100%;min-height:44px;border:0;border-radius:99px;background:var(--celadon);color:var(--ebene);font:700 15px var(--texte);cursor:pointer}
+:where(.pj-sourdine) .recu button+button{width:74%;background:var(--fond)}
+:where(.pj-sourdine) .recu button:focus-visible{outline:3px solid var(--ivoire);outline-offset:2px}
+.vif :where(.pj-sourdine) .ronde:not(.recoit) .recu{display:none}
+:where(.pj-sourdine) .recoit .heure{display:none}
+:where(.pj-sourdine) .montres:not(.pret) .heure{display:none}
+:where(.pj-sourdine) .montre.vibre .boitier{animation:vibrer .07s linear infinite alternate}
+@keyframes vibrer{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
+:where(.pj-sourdine) .consigne{grid-column:1/-1;max-width:none!important;min-height:3.2em;text-align:center;font-weight:500}
+.pj-sourdine .haut .legende{text-align:center;max-width:none}
+/* Les six signaux pendent d'une même ligne. */
+:where(.pj-sourdine) .signaux{background:var(--ivoire);overflow:hidden}
+:where(.pj-sourdine) .signaux>p{margin-top:20px;font-size:19px}
+:where(.pj-sourdine) .signaux ul{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin-top:60px}
+:where(.pj-sourdine) .signaux ul:before{content:"";position:absolute;left:calc(-1*var(--marge));right:calc(-1*var(--marge));top:0;height:22px;background:var(--ebene)}
+:where(.pj-sourdine) .signaux button{--h:clamp(76px,7.6vw,120px);width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;padding:0 12px 14px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:where(.pj-sourdine) .signaux .empreinte{position:relative;margin-bottom:calc(var(--h)*.3);color:#c67a0c}
+:where(.pj-sourdine) .signaux .info .empreinte{color:#5f74cf}
+:where(.pj-sourdine) .signaux .empreinte:before{height:22px;border-radius:0}
+:where(.pj-sourdine) .signaux button:hover .empreinte:not(.joue) i{transform:scaleY(1.07)}
+:where(.pj-sourdine) .signaux strong{font-size:20px;line-height:1.3}
+:where(.pj-sourdine) .signaux button>span:last-child{font-size:15px;line-height:1.4}
+:where(.pj-sourdine) .empreinte.vibre{animation:vibrer .07s linear infinite alternate}
+/* L'heure de la sieste. */
+:where(.pj-sourdine) .sieste{background:var(--ebene);color:var(--ivoire)}
+:where(.pj-sourdine) .fil{height:4px;border-radius:4px;background:#46385a;margin:80px 0 0;overflow:hidden}
+:where(.pj-sourdine) .fil i{display:block;height:100%;background:var(--ambre);transform-origin:left}
+.vif :where(.pj-sourdine) .fil i{transform:scaleX(clamp(0,(var(--p) - .28)*2.1,1))}
+:where(.pj-sourdine) .sieste ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+:where(.pj-sourdine) .sieste li p{margin-top:10px;color:#d6cfe0}
+:where(.pj-sourdine) .onde{--h:64px;position:relative;display:flex;align-items:flex-start;height:130px;margin-bottom:10px}
+:where(.pj-sourdine) .onde:before{content:"";position:absolute;left:0;top:-13px;width:22px;height:22px;border-radius:50%;background:var(--ivoire)}
+:where(.pj-sourdine) .onde .empreinte{margin-top:34px}
+.vif :where(.pj-sourdine) .sieste li .empreinte{transform:translateY(-20px);transition:transform .7s var(--sortie)}
+.vif :where(.pj-sourdine) .sieste li.atteint .empreinte{transform:none}
+:where(.pj-sourdine) .telephones{display:grid;gap:60px;overflow:hidden}
+:where(.pj-sourdine) .telephones>div:first-child{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(24px,6vw,110px);align-items:end}
+:where(.pj-sourdine) .rang-tels{display:flex;justify-content:center;gap:clamp(16px,5vw,80px)}
+:where(.pj-sourdine) .rang-tels figure{margin:0}
+:where(.pj-sourdine) .rang-tels figure:nth-child(2){translate:0 46px}
+:where(.pj-sourdine) .rang-tels figcaption{margin-top:14px;text-align:center}
+.pj-sourdine .limite{background:var(--velours);color:var(--ivoire);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(24px,6vw,110px)}
+:where(.pj-sourdine) .limite p{font-size:19px}
+@media(max-width:1100px) and (min-width:901px){.pj-sourdine .haut{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+@media(max-width:900px){
+  .pj-sourdine .haut-visuel{padding-top:50px}
+  :where(.pj-sourdine) .montres{max-width:620px;margin:auto}
+  :where(.pj-sourdine) .signaux ul{grid-template-columns:repeat(3,1fr);row-gap:50px}
+  :where(.pj-sourdine) .signaux ul:after{content:"";position:absolute;left:calc(-1*var(--marge));right:calc(-1*var(--marge));top:calc(50% + 25px);height:22px;background:var(--ebene)}
+  :where(.pj-sourdine) .signaux ul{grid-auto-rows:1fr}
+  :where(.pj-sourdine) .signaux li{position:relative;z-index:1}
+  :where(.pj-sourdine) .sieste ol{grid-template-columns:minmax(0,1fr);gap:20px}:where(.pj-sourdine) .onde{height:auto;min-height:20px}:where(.pj-sourdine) .fil{margin-top:50px;margin-bottom:0}:where(.pj-sourdine) .onde:before{display:none}:where(.pj-sourdine) .onde .empreinte{margin-top:26px}
+  :where(.pj-sourdine) .telephones>div:first-child,.pj-sourdine .limite{grid-template-columns:minmax(0,1fr)}
+  :where(.pj-sourdine) .rang-tels{gap:10px}:where(.pj-sourdine) .rang-tels .tel{width:27vw;padding:4px;border-radius:18px}:where(.pj-sourdine) .rang-tels .tel img{border-radius:14px}:where(.pj-sourdine) .rang-tels figcaption{font-size:14px}
+}
+@media(max-width:560px){
+  :where(.pj-sourdine) .montres{grid-template-columns:minmax(0,1fr);justify-items:center;gap:60px}
+  :where(.pj-sourdine) .montre{width:min(270px,80vw)}:where(.pj-sourdine) .montre.ronde{margin-top:0}
+  :where(.pj-sourdine) .grille button{font-size:14px;--h:18px}:where(.pj-sourdine) .montre figcaption{margin-top:34px}:where(.pj-sourdine) .montre:before{height:calc(100% + 40px)}
+  :where(.pj-sourdine) .consigne{margin-top:-30px}
+  :where(.pj-sourdine) .signaux ul{grid-template-columns:repeat(2,1fr)}:where(.pj-sourdine) .signaux ul:after{display:none}
+  :where(.pj-sourdine) .signaux li:nth-child(n+3):before{content:"";position:absolute;left:-50vw;width:150vw;top:0;height:22px;background:var(--ebene)}
+}
+

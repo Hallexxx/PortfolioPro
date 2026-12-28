@@ -1,8 +1,16 @@
 import { Link } from 'react-router-dom'
 import { Reveal, SplitText } from './motion'
-import { xrMedia } from '../data/structure'
+import { ficheMedia } from '../data/fiches'
+import type { XrSlug } from '../data/structure'
+import type { FicheSlug } from '../fiches/index.ts'
 import { useT } from '../i18n'
 import './XrPole.css'
+
+const entries: { slug: FicheSlug | XrSlug; image?: string }[] = [
+  ...ficheMedia.filter(entry => entry.pole),
+  { slug: 'atlas', image: '/cases/atlas-explorer.webp' },
+  { slug: 'agora' },
+]
 
 export default function XrPole({ id = 'xr' }: { id?: string }) {
   const t = useT()
@@ -17,17 +25,18 @@ export default function XrPole({ id = 'xr' }: { id?: string }) {
         <div className="xr-globe" aria-hidden="true"><i /><i /><i /><i /></div>
       </div>
       <ol className="xr-pole-list">
-        {xrMedia.map((entry, index) => {
-          const text = t.cases[entry.slug]
+        {entries.map(({ slug, image }, index) => {
+          const text = slug === 'atlas' || slug === 'agora' ? { name: slug === 'atlas' ? 'Atlas' : 'Agora', ...t.cases[slug] } : t.fiches.summaries[slug]
           return (
-            <Reveal as="li" key={entry.slug} dir="up" delay={index * 0.07} amount={0.3}>
-              <Link className="xr-app" to={`/projets/${entry.slug}`}>
+            <Reveal as="li" key={slug} dir="up" delay={index * 0.07} amount={0.3}>
+              <Link className="xr-app" to={`/projets/${slug}`}>
                 <span className="xr-app-main">
                   <span className="xr-app-kind">{text.kind}</span>
-                  <h3>{entry.name}</h3>
+                  <h3>{text.name}</h3>
                   <span className="xr-app-intro">{text.lead}</span>
                 </span>
                 <span className="xr-app-side">
+                  {image && <span className="xr-visor"><img src={image} alt="" loading="lazy" decoding="async" /></span>}
                   <span className="xr-app-status">{text.status}</span>
                   <b>{t.xr.cta}</b>
                 </span>

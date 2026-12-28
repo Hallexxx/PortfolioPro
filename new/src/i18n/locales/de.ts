@@ -1,5 +1,6 @@
 import type { Dictionary } from '../types'
 import xr from './xr-de.ts'
+import fiches from './fiches-de.ts'
 
 const de: Dictionary = {
   code: 'de',
@@ -31,7 +32,7 @@ const de: Dictionary = {
     allProjects: 'Alle Projekte',
   },
   home: {
-    xrNote: "Neuer XR-Bereich: Atlas als Prototyp, drei weitere Apps in Konzeption oder geplant.",
+    xrNote: "XR-Bereich: fünf Prototypen für Headset oder Browser, eine sechste App in Konzeption.",
     greeting: 'Hallo,',
     iAm: 'ich bin',
     typed: ['Alexandre Perez', 'Webentwickler', 'Mobile-Entwickler', 'Masterstudent Informatik'],
@@ -41,8 +42,8 @@ const de: Dictionary = {
     base: 'In Frankreich, remote verfügbar',
     scroll: 'Scrollen',
     figures: [
-      { value: 9, suffix: '', label: 'Fallstudien', detail: 'Jedes Projekt dokumentiert, mit echten Screenshots.' },
-      { value: 6, suffix: '', label: 'Produkte online', detail: 'Im Web oder in den App-Stores erreichbar.' },
+      { value: 18, suffix: '', label: 'Fallstudien', detail: 'Jedes Projekt dokumentiert, mit echten Screenshots.' },
+      { value: 11, suffix: '', label: 'Produkte online', detail: 'Im Web oder in den App-Stores erreichbar.' },
       { value: 2, suffix: ' Jahre', label: 'im Unternehmen', detail: 'IFSI, dann Kletel Multimédia, im dualen Studium.' },
     ],
     approach: {
@@ -101,7 +102,7 @@ const de: Dictionary = {
     index: 'Projekte',
     title: 'Produkte, gebaut,',
     titleEm: 'um benutzt zu werden.',
-    lead: 'Nachlass, Notariat, Kino, Kinderbetreuung, Immobilien. Jede Anwendung beantwortet einen konkreten Bedarf. Das habe ich gebaut, und das sind die Entscheidungen dahinter.',
+    lead: 'Nachlass, Notariat, Kino, Kinderbetreuung, Immobilien, Spiele, Virtual Reality. Jede Anwendung beantwortet einen konkreten Bedarf. Das habe ich gebaut, und das sind die Entscheidungen dahinter.',
     myWork: 'Meine Arbeit',
     features: 'Was das Produkt kann',
     concepts: {
@@ -760,6 +761,7 @@ const de: Dictionary = {
     ...xr.cases,
   },
   xr: xr.pole,
+  fiches,
 }
 
 export default de

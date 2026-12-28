@@ -1,5 +1,6 @@
 import type { Dictionary } from '../types'
 import xr from './xr-en.ts'
+import fiches from './fiches-en.ts'
 
 const en: Dictionary = {
   code: 'en',
@@ -31,7 +32,7 @@ const en: Dictionary = {
     allProjects: 'All projects',
   },
   home: {
-    xrNote: "New XR division: Atlas is a prototype, three more apps are in design or planned.",
+    xrNote: "XR division: five prototypes for the headset and the browser, a sixth app in design.",
     greeting: 'Hello,',
     iAm: "I'm",
     typed: ['Alexandre Perez', 'a web developer', 'a mobile developer', "a computer science master's student"],
@@ -41,8 +42,8 @@ const en: Dictionary = {
     base: 'Based in France, available remotely',
     scroll: 'Scroll',
     figures: [
-      { value: 9, suffix: '', label: 'case studies', detail: 'Every project documented, with real screenshots.' },
-      { value: 6, suffix: '', label: 'live products', detail: 'Available on the web or on the mobile stores.' },
+      { value: 18, suffix: '', label: 'case studies', detail: 'Every project documented, with real screenshots.' },
+      { value: 11, suffix: '', label: 'live products', detail: 'Available on the web or on the mobile stores.' },
       { value: 2, suffix: ' years', label: 'in a company', detail: 'IFSI, then Kletel Multimedia, on a work-study contract.' },
     ],
     approach: {
@@ -101,7 +102,7 @@ const en: Dictionary = {
     index: 'Projects',
     title: 'Products made',
     titleEm: 'to be used.',
-    lead: 'Inheritance, notary work, cinema, childcare, real estate. Each application answers a precise need. Here is what I built and the decisions behind it.',
+    lead: 'Inheritance, notary work, cinema, childcare, real estate, games, virtual reality. Each application answers a precise need. Here is what I built and the decisions behind it.',
     myWork: 'My work',
     features: 'What the product does',
     concepts: {
@@ -760,6 +761,7 @@ const en: Dictionary = {
     ...xr.cases,
   },
   xr: xr.pole,
+  fiches,
 }
 
 export default en

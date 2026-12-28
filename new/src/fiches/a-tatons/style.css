@@ -1,0 +1,62 @@
+/* À tâtons : la dalle à picots, le noir, et la lumière de l'explorateur. */
+.pj-a-tatons{--fond:#f9c30f;--encre:#2a0c2c;--creux:#dfa500;--nuit:#2a0c2c;--relief:#542b55;--piege:#d1124f;--porte:#0b4fb3;--titre:Overpass,Arial,sans-serif;--texte:Overpass,Arial,sans-serif;--bouton:#2a0c2c;--bouton-encre:#fff;--coque:#120413}
+.pj-a-tatons h1,.pj-a-tatons h2,.pj-a-tatons h3{font-weight:850;letter-spacing:-.025em}
+.pj-a-tatons .haut{min-height:0;padding-bottom:60px}
+:where(.pj-a-tatons) .picots{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+:where(.pj-a-tatons) .picots circle{fill:var(--creux);transform-box:fill-box;transform-origin:center;transition:transform .35s var(--sortie)}
+:where(.pj-a-tatons) .picots .leve{fill:var(--encre)}
+.pj-a-tatons .haut .legende{margin-top:18px;text-align:right;max-width:none}
+/* La dalle devient nuit, picot par picot. */
+:where(.pj-a-tatons) .tramage{background:var(--fond)}
+:where(.pj-a-tatons) .tramage i{display:block;height:24px;background:radial-gradient(circle at center,var(--nuit) var(--r),transparent calc(var(--r) + .6px)) center/24px 24px repeat-x}
+:where(.pj-a-tatons) .duo{position:relative;z-index:1;display:flex;justify-content:center;gap:clamp(16px,5vw,80px);background:var(--nuit);padding:0 var(--marge)}
+:where(.pj-a-tatons) .duo .tel{width:min(300px,42vw);margin-top:-150px;margin-bottom:-60px;box-shadow:none;outline:3px solid var(--fond)}
+:where(.pj-a-tatons) .duo .tel+.tel{margin-top:-60px;margin-bottom:-150px;outline-color:var(--relief)}
+.pj-a-tatons .idee{background:var(--nuit);color:#fff;padding-top:250px}
+/* Deux regards sur le même labyrinthe. */
+:where(.pj-a-tatons) .deux{--course:440vh}
+.pj:where(.pj-a-tatons) .deux{padding:0}
+:where(.pj-a-tatons) .deux-tete{padding:clamp(70px,9vw,130px) var(--marge) 50px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 60px;align-items:end}
+:where(.pj-a-tatons) .deux .pin{display:grid;grid-template-columns:1fr 1fr}
+:where(.pj-a-tatons) .deux .cote{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:18px;padding:24px var(--marge) 34px;min-height:0}
+:where(.pj-a-tatons) .deux .cote>div{width:min(460px,100%)}
+:where(.pj-a-tatons) .deux .cote p{margin-top:6px}
+:where(.pj-a-tatons) .deux .explorateur{background:var(--nuit);color:#fff}
+:where(.pj-a-tatons) .plan{width:min(460px,100%);height:100%;min-height:0;max-height:640px}
+:where(.pj-a-tatons) .murs{fill:none;stroke:var(--encre);stroke-width:3;stroke-linecap:round}
+:where(.pj-a-tatons) .plan-explorateur .murs{stroke:#fff}
+:where(.pj-a-tatons) .plan .points{fill:var(--creux)}
+:where(.pj-a-tatons) .plan-explorateur .points{fill:#b58ab6}
+:where(.pj-a-tatons) .plan text{font:850 7px var(--titre);fill:#fff;text-anchor:middle}
+/* Les symboles qui se ressemblent deux à deux. */
+:where(.pj-a-tatons) .signes{background:var(--porte);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,100px);align-items:center}
+:where(.pj-a-tatons) .signes p{margin-top:22px}
+:where(.pj-a-tatons) .signes ul{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+:where(.pj-a-tatons) .signes li{aspect-ratio:1;display:grid;place-items:center;border-radius:14px;background:#0a4297;transition:transform .5s var(--sortie),background .2s}
+:where(.pj-a-tatons) .signes svg{width:52%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--sortie)}
+:where(.pj-a-tatons) .signes li.jumeau{background:#fff;transform:scale(1.06)}
+:where(.pj-a-tatons) .signes li.jumeau svg{stroke:var(--porte);transform:rotate(-8deg)}
+/* Un picot par labyrinthe. */
+:where(.pj-a-tatons) .chapitres ol{margin-top:56px}
+:where(.pj-a-tatons) .chapitres li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:center;padding:28px 0;border-top:3px dotted var(--encre)}
+:where(.pj-a-tatons) .rang{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:420px}
+:where(.pj-a-tatons) .rang i{aspect-ratio:1;border-radius:50%;background:var(--encre)}
+.vif :where(.pj-a-tatons) .chapitres li:not(.en-vue) .rang i{transform:scale(.4)}
+:where(.pj-a-tatons) .rang i{transition:transform .6s var(--sortie);transition-delay:calc(var(--i)*32ms)}
+:where(.pj-a-tatons) .quatre{background:var(--nuit);color:#fff;overflow:hidden}
+:where(.pj-a-tatons) .quatre-texte{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 60px;align-items:end}
+:where(.pj-a-tatons) .quatre-tels{display:flex;justify-content:center;gap:clamp(14px,4vw,60px);margin-top:70px}
+:where(.pj-a-tatons) .quatre-tels .tel{outline:3px solid var(--relief)}
+:where(.pj-a-tatons) .quatre-tels .tel:nth-child(2){translate:0 40px}
+.pj-a-tatons .vues{--vues-fond:var(--nuit);--vues-encre:#fff}
+.pj-a-tatons .atouts li{padding-top:22px;border-top:3px dotted}
+@media(max-width:900px){
+  :where(.pj-a-tatons) .duo .tel{margin-top:-120px}:where(.pj-a-tatons) .duo .tel+.tel{margin-top:-50px}
+  :where(.pj-a-tatons) .deux-tete,:where(.pj-a-tatons) .signes,:where(.pj-a-tatons) .quatre-texte{grid-template-columns:minmax(0,1fr)}
+  :where(.pj-a-tatons) .deux .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}
+  :where(.pj-a-tatons) .deux .cote{padding:12px 22px;gap:8px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center}
+  :where(.pj-a-tatons) .deux .cote p{font-size:15px;line-height:1.4}
+  :where(.pj-a-tatons) .chapitres li{grid-template-columns:minmax(0,1fr)}
+  :where(.pj-a-tatons) .quatre-tels{gap:10px}:where(.pj-a-tatons) .quatre-tels .tel{width:31vw;padding:4px;border-radius:18px}:where(.pj-a-tatons) .quatre-tels .tel img{border-radius:14px}
+}
+

@@ -1,18 +1,26 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { LazyMotion, domAnimation } from 'framer-motion'
 import Navbar from './components/Navbar'
 import PageTransition from './components/PageTransition'
 import HomeExperience from './components/HomeExperience'
 import Footer from './components/Footer'
 import NotFound from './pages/NotFound'
+import { ficheBySlug } from './data/fiches'
 import { useT } from './i18n'
 import { pageMeta } from './seo'
 
 const Projects = lazy(() => import('./pages/Projects'))
 const CaseStudy = lazy(() => import('./pages/CaseStudy'))
+const Fiche = lazy(() => import('./pages/Fiche'))
 const CV = lazy(() => import('./pages/CV'))
 const Contact = lazy(() => import('./pages/Contact'))
+
+/** A project either follows the common case layout or has a page of its own. */
+function ProjectPage() {
+  const media = ficheBySlug(useParams().slug ?? '')
+  return media ? <Fiche media={media} /> : <CaseStudy />
+}
 
 /** Keeps the head in step with the page after a client-side navigation or a language change. */
 function HeadSync() {
@@ -45,7 +53,7 @@ export default function App() {
             <Route path="/" element={<HomeExperience />} />
             <Route path="/projets" element={<Projects />} />
             <Route path="/projets/immo-compta" element={<Navigate to="/projets/nidovya" replace />} />
-            <Route path="/projets/:slug" element={<CaseStudy />} />
+            <Route path="/projets/:slug" element={<ProjectPage />} />
             <Route path="/cv" element={<CV />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

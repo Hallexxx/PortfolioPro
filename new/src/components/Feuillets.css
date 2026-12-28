@@ -1,0 +1,97 @@
+/* Les nouvelles applications : une feuille pleine page chacune, la suivante glisse sur la precedente. */
+.feuillets{position:relative;background:#f4f1ec}
+.feuillets-tete{display:grid;grid-template-columns:1fr minmax(0,440px);gap:1.5rem 5vw;align-items:end;padding:8rem max(5vw,calc((100vw - 1440px)/2)) 4rem}
+.feuillets-tete h2{font:800 clamp(2.8rem,6.4vw,6.4rem)/1 'DM Sans',sans-serif;letter-spacing:-.045em}
+.feuillets-tete p{line-height:1.7}
+.teinte-redite{--sol:#e4eaf4;--trait:#1f2a8c;--sur:#fff}
+.teinte-a-tatons{--sol:#f9c30f;--trait:#2a0c2c;--sur:#fff}
+.teinte-mine-de-rien{--sol:#f7b4cb;--trait:#2a1033;--sur:#fff7f2}
+.teinte-marginalia{--sol:#141829;--trait:#ece8f3;--sur:#141829}
+.teinte-sourdine{--sol:#6b2d5c;--trait:#faf8fc;--sur:#6b2d5c}
+.feuillets article{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5vw;align-items:center;min-height:calc(100svh - 82px);padding:3rem max(5vw,calc((100vw - 1440px)/2));background:var(--sol);color:var(--trait);overflow:hidden;border-radius:28px 28px 0 0}
+.feuillet-texte{display:grid;gap:1rem;justify-items:start;line-height:1.65}
+.feuillet-texte h3{font:800 clamp(3rem,6vw,6rem)/1 'DM Sans',sans-serif;letter-spacing:-.045em}
+.feuillet-phrase{font-size:clamp(1.25rem,1.7vw,1.6rem);font-weight:700;line-height:1.3;text-wrap:balance}
+.feuillet-texte>p{max-width:52ch}
+.feuillet-statut{font-size:.9rem;font-weight:700}
+.feuillet-texte a{display:inline-flex;align-items:center;min-height:52px;margin-top:.6rem;padding:0 1.6rem;border-radius:4px;background:var(--trait);color:var(--sur);font-weight:800}
+.feuillet-texte a:hover{text-decoration:underline;text-underline-offset:4px}
+.feuillets :focus-visible{outline-color:var(--trait)}
+.feuillets article img{border-radius:30px}
+
+.f-redite{position:relative;padding-bottom:13%}
+.feuillets .f-redite img{width:100%;border:3px solid var(--trait);border-radius:4px}
+.f-redite>div{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4%;height:30%}
+.f-redite svg{height:100%;color:var(--trait);overflow:visible}
+.f-redite svg:nth-child(1){color:#00a88f}.f-redite svg:nth-child(2){color:#ff9a00}.f-redite svg:nth-child(3){color:#ff4f7b}
+.f-redite path:first-child{fill:currentColor}
+.f-redite path+path{fill:var(--sol)}
+
+.f-tatons{display:flex;justify-content:center;gap:clamp(14px,3vw,48px)}
+.f-tatons>*{width:min(300px,44%);height:auto}
+.f-tatons>img{margin-top:-6%}
+.f-tatons span{position:relative;margin-top:8%;background:#2a0c2c;border-radius:30px}
+.f-tatons span img{display:block;width:100%}
+
+.f-mine{display:flex;justify-content:center;perspective:1400px}
+.f-mine span{position:relative;flex:0 1 270px;transform:rotate(calc((var(--n) - 1)*7deg)) translateY(calc((var(--n) - 1)*(var(--n) - 1)*5%));transform-style:preserve-3d;margin:0 -2.5%}
+.f-mine span:nth-child(2){z-index:1}
+.f-mine img{display:block;width:100%;backface-visibility:hidden}
+.f-mine span:before{content:'';position:absolute;inset:0;border-radius:30px;background:#2a1033 radial-gradient(circle at 50% 50%,#f5b91e 0 34px,#2a1033 35px 44px,#f7b4cb 45px 74px,#2a1033 75px);transform:rotateY(180deg);backface-visibility:hidden}
+
+.f-marginalia{position:relative;display:grid;justify-items:end;padding-right:6%}
+.f-marginalia img{position:relative;width:min(300px,58%);height:auto}
+.f-marginalia>div{position:absolute;left:0;right:0;bottom:7%;height:52%;display:flex;align-items:flex-end;gap:5px;border-bottom:14px solid #3a2c4c;overflow:hidden}
+.f-marginalia i{flex:1;height:calc(64% + (var(--n)*37%/3 - (var(--n)*var(--n))*1.02%));border-radius:3px 3px 0 0;background:#7a3142;box-shadow:inset 0 14px 0 -11px #c9a44a}
+.f-marginalia i:nth-child(3n+2){background:#2f4a6b;height:82%}
+.f-marginalia i:nth-child(4n+3){background:#3b5b4b;height:94%}
+.f-marginalia i:nth-child(5n){background:#8a6a3a;height:73%}
+
+.f-sourdine{position:relative;display:flex;justify-content:center;gap:clamp(14px,3vw,48px)}
+.f-sourdine img{width:min(250px,30%);height:auto;align-self:start}
+.f-sourdine img+img{margin-top:9%}
+.f-sourdine>div{--h:clamp(110px,15vw,250px);position:relative;flex:none;align-self:center;display:flex;gap:calc(var(--h)*.15);height:var(--h)}
+.f-sourdine>div:before{content:'';position:absolute;inset:0 0 auto;height:25%;border-radius:99px;background:#f0a030}
+.f-sourdine i{width:calc(var(--h)*.25);height:100%;border-radius:99px;background:#f0a030;transform-origin:top}
+.f-sourdine i:nth-child(3){height:42.5%}
+
+@media(min-width:901px) and (min-height:640px){
+  .f-tatons>*,.f-mine span,.f-marginalia img,.f-sourdine img{max-width:calc((100svh - 190px)*.46)}
+}
+@media(max-width:900px){
+  .feuillets-tete{grid-template-columns:1fr;padding:5rem 1.5rem 2.5rem}
+  .feuillets article{grid-template-columns:minmax(0,1fr);gap:3rem;min-height:0;padding:3.5rem 1.5rem 4rem}
+  .f-sourdine img{width:46%}
+  .f-sourdine img+img{display:none}
+}
+
+/* Avec le mouvement : chaque feuille reste en place pendant que la suivante la recouvre. */
+@media(min-width:901px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+  .feuillets li{height:calc(250svh - 82px)}
+  .feuillets li+li{margin-top:-100svh}
+  .feuillets li:last-child{height:calc(150svh - 82px)}
+  .feuillets li:not(:last-child){pointer-events:none}
+  .feuillets article{position:sticky;top:82px;pointer-events:auto}
+}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .feuillets li{view-timeline-name:--feuille}
+  .f-redite svg,.f-tatons span img,.f-mine span,.f-marginalia i,.f-sourdine i,.f-sourdine img{animation:linear both;animation-timeline:--feuille;animation-range:entry 45% entry 105%}
+  .f-redite svg{animation-name:f-echo;animation-range:entry calc(20% + (3 - var(--n))*12%) entry calc(80% + (3 - var(--n))*12%)}
+  .f-tatons span img{animation-name:f-lampe}
+  .f-mine span{animation-name:f-carte;animation-range:entry calc(35% + var(--n)*14%) entry calc(80% + var(--n)*14%)}
+  .f-marginalia i{animation-name:f-livre;animation-range:entry calc(30% + var(--n)*4%) entry calc(65% + var(--n)*4%)}
+  .f-sourdine i{animation-name:f-dent;animation-range:entry calc(35% + var(--n)*18%) entry calc(55% + var(--n)*18%)}
+  .f-sourdine img{animation-name:f-vibre;animation-range:entry 55% entry 110%}
+}}
+@media(min-width:901px) and (min-height:640px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  /* La feuille tient plus d'un ecran : le geste finit une fois qu'elle est posee. */
+  .f-redite svg,.f-tatons span img,.f-mine span,.f-marginalia i,.f-sourdine i,.f-sourdine img{animation-range:cover calc(18% + var(--n,0)*3%) cover calc(38% + var(--n,0)*3%)}
+  .f-marginalia i{animation-range:cover calc(16% + var(--n)*1%) cover calc(30% + var(--n)*1%)}
+  .f-redite svg{animation-range:cover calc(14% + (3 - var(--n))*4%) cover calc(33% + (3 - var(--n))*4%)}
+}}
+@keyframes f-echo{from{transform:translateX(-62vw)}}
+@keyframes f-lampe{from{clip-path:circle(9% at 32% 30%)}55%{clip-path:circle(24% at 62% 52%)}to{clip-path:circle(125% at 50% 50%)}}
+@keyframes f-carte{from{transform:rotate(calc((var(--n) - 1)*7deg)) translateY(calc((var(--n) - 1)*(var(--n) - 1)*5%)) rotateY(180deg)}}
+@keyframes f-livre{from{transform:translateY(101%)}}
+@keyframes f-dent{from{transform:scaleY(.14)}}
+@keyframes f-vibre{0%,30%,64%,100%{transform:none}4%,12%,20%,28%,40%,48%,56%{transform:translateX(-5px) rotate(-.6deg)}8%,16%,24%,36%,44%,52%,60%{transform:translateX(5px) rotate(.6deg)}}

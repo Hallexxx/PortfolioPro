@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { contact, marqueeStack, skillGroups, timeline } from '../data/cv'
+import { ficheMedia } from '../data/fiches'
 import { caseMedia } from '../data/structure'
 import { Counter, Magnetic, Marquee, Reveal, SplitText } from '../components/motion'
 import { useT } from '../i18n'
@@ -46,7 +47,7 @@ export default function CV() {
           </div>
         ))}
         <div>
-          <strong><Counter value={caseMedia.filter(entry => !entry.pole).length} /></strong>
+          <strong><Counter value={caseMedia.filter(entry => entry.galleryKind !== 'concept').length + ficheMedia.length} /></strong>
           <b>{t.cvPage.casesLabel}</b>
           <p>{t.cvPage.casesDetail}</p>
         </div>
