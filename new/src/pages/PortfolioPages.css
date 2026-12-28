@@ -25,3 +25,6 @@
 @media(max-width:600px){.projects-concepts{padding:5rem 1.5rem}.concept-card{padding:1.5rem}}
 .not-found-links{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.2rem;margin-top:2.4rem;font-weight:800}
 .not-found-links a{border-bottom:1px solid currentColor;padding-bottom:.35rem}
+
+/* Le piège anti-robot ne doit jamais être visible ni accessible au clavier. */
+.contact-trap{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;pointer-events:none}.contact-form button:disabled{opacity:.6;cursor:wait}.contact-status{margin:0;line-height:1.55}.contact-status:empty{display:none}.contact-status[data-state=failed],.contact-status[data-state=invalid]{color:#a12c26}.contact-status[data-state=sent]{color:#17603f}.contact-form button.contact-fallback{background:transparent;color:#171b1c;border:1px solid currentColor}.contact-form button.contact-fallback:hover{background:#e2d9cb}

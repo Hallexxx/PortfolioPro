@@ -272,6 +272,13 @@ const en: Dictionary = {
     },
   },
   contactPage: {
+    sendAside: "The form sends your message directly. I will reply to the address you provide. You can also email me.",
+    send: "Send my message",
+    sending: "Sending…",
+    sent: "Message sent. Thank you for getting in touch.",
+    failed: "Sending could not be confirmed. Your text is preserved; you can try again or prepare an email.",
+    invalid: "Check the form fields and your email address.",
+    website: "Website",
     index: 'Contact',
     title: 'Tell me about',
     titleEm: 'your idea.',

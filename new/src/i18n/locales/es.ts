@@ -272,6 +272,13 @@ const es: Dictionary = {
     },
   },
   contactPage: {
+    sendAside: "El formulario envía tu mensaje directamente. Te responderé a la dirección indicada. También puedes escribirme por correo.",
+    send: "Enviar mi mensaje",
+    sending: "Enviando…",
+    sent: "Mensaje enviado. Gracias por ponerte en contacto.",
+    failed: "No se ha podido confirmar el envío. El texto se conserva; puedes volver a intentarlo o preparar un correo.",
+    invalid: "Comprueba los campos del formulario y tu dirección de correo.",
+    website: "Sitio web",
     index: 'Contacto',
     title: 'Cuéntame',
     titleEm: 'tu idea.',

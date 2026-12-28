@@ -272,6 +272,13 @@ const de: Dictionary = {
     },
   },
   contactPage: {
+    sendAside: "Das Formular sendet deine Nachricht direkt. Ich antworte an die angegebene Adresse. Du kannst mir auch eine E-Mail schreiben.",
+    send: "Nachricht senden",
+    sending: "Wird gesendet…",
+    sent: "Nachricht gesendet. Vielen Dank für deine Nachricht.",
+    failed: "Der Versand konnte nicht bestätigt werden. Dein Text bleibt erhalten; du kannst es erneut versuchen oder eine E-Mail vorbereiten.",
+    invalid: "Prüfe die Formularfelder und deine E-Mail-Adresse.",
+    website: "Webseite",
     index: 'Kontakt',
     title: 'Erzähl mir',
     titleEm: 'deine Idee.',

@@ -272,6 +272,13 @@ const fr: Dictionary = {
     },
   },
   contactPage: {
+    sendAside: "Le formulaire transmet votre message directement. Je vous répondrai à l'adresse indiquée. Vous pouvez aussi m'écrire par e-mail.",
+    send: "Envoyer mon message",
+    sending: "Envoi en cours…",
+    sent: "Message envoyé. Merci pour votre prise de contact.",
+    failed: "L'envoi n'a pas pu être confirmé. Votre texte est conservé ; vous pouvez réessayer ou préparer un e-mail.",
+    invalid: "Vérifiez les champs du formulaire et votre adresse e-mail.",
+    website: "Site web",
     index: 'Contact',
     title: 'Racontez-moi',
     titleEm: 'votre idée.',
