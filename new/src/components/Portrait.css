@@ -1,0 +1,60 @@
+/* L'ouverture : le texte defile a gauche, le portrait reste a droite et se demonte. */
+.ouverture{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);background:var(--paper)}
+.portrait-piste{grid-column:2;grid-row:1/span 2}
+.portrait{position:sticky;top:82px;height:calc(100svh - 82px);min-height:560px;margin:0;overflow:hidden;container-type:size}
+/* Le corps donne l'echelle : bandes, rails et noms se placent en pourcentage de la photo. */
+.portrait-corps{position:absolute;inset:auto 0 0;height:min(94cqh,152cqw)}
+.portrait-fond{position:absolute;inset:11% 0 0;background:var(--accent)}
+.portrait-rail{position:absolute;inset:var(--haut) 0 var(--bas);background:#efa93f;transform:scaleX(0)}
+.portrait-bande{position:absolute;inset:0;clip-path:inset(calc(var(--haut) - .15%) -20% var(--bas));pointer-events:none}
+.portrait-bande img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.portrait-couches{position:absolute;z-index:1;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.4rem;margin:0;padding:1.3rem 1.5rem;list-style:none;background:var(--ink);color:#fff}
+.portrait-couches li{display:grid;gap:.1rem;line-height:1.35}
+.portrait-couches strong{font:700 1.05rem/1.2 'DM Sans',sans-serif;letter-spacing:-.02em}
+.portrait-couches span{font-size:.85rem}
+
+@media(max-width:800px){
+  .ouverture{grid-template-columns:minmax(0,1fr)}
+  .portrait-piste{grid-column:1;grid-row:auto}
+  .portrait{top:72px;height:calc(100svh - 72px);min-height:460px}
+  .portrait-corps{height:min(94cqh,185cqw)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  /* A l'arrivee, les quatre bandes glissent en place. */
+  .portrait-bande{translate:calc(var(--souris,0)*var(--sens)*-1.1%) 0;transition:translate .7s cubic-bezier(.22,1,.36,1);animation:bande-arrive 1.1s cubic-bezier(.16,1,.3,1) backwards}
+  @supports(animation-timeline:view()){
+    .portrait-piste{view-timeline-name:--piste}
+    @media(max-width:800px){.portrait-piste{height:240svh}}
+    .portrait-couches{z-index:0;inset:0;display:block;padding:0;background:none;color:var(--ink)}
+    .portrait-couches li{position:absolute;top:var(--haut);bottom:var(--bas);width:50%;padding:0 clamp(1.1rem,6cqw,2.4rem);align-content:center;gap:.35rem}
+    .portrait-couches li:nth-child(odd){right:0;justify-items:end;text-align:right}
+    .portrait-couches li:nth-child(even){left:0}
+    .portrait-couches li:first-child{align-content:end;padding-bottom:1.4rem}
+    .portrait-couches strong{font-size:clamp(1.15rem,5.4cqw,2.1rem);line-height:1.04;letter-spacing:-.035em;hyphens:auto}
+    .portrait-couches span{font-weight:700;font-size:clamp(.8rem,2.5cqw,.95rem)}
+    .portrait-bande{animation:bande-arrive 1.1s cubic-bezier(.16,1,.3,1) backwards,bande-ouvre linear both;animation-timeline:auto,--piste;animation-range:normal,contain 0% contain 100%}
+    .portrait-rail:nth-of-type(odd){animation:rail-ouvre linear both;animation-timeline:--piste;animation-range:contain 0% contain 100%;transform-origin:0 50%}
+    .portrait-couches li{animation:couche-ouvre linear both;animation-timeline:--piste;animation-range:contain 0% contain 100%}
+  }
+}
+@keyframes bande-arrive{from{translate:calc(var(--sens)*13%) 0}}
+/* La tete bouge peu : elle reste au-dessus des epaules. */
+.portrait-bande{--course:36%}
+.portrait-bande:nth-of-type(1){--course:13%}
+@media(max-width:560px){.portrait-bande{--course:47%}.portrait-bande:nth-of-type(1){--course:22%}}
+@keyframes bande-ouvre{0%,6%{transform:none}38%,72%{transform:translateX(calc(var(--sens)*var(--course)))}96%,100%{transform:none}}
+@keyframes rail-ouvre{0%,6%{transform:scaleX(0)}38%,72%{transform:none}96%,100%{transform:scaleX(0)}}
+@keyframes couche-ouvre{0%,12%{transform:translateX(calc(var(--sens)*-105%))}40%,70%{transform:none}92%,100%{transform:translateX(calc(var(--sens)*-105%))}}
+
+/* Les titres suivants : chaque mot est coupe en deux, les moities se rejoignent au defilement. */
+.tranche>span{position:relative;display:inline-block}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .tranche{view-timeline-name:--tranche}
+  .tranche>span>span{display:inline-block;clip-path:inset(-.4em -1em 47% -1em)}
+  .tranche>span:after{content:attr(data-mot);position:absolute;inset:0;white-space:nowrap;clip-path:inset(53% -1em -.4em -1em)}
+  .tranche>span>span,.tranche>span:after{animation:tranche-joint linear both;animation-timeline:--tranche;animation-range:entry 0% cover 30%}
+  .tranche>span>span{--ecart:-.45em}
+  .tranche>span:after{--ecart:.45em}
+}}
+@keyframes tranche-joint{from{transform:translateX(var(--ecart))}}

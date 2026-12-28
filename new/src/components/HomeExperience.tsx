@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import PortfolioVisual from './PortfolioVisual'
-import { Counter, Magnetic, Marquee, Parallax, Reveal, RotatingWord, SplitText } from './motion'
+import { Magnetic, Marquee, Parallax, Reveal, RotatingWord, SplitText, Tranche } from './motion'
+import Portrait from './Portrait'
 import Feuillets from './Feuillets'
 import XrPole from './XrPole'
 import { caseMediaByProject, projectMedia } from '../data/structure'
@@ -18,84 +19,60 @@ export default function HomeExperience() {
 
   return (
     <main className="portfolio-home" id="main">
-      <section className="portfolio-hero" aria-labelledby="portfolio-title">
-        <div className="portfolio-hero-copy">
-          <p className="hero-greeting rise" style={rise(0.05)}>{t.home.greeting}</p>
-          <h1 id="portfolio-title">
-            {t.home.iAm} <em><span className="sr-only">{t.home.typed[0]}</span><RotatingWord words={t.home.typed} /></em>
-          </h1>
-          <p className="portfolio-hero-lead rise" style={rise(0.2)}>{t.home.lead}</p>
-          <div className="portfolio-actions rise" style={rise(0.3)}>
-            <Magnetic><Link className="button-primary" to="/contact">{t.home.hire}</Link></Magnetic>
-            <a className="button-text" href="#realisations">{t.home.seeWork}</a>
-          </div>
-          <p className="hero-xr rise" style={rise(0.38)}>
-            <Link to="/projets#xr">{t.home.xrNote}</Link>
-          </p>
-          <div className="hero-figures rise" style={rise(0.46)}>
-            {t.home.figures.map(figure => (
-              <div key={figure.label}>
-                <strong><Counter value={figure.value} suffix={figure.suffix} /></strong>
-                <span>{figure.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="portfolio-hero-art">
-          <div className="hero-art-backdrop" aria-hidden="true" />
-          <div className="hero-photo-wrap rise" style={{ '--d': '0.15s', '--rise-y': '28px', '--rise-scale': 0.92 } as CSSProperties}>
-            <div className="hero-photo">
-              <span className="hero-photo-clip">
-                <img src="/portrait.webp" alt="Alexandre Perez" width={1333} height={2000} decoding="async" />
-              </span>
+      <div className="ouverture">
+        <section className="portfolio-hero" aria-labelledby="portfolio-title">
+          <div className="portfolio-hero-copy">
+            <p className="hero-greeting rise" style={rise(0.05)}>{t.home.greeting}</p>
+            <h1 id="portfolio-title">
+              {t.home.iAm} <em><span className="sr-only">{t.home.typed[0]}</span><RotatingWord words={t.home.typed} /></em>
+            </h1>
+            <p className="portfolio-hero-lead rise" style={rise(0.2)}>{t.home.lead}</p>
+            <div className="portfolio-actions rise" style={rise(0.3)}>
+              <Magnetic><Link className="button-primary" to="/contact">{t.home.hire}</Link></Magnetic>
+              <a className="button-text" href="#realisations">{t.home.seeWork}</a>
             </div>
           </div>
-        </div>
+          <p className="portfolio-hero-base">{t.home.base}</p>
+        </section>
 
-        <div className="portfolio-hero-bottom">
-          <span>{t.home.base}</span>
-          <a href="#realisations">{t.home.scroll}</a>
-        </div>
-      </section>
+        <Portrait layers={t.home.layers} />
+
+        <section className="portfolio-intro" aria-label={t.home.approach.label}>
+          <div>
+            <p><Tranche text={t.home.approach.quote} /> <em><Tranche text={t.home.approach.quoteEm} /></em></p>
+            <div>
+              <b>{t.home.approach.label}</b>
+              <p>{t.home.approach.text}</p>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <div className="home-marquee"><Marquee items={marqueeStack} speed={44} /></div>
 
-      <section className="portfolio-intro" aria-label={t.home.approach.label}>
-        <Reveal as="p" dir="left" amount={0.16}>
-          {t.home.approach.quote} <em>{t.home.approach.quoteEm}</em>
-        </Reveal>
-        <Reveal as="div" dir="right" delay={0.08} amount={0.16}>
-          <span>{t.home.approach.label}</span>
-          <p>{t.home.approach.text}</p>
-        </Reveal>
-      </section>
-
       <section className="home-about" id="a-propos">
         <div className="home-about-head">
-          <h2><SplitText text={t.home.about.title} /><br /><em><SplitText text={t.home.about.titleEm} delay={0.08} /></em></h2>
+          <h2><Tranche text={t.home.about.title} /><br /><em><Tranche text={t.home.about.titleEm} /></em></h2>
           <p>{t.home.about.text} <a href="https://studioalexandreperez.fr/">Studio Alexandre Perez</a>.</p>
         </div>
-        <div className="home-about-grid">
-          {t.home.about.identity.map((item, index) => (
-            <Reveal as="div" key={item.label} className="identity-row" dir={index % 2 ? 'right' : 'left'} delay={index * 0.04} amount={0.4}>
-              <span>{item.label}</span>
-              {item.href ? <a href={item.href}>{item.value}</a> : <strong>{item.value}</strong>}
-            </Reveal>
-          ))}
-        </div>
         <div className="home-about-figures">
-          {t.home.figures.map((figure, index) => (
-            <Reveal as="div" key={figure.label} dir="up" delay={index * 0.07}>
-              <strong><Counter value={figure.value} suffix={figure.suffix} /></strong>
+          {t.home.figures.map(figure => (
+            <div key={figure.label}>
+              <strong><Tranche text={`${figure.value}${figure.suffix}`} /></strong>
               <b>{figure.label}</b>
               <p>{figure.detail}</p>
-            </Reveal>
+            </div>
           ))}
         </div>
-        <Reveal dir="up" delay={0.08}>
-          <Magnetic><Link className="home-about-link" to="/cv">{t.home.about.link}</Link></Magnetic>
-        </Reveal>
+        <div className="home-about-grid">
+          {t.home.about.identity.map(item => (
+            <div key={item.label} className="identity-row">
+              <span>{item.label}</span>
+              {item.href ? <a href={item.href}>{item.value}</a> : <strong>{item.value}</strong>}
+            </div>
+          ))}
+        </div>
+        <Magnetic><Link className="home-about-link" to="/cv">{t.home.about.link}</Link></Magnetic>
       </section>
 
       <section id="realisations" className="portfolio-projects" aria-labelledby="projects-title">

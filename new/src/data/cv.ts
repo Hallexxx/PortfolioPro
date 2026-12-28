@@ -74,7 +74,7 @@ export const skillGroups: SkillGroup[] = [
   { key: 'backend', items: ['Node.js', 'Hono', 'Express', 'PHP (Laravel, Symfony)', 'Python (Django, Flask)', '4D'] },
   { key: 'data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Supabase', 'Neon'] },
   { key: 'tools', items: ['Git', 'Figma', 'Postman', 'Xcode', 'Electron'] },
-  { key: 'ops', items: ['Apache', 'SSL', 'Render', 'Netlify', 'EAS Build', 'WordPress'] },
+  { key: 'ops', items: ['Render', 'Netlify', 'Apache', 'EAS Build', 'SSL', 'WordPress'] },
 ]
 
 export const marqueeStack = [

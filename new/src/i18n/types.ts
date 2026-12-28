@@ -90,7 +90,7 @@ export type Dictionary = {
   notFound: { title: string; text: string; home: string; projects: string }
   common: { loading: string; readCase: string; openProduct: string; seeProject: string; allProjects: string }
   home: {
-    xrNote: string
+    layers: string[]
     greeting: string
     iAm: string
     typed: string[]
@@ -98,7 +98,6 @@ export type Dictionary = {
     hire: string
     seeWork: string
     base: string
-    scroll: string
     figures: { value: number; suffix: string; label: string; detail: string }[]
     approach: { quote: string; quoteEm: string; label: string; text: string }
     about: {

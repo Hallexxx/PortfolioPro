@@ -32,15 +32,14 @@ const en: Dictionary = {
     allProjects: 'All projects',
   },
   home: {
-    xrNote: "XR division: five prototypes for the headset and the browser, a sixth app in design.",
+    layers: ['Interface', 'Business logic', 'Database', 'Deployment'],
     greeting: 'Hello,',
     iAm: "I'm",
-    typed: ['Alexandre Perez', 'a web developer', 'a mobile developer', "a computer science master's student"],
+    typed: ['Alexandre Perez', 'a web developer', 'a mobile developer', "a master's student"],
     lead: "I build applications end to end: the interface, the business logic, the database and the deployment. Everything below is mine, from the first screen to the release.",
     hire: 'Hire me',
     seeWork: 'See my projects',
     base: 'Based in France, available remotely',
-    scroll: 'Scroll',
     figures: [
       { value: 18, suffix: '', label: 'case studies', detail: 'Every project documented, with real screenshots.' },
       { value: 12, suffix: '', label: 'live products', detail: 'Available on the web or on the mobile stores.' },
