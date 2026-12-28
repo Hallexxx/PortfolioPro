@@ -55,7 +55,7 @@ export default {
     "kind": "Simulateur d'audience, en réalité virtuelle",
     "title": "La parole est à la défense.",
     "lead": "Praetor vous donne un dossier, un client et une salle d'audience. Vous répondez au juge, vous contredisez un témoin, vous plaidez. Au casque ou dans le navigateur.",
-    "status": "Prototype jouable"
+    "status": "Prototype en ligne"
   },
   "nidovya-vr": {
     "name": "Nidovya VR",

@@ -43,7 +43,7 @@ const pt: Dictionary = {
     scroll: 'Deslizar',
     figures: [
       { value: 18, suffix: '', label: 'estudos de caso', detail: 'Cada projeto documentado, com capturas reais.' },
-      { value: 11, suffix: '', label: 'produtos em linha', detail: 'Acessíveis na web ou nas lojas de aplicações.' },
+      { value: 12, suffix: '', label: 'produtos em linha', detail: 'Acessíveis na web ou nas lojas de aplicações.' },
       { value: 2, suffix: ' anos', label: 'em empresa', detail: 'IFSI e depois Kletel Multimédia, em alternância.' },
     ],
     approach: {

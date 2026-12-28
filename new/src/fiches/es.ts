@@ -55,7 +55,7 @@ export default {
     "kind": "Simulador de audiencias, en realidad virtual",
     "title": "La defensa tiene la palabra.",
     "lead": "Praetor te da un expediente, una clienta y una sala de vistas. Respondes al juez, contradices a un testigo y alegas. Con visor o en el navegador.",
-    "status": "Prototipo jugable"
+    "status": "Prototipo en línea"
   },
   "nidovya-vr": {
     "name": "Nidovya VR",

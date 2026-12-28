@@ -55,7 +55,7 @@ export default {
     "kind": "Gerichtssimulator, in Virtual Reality",
     "title": "Die Verteidigung hat das Wort.",
     "lead": "Praetor gibt Ihnen eine Akte, eine Mandantin und einen Gerichtssaal. Sie antworten dem Richter, widerlegen einen Zeugen und halten Ihr Plädoyer. Mit VR-Brille oder im Browser.",
-    "status": "Spielbarer Prototyp"
+    "status": "Prototyp, online"
   },
   "nidovya-vr": {
     "name": "Nidovya VR",

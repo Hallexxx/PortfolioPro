@@ -55,7 +55,7 @@ export default {
     "kind": "Court hearing simulator, in virtual reality",
     "title": "The defence has the floor.",
     "lead": "Praetor hands you a case file, a client and a courtroom. You answer the judge, contradict a witness and plead. In a headset or in the browser.",
-    "status": "Playable prototype"
+    "status": "Prototype, online"
   },
   "nidovya-vr": {
     "name": "Nidovya VR",

@@ -43,7 +43,7 @@ const fr: Dictionary = {
     scroll: 'Faire défiler',
     figures: [
       { value: 18, suffix: '', label: 'études de cas', detail: "Chaque projet documenté, captures réelles à l'appui." },
-      { value: 11, suffix: '', label: 'produits en ligne', detail: 'Accessibles sur le web ou sur les boutiques mobiles.' },
+      { value: 12, suffix: '', label: 'produits en ligne', detail: 'Accessibles sur le web ou sur les boutiques mobiles.' },
       { value: 2, suffix: ' ans', label: 'en entreprise', detail: 'IFSI puis Kletel Multimédia, en alternance.' },
     ],
     approach: {

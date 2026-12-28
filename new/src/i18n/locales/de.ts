@@ -43,7 +43,7 @@ const de: Dictionary = {
     scroll: 'Scrollen',
     figures: [
       { value: 18, suffix: '', label: 'Fallstudien', detail: 'Jedes Projekt dokumentiert, mit echten Screenshots.' },
-      { value: 11, suffix: '', label: 'Produkte online', detail: 'Im Web oder in den App-Stores erreichbar.' },
+      { value: 12, suffix: '', label: 'Produkte online', detail: 'Im Web oder in den App-Stores erreichbar.' },
       { value: 2, suffix: ' Jahre', label: 'im Unternehmen', detail: 'IFSI, dann Kletel Multimédia, im dualen Studium.' },
     ],
     approach: {

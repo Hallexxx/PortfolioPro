@@ -43,7 +43,7 @@ const en: Dictionary = {
     scroll: 'Scroll',
     figures: [
       { value: 18, suffix: '', label: 'case studies', detail: 'Every project documented, with real screenshots.' },
-      { value: 11, suffix: '', label: 'live products', detail: 'Available on the web or on the mobile stores.' },
+      { value: 12, suffix: '', label: 'live products', detail: 'Available on the web or on the mobile stores.' },
       { value: 2, suffix: ' years', label: 'in a company', detail: 'IFSI, then Kletel Multimedia, on a work-study contract.' },
     ],
     approach: {

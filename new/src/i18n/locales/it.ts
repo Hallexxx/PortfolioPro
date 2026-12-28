@@ -43,7 +43,7 @@ const it: Dictionary = {
     scroll: 'Scorri',
     figures: [
       { value: 18, suffix: '', label: 'casi studio', detail: 'Ogni progetto documentato, con schermate reali.' },
-      { value: 11, suffix: '', label: 'prodotti online', detail: 'Accessibili sul web o sugli store mobili.' },
+      { value: 12, suffix: '', label: 'prodotti online', detail: 'Accessibili sul web o sugli store mobili.' },
       { value: 2, suffix: ' anni', label: 'in azienda', detail: 'IFSI e poi Kletel Multimédia, in apprendistato.' },
     ],
     approach: {

@@ -55,7 +55,7 @@ export default {
     "kind": "Simulatore di udienza, in realtà virtuale",
     "title": "La parola alla difesa.",
     "lead": "Praetor ti affida un fascicolo, una cliente e un'aula di tribunale. Rispondi al giudice, contraddici un testimone, pronunci l'arringa. Con il visore o nel browser.",
-    "status": "Prototipo giocabile"
+    "status": "Prototipo online"
   },
   "nidovya-vr": {
     "name": "Nidovya VR",

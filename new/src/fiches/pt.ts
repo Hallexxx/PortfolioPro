@@ -55,7 +55,7 @@ export default {
     "kind": "Simulador de audiências, em realidade virtual",
     "title": "A defesa tem a palavra.",
     "lead": "O Praetor dá-lhe um processo, uma cliente e uma sala de audiências. Responde ao juiz, contradiz uma testemunha e faz as alegações. Com óculos ou no navegador.",
-    "status": "Protótipo jogável"
+    "status": "Protótipo online"
   },
   "nidovya-vr": {
     "name": "Nidovya VR",
