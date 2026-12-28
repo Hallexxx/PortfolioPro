@@ -272,6 +272,13 @@ const it: Dictionary = {
     },
   },
   contactPage: {
+    sendAside: "Il modulo invia direttamente il tuo messaggio. Ti risponderò all'indirizzo indicato. Puoi anche scrivermi via email.",
+    send: "Inviare il mio messaggio",
+    sending: "Invio in corso…",
+    sent: "Messaggio inviato. Grazie per avermi contattato.",
+    failed: "Non è stato possibile confermare l'invio. Il testo è conservato; puoi riprovare o preparare un'email.",
+    invalid: "Controlla i campi del modulo e il tuo indirizzo email.",
+    website: "Sito web",
     index: 'Contatti',
     title: 'Raccontami',
     titleEm: 'la tua idea.',

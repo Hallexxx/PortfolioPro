@@ -133,6 +133,13 @@ export type Dictionary = {
     timeline: Record<string, TimelineText>
   }
   contactPage: {
+    sendAside: string
+    send: string
+    sending: string
+    sent: string
+    failed: string
+    invalid: string
+    website: string
     index: string
     title: string
     titleEm: string

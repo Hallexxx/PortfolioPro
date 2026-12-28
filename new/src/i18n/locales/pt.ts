@@ -272,6 +272,13 @@ const pt: Dictionary = {
     },
   },
   contactPage: {
+    sendAside: "O formulário envia a sua mensagem diretamente. Responderei para o endereço indicado. Também pode escrever-me por email.",
+    send: "Enviar a minha mensagem",
+    sending: "A enviar…",
+    sent: "Mensagem enviada. Obrigado pelo contacto.",
+    failed: "Não foi possível confirmar o envio. O texto fica guardado; pode tentar novamente ou preparar um email.",
+    invalid: "Verifique os campos do formulário e o seu endereço de email.",
+    website: "Site",
     index: 'Contacto',
     title: 'Conte-me',
     titleEm: 'a sua ideia.',
