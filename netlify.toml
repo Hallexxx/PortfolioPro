@@ -7,6 +7,11 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# URL publique de la fonction Studio. Les previews restent sur le secours mailto.
+# La cle d'envoi Resend est exclusivement configuree cote serveur.
+[context.production.environment]
+  VITE_PORTFOLIO_CONTACT_URL = "https://br-lucky-fog-bhvzrv6e-contact.compute.c-10.eu-central-1.aws.neon.tech/portfolio-contact"
+
 # Chaque page publique est pre-rendue dans dist/ (scripts/prerender.mjs).
 # Pas de repli vers index.html : une adresse inconnue recoit 404.html avec le statut 404.
 
